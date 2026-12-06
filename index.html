@@ -493,7 +493,7 @@ html.lq-chat .lq,html.lq-chat .lq-still{opacity:.5}
 .app{position:relative;z-index:1}
 .lq-tg{display:flex;align-items:center;gap:10px;margin:12px 2px 2px;padding:10px 8px 4px;border-top:1px solid var(--line);cursor:pointer;position:relative}
 .lq-tg span{flex:1;min-width:0}.lq-tg b{display:block;font-size:13px;font-weight:500}.lq-tg small{display:block;font-size:11.5px;color:var(--mute)}
-.lq-tg input{position:absolute;opacity:0;width:1px;height:1px}
+.lq-tg{flex-wrap:wrap;cursor:default}.lq-seg{display:flex;width:100%;margin-top:2px}.lq-seg button{flex:1}
 .lq-tg i{width:34px;height:20px;border-radius:99px;background:var(--line2);position:relative;flex:none;transition:background .2s}
 .lq-tg i::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
 .lq-tg input:checked+i{background:var(--acc)}.lq-tg input:checked+i::after{transform:translateX(14px)}
@@ -565,6 +565,25 @@ a.lc:hover .lc-go svg,button.lc:hover .lc-go svg{transform:translateX(2px)}
 .sugs .sug.lc .lc-go{padding-right:12px}
 .sugs .sug.lc:hover,.sugs .sug.lc:focus-visible{box-shadow:0 16px 36px -18px var(--glow),0 0 0 1px color-mix(in srgb,var(--h2) 22%,transparent)}
 @media(max-width:560px){.lcs{grid-template-columns:minmax(0,1fr)}}
+/* education cards */
+.lcs.edu{grid-template-columns:minmax(0,1fr);gap:8px}
+/* beyond code: poster cards with original cover art */
+.lcs.fav{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lc.poster{flex-direction:column;min-height:0;cursor:default}
+.lc.poster .lc-cv{width:100%;height:auto;aspect-ratio:4/3}
+.lc.poster .fav-art{width:62%;height:auto;max-height:86%;position:relative;z-index:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.lc.poster .lc-tx{padding:9px 11px 11px}
+.lc.poster .lc-tx b{font-size:13.5px}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.lc.poster:hover .fav-art{transform:scale(1.07) rotate(-2deg)}}
+.fav-more{margin:-4px 0 14px;color:var(--mute);font-size:13.5px}
+@media(max-width:700px){.lcs.fav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pvf{height:100%;display:flex;flex-direction:column}
+.pvf-cv{height:118px;display:grid;place-items:center;background:radial-gradient(120% 140% at 100% 0%,var(--h2) 0%,transparent 60%),linear-gradient(135deg,var(--h1),color-mix(in srgb,var(--h1) 55%,#000))}
+.pvf-cv svg{width:96px;height:96px}
+.pvf-tx{padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.pvf-ty{font:500 10.5px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.pvf-tx b{font:400 22px/1.1 "Instrument Serif",Georgia,serif}
+.pvf-tx small{font-size:12px;color:var(--mute)}
 /* projects: 4 at a time */
 .pj [hidden]{display:none!important}
 .pc.pj-in{animation:pjin .5s cubic-bezier(.2,.8,.2,1) backwards}
@@ -774,17 +793,34 @@ let ALL,YNOW,L12;const YEARS=()=>{const a=[];for(let y=SNAP.getFullYear();y>=202
 const recalc=()=>{ALL=sumRange(new Date(2024,0,1),SNAP);YNOW=sumRange(new Date(SNAP.getFullYear(),0,1),SNAP);L12=sumRange(...rangeOf("12m"))};recalc();
 const actCard=()=>`<button class="act" data-art="activity" aria-label="Open GitHub activity"><div class="act-head"><b>${fmt(L12)} contributions</b><span>in the last 12 months on GitHub</span></div>${heat(...rangeOf("12m"),"all")}<div class="act-foot">${legend}<span class="go">Open by year ›</span></div></button>`;
 const tool=(run,done,args)=>({tool:[run,done,args]});
+/* beyond code: original cover motifs, drawn here, that hint at each title */
+const MOTIF={
+ naruto:`<g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M50 50m0-3a3 3 0 1 1-3 3 7 7 0 1 0 7-7 11 11 0 1 1-11 11 15 15 0 1 0 15-15" opacity=".95"/></g><path d="M76 20 84 28 70 42l-4 0 0-4z" fill="#fff" opacity=".85"/><circle cx="64" cy="46" r="2.4" fill="none" stroke="#fff" stroke-width="1.6" opacity=".85"/>`,
+ onepiece:`<ellipse cx="50" cy="60" rx="34" ry="9" fill="#fde68a"/><path d="M29 58c0-15 9-24 21-24s21 9 21 24" fill="#fcd34d"/><path d="M29.5 53h41" stroke="#b91c1c" stroke-width="6"/><path d="M26 66q24 8 48 0" fill="none" stroke="#a16207" stroke-width="1.5" opacity=".5"/>`,
+ demonslayer:`<defs><pattern id="mcheck" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#0b0f0d"/><rect x="8" y="8" width="8" height="8" fill="#0b0f0d"/></pattern></defs><rect x="14" y="14" width="72" height="72" rx="6" fill="url(#mcheck)" opacity=".75"/><path d="M22 80 80 22" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M74 28l8-8" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>`,
+ sololeveling:`<circle cx="50" cy="50" r="28" fill="none" stroke="#c7d2fe" stroke-width="1.6" opacity=".8"/><circle cx="50" cy="50" r="20" fill="none" stroke="#a5b4fc" stroke-width="1" stroke-dasharray="3 4"/><path d="M50 16v58M42 66h16M50 74v10" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="50" cy="50" r="34" fill="none" stroke="#818cf8" stroke-width="6" opacity=".25"/>`,
+ inception:`<path d="M50 30 66 58H34z" fill="#fde68a"/><path d="M50 58v14M50 30v-8" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/><path d="M26 62q24 14 48 0M30 70q20 10 40 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".7"/>`,
+ shutter:`<path d="M44 80 47 38h6l3 42z" fill="#e2e8f0"/><path d="M45.5 52h9M44.8 64h10.4" stroke="#1f2937" stroke-width="3"/><path d="M46 38h8v-6h-8z" fill="#fde68a"/><path d="M54 34 90 22v20zM46 34 10 22v20z" fill="#fde68a" opacity=".35"/><path d="M14 82q18-6 36 0t36 0" fill="none" stroke="#93c5fd" stroke-width="2"/>`,
+ scifi:`<g fill="#fff"><circle cx="20" cy="22" r="1.2"/><circle cx="78" cy="16" r="1.6"/><circle cx="84" cy="70" r="1.1"/><circle cx="16" cy="76" r="1.4"/><circle cx="36" cy="14" r=".9"/><circle cx="66" cy="84" r="1"/></g><circle cx="50" cy="52" r="14" fill="#c4b5fd"/><ellipse cx="50" cy="52" rx="28" ry="7" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-18 50 52)"/>`,
+ drama:`<path d="M32 18h36l-6 22H38z" fill="#fff" opacity=".14"/><path d="M50 14 30 86h40z" fill="#fde68a" opacity=".22"/><circle cx="50" cy="14" r="4" fill="#fde68a"/><path d="M14 86h72" stroke="#fda4af" stroke-width="2"/>`};
+const FAV={naruto:["Naruto","Anime","Shonen · Ninja"],onepiece:["One Piece","Anime","Shonen · Pirate adventure"],demonslayer:["Demon Slayer","Anime","Shonen · Dark fantasy"],sololeveling:["Solo Leveling","Anime","Action fantasy · Dungeon hunters"],
+ inception:["Inception","Movie","Sci-fi · Mind-bending thriller"],shutter:["Shutter Island","Movie","Psychological thriller · Mystery"],scifi:["Sci-fi","Genre","Space, time and big ideas"],drama:["Drama","Genre","Character-driven stories"]};
+const cover=k=>`<svg class="fav-art" viewBox="0 0 100 100" aria-hidden="true">${MOTIF[k]||""}</svg>`;
+const favCard=k=>{const [t,ty]=FAV[k],[h1,h2]=hueOf(k);return `<div class="lc poster" data-pv="f:${k}" style="--h1:${h1};--h2:${h2}"><span class="lc-cv" aria-hidden="true">${cover(k)}</span><span class="lc-tx"><b>${t}</b><small>${ty}</small></span></div>`};
 /* link cards: one family with the project cards (gradient cover, icon, title, line, arrow) */
 const ARR=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 const EXT=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>`;
 const IC={badge:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg>`,
+ school:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M12 10.5v.01"/></svg>`,
+ clap:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="m4 11-.9-3.3a1 1 0 0 1 .7-1.2l13.5-3.6a1 1 0 0 1 1.2.7L19 6.5zM7.5 5.6l2.6 3.2M12.4 4.3 15 7.5"/></svg>`,
  cap:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>`,
  bolt:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>`,
  code:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>`,
  cloud:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19 11a3.5 3.5 0 0 1-.5 7z"/></svg>`,
  bag:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`};
 const HUE={about:["#4f46e5","#a5b4fc"],everbee:["#b45309","#fbbf24"],mcp:["#6d28d9","#c4b5fd"],builder:["#0e7490","#67e8f9"],checkout:["#047857","#6ee7b7"],oposhop:["#b45309","#fbbf24"],projects:["#0369a1","#7dd3fc"],delzonic:["#be185d","#f9a8d4"],pinsevo:["#b91c1c","#fca5a5"],activity:["#15803d","#86efac"],skills:["#0f766e","#5eead4"],education:["#a16207","#fde047"],resume:["#c62828","#ff9e80"],connectors:["#1d4ed8","#93c5fd"],contact:["#c2410c","#fdba74"],
- linkedin:["#0a66c2","#5aa9ff"],github:["#24292f","#a78bfa"],x:["#0f0f10","#9ca3af"],chrome:["#1a73e8","#34d399"],mail:["#2f5bff","#a78bfa"],postman:["#e8542a","#ffb38a"],redhat:["#b91c1c","#fca5a5"],gssoc:["#a16207","#fde68a"],btech:["#4338ca","#a5b4fc"],lightning:["#b45309","#fde047"]};
+ linkedin:["#0a66c2","#5aa9ff"],github:["#24292f","#a78bfa"],x:["#0f0f10","#9ca3af"],chrome:["#1a73e8","#34d399"],mail:["#2f5bff","#a78bfa"],postman:["#e8542a","#ffb38a"],redhat:["#b91c1c","#fca5a5"],gssoc:["#a16207","#fde68a"],btech:["#4338ca","#a5b4fc"],senior:["#0e7490","#67e8f9"],school:["#15803d","#86efac"],beyond:["#9d174d","#f9a8d4"],
+ naruto:["#c2410c","#fdba74"],onepiece:["#b91c1c","#fde047"],demonslayer:["#064e3b","#34d399"],sololeveling:["#1e1b4b","#818cf8"],inception:["#334155","#fbbf24"],shutter:["#1f2937","#93c5fd"],scifi:["#0b1026","#a78bfa"],drama:["#7f1d1d","#fda4af"],lightning:["#b45309","#fde047"]};
 const hueOf=k=>{const p=typeof PJ!=="undefined"&&PJ.find(q=>q.id===k);return p?[p.h1,p.h2]:HUE[k]||["#4f46e5","#a5b4fc"]};
 const lc=({href,ext,attrs="",k,ic,t,s,go="Open",pv,tag})=>{tag=tag||(href?"a":"button");const [h1,h2]=hueOf(k);
   return `<${tag} class="lc"${href?` href="${href}"${ext?' target="_blank" rel="noopener noreferrer"':""}`:tag==="button"?' type="button"':""} ${attrs}${pv?` data-pv="${pv}"`:""} style="--h1:${h1};--h2:${h2}"><span class="lc-cv" aria-hidden="true">${ic}</span><span class="lc-tx"><b>${t}</b><small>${s}</small></span>${go?`<span class="lc-go">${go}${ext?EXT:ARR}</span>`:""}</${tag}>`};
@@ -824,7 +860,7 @@ const chats={
   P(`He joined as an intern in September 2024 and became an Associate Software Engineer in June 2025. Since then he has worked across almost every layer of the product:`),
   `<ul><li><b>AI website builder.</b> Re-architected the drag-and-drop website builder into one that generates a complete, editable store with AI.</li><li><b>MCP server for AI agents.</b> Built from scratch, so agents can edit stores and run Meta Ads, cross-sells, content and SEO.</li><li><b>Checkout and payments.</b> One checkout for regular and subscription orders, with Stripe and PayPal.</li><li><b>One-click upsells.</b> Post-purchase offers that charge the saved card with no re-entry.</li><li><b>Everyday product work.</b> Tax fixes, Facebook Catalog price sync, image performance, data migrations and seller-reported issues.</li></ul>`,
   P(`On the side he has built two SaaS products with real users, from scratch to deployment and customer support: <b>Delzonic</b> (868+ installs, 5.0 rating) and <b>Pinsevo</b> (~100 active users). He also built the admin dashboard and deployment for a client game, <b>CamoGearFinder</b>.`),
-  fu([["everbee","What does he do at EverBee?"],["mcp","Tell me about the MCP server"],["projects","Show me his projects"]])]},
+  fu([["everbee","What does he do at EverBee?"],["mcp","Tell me about the MCP server"],["projects","Show me his projects"],["beyond","Beyond code"]])]},
  everbee:{t:"Building OpoShop at EverBee",q:"What does he do at EverBee?",a:[
   tool("Reading experience","Read experience",'read_experience({ company: "EverBee.io" })'),
   P(`<b>Associate Software Engineer</b> since Jun 2025, after joining as a Software Engineer Intern in Sep 2024. OpoShop is EverBee's e-commerce platform for Etsy and independent sellers: an AI website builder and online store, a Shopify alternative.`),
@@ -893,8 +929,8 @@ const chats={
   fu([["everbee","What does he build at EverBee?"],["projects","Show me his projects"]])]},
  education:{t:"Education and certifications",q:"Where did he study?",a:[
   tool("Reading education","Read education",'read_profile({ section: "education" })'),
-  P(`<b>B.Tech, Computer Science Engineering</b>, Chandigarh Engineering College (CGC), Landran.`),
-  `<div class="lc-grp"><div class="lcs one">${lc({tag:"div",k:"btech",ic:IC.cap,t:"B.Tech, Computer Science Engineering",s:"Chandigarh Engineering College (CGC), Landran",go:"",pv:"e:btech"})}</div><h3>Certifications and achievements</h3><div class="lcs conns">${lc({href:"https://badgr.com/public/assertions/ioAwcdnUSqm0PgKSi_FmwA",ext:1,k:"postman",ic:IC.badge,t:"Postman Student Expert",s:"API Fundamentals · verified badge",go:"Verify",pv:"e:postman"})}${lc({tag:"div",k:"redhat",ic:IC.cloud,t:"Red Hat DO101",s:"Introduction to OpenShift Applications",go:"",pv:"e:redhat"})}${lc({tag:"div",k:"gssoc",ic:IC.code,t:"GirlScript Summer of Code",s:"Open-source contributor, 2023",go:"",pv:"e:gssoc"})}${lc({tag:"div",k:"lightning",ic:IC.bolt,t:"“The Lightning” award",s:"EverBee, for going above and beyond",go:"",pv:"e:lightning"})}</div></div>`,
+  P(`<b>B.Tech, Computer Science Engineering</b> at Chandigarh Engineering College (CGC), Landran, with a CGPA of <b>7.13</b>.`),
+  `<div class="lc-grp"><div class="lcs edu">${lc({tag:"div",k:"btech",ic:IC.cap,t:"B.Tech, Computer Science Engineering",s:"Chandigarh Engineering College (CGC), Landran · CGPA 7.13",go:"",pv:"e:btech"})}${lc({tag:"div",k:"senior",ic:IC.school,t:"Classes 11 to 12",s:"Government Model Senior Secondary School 33, Chandigarh",go:"",pv:"e:senior"})}${lc({tag:"div",k:"school",ic:IC.school,t:"Classes 1 to 10",s:"Guru Har Krishan Public School",go:"",pv:"e:school"})}</div><h3>Certifications and achievements</h3><div class="lcs conns">${lc({href:"https://badgr.com/public/assertions/ioAwcdnUSqm0PgKSi_FmwA",ext:1,k:"postman",ic:IC.badge,t:"Postman Student Expert",s:"API Fundamentals · verified badge",go:"Verify",pv:"e:postman"})}${lc({tag:"div",k:"redhat",ic:IC.cloud,t:"Red Hat DO101",s:"Introduction to OpenShift Applications",go:"",pv:"e:redhat"})}${lc({tag:"div",k:"gssoc",ic:IC.code,t:"GirlScript Summer of Code",s:"Open-source contributor, 2023",go:"",pv:"e:gssoc"})}${lc({tag:"div",k:"lightning",ic:IC.bolt,t:"“The Lightning” award",s:"EverBee, for going above and beyond",go:"",pv:"e:lightning"})}</div></div>`,
   fu([["connectors","Where can I find him?"]])]},
  connectors:{t:"Connectors: find Abhishek online",q:"Where can I find him online?",a:[
   tool("Checking connectors",`${conns.length} connectors connected`,'list_connectors({ status: "connected" })'),
@@ -906,6 +942,11 @@ const chats={
   P(`Here's his latest one-page resume. Open it to read it here, or download the PDF.`),
   `<div class="res-card" data-pv="a:resume"><span class="rs-ic">${I.doc}</span><div class="rs-t"><b>Abhishek_Kumar_Resume.pdf</b><small>One page · PDF</small></div><button class="mini" data-art="resume">View</button><a class="mini pri" href="${RES}" download="Abhishek_Kumar_Resume.pdf">${I.dl} Download</a></div>`,
   fu([["contact","How do I reach him?"],["projects","Show me his projects"]])]},
+ beyond:{t:"Beyond code: anime and movies",q:"What does he enjoy outside work?",a:[
+  tool("Reading interests","Read interests",'read_profile({ section: "interests" })'),
+  P(`“When I'm not shipping code, I'm usually watching anime or a good mind-bending movie.”`),
+  `<div class="lc-grp"><h3>Anime</h3><div class="lcs fav">${["naruto","onepiece","demonslayer","sololeveling"].map(favCard).join("")}</div><h3>Movies and genres</h3><div class="lcs fav">${["inception","shutter","scifi","drama"].map(favCard).join("")}</div><p class="fav-more">…and many more.</p></div>`,
+  fu([["about","Who is Abhishek?"],["projects","Show me his projects"]])]},
  contact:{t:"Get in touch",q:"How do I reach him?",a:[
   tool("Opening contact card","Opened contact card",'open_contact_card()'),
   P(`<span class="guess">He's looking for full-stack roles where he can work on product, payments or AI agent tooling.</span> Email is the fastest way to reach him.`),
@@ -913,7 +954,7 @@ const chats={
   art("resume","Resume.pdf","Full resume, one page"),
   fu([["projects","Show me his projects"],["everbee","What does he do at EverBee?"]])]}
 };
-const order=["about","everbee","builder","mcp","checkout","projects","delzonic","pinsevo","activity","skills","education","resume","connectors","contact"];
+const order=["about","everbee","builder","mcp","checkout","projects","delzonic","pinsevo","activity","skills","education","beyond","resume","connectors","contact"];
 const skills=[["Languages","JavaScript, TypeScript, Ruby, SQL, HTML, CSS, Python"],["Frontend","React, Next.js, Chrome extensions, responsive UI, drag-and-drop website builders"],["Backend","Node.js, Ruby on Rails, REST APIs, Socket.io, Redis, BullMQ, job queues, web scraping, data migrations"],["AI","AI agents, MCP servers, LLM APIs, LangChain, prompt engineering, AI content generation"],["Data and cloud","PostgreSQL, MongoDB, Supabase, Docker, AWS S3, Cloudflare R2, Vercel, Railway, Google Cloud Run, Upstash"],["DevOps and servers","Nginx, Linux VPS servers, CI/CD with GitHub, Docker, deployments"],["Payments and commerce","Stripe, PayPal, PayPal subscriptions, Etsy API, Pinterest API, Meta Ads, Meta Pixel, Facebook Catalog, Resend"],["Tools","Git, GitHub, Jira, Postman, AI coding tools"]];
 
 /* project folders: portfolio documents written from the resume until the repos can be read */
@@ -1013,6 +1054,7 @@ const CI=(()=>{const sv=(c,d)=>`<span class="ci" style="--c:${c}"><svg viewBox="
  education:sv("#ca8a04",'<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>'),
  resume:sv("#e5484d",'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'),
  connectors:sv("#3b82f6",'<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>'),
+ beyond:sv("#db2777",'<path d="M4 11h16v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="m4 11-.9-3.3a1 1 0 0 1 .7-1.2l13.5-3.6a1 1 0 0 1 1.2.7L19 6.5zM7.5 5.6l2.6 3.2M12.4 4.3 15 7.5"/>'),
  contact:sv("#f97316",'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>')}})();
 
 const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -1066,7 +1108,7 @@ async function play(body,c){
 }
 function route(text){
   const t=text.toLowerCase();
-  const rules=[["connectors",/social|twitter|\bx\b|online|profile|connector|follow/],["resume",/resume|\bcv\b|download/],["contact",/contact|email|reach|hire|phone|talk/],["activity",/github|commit|contribut|active|activity|graph|streak/],["mcp",/mcp|agent|tool/],["checkout",/checkout|payment|stripe|paypal|upsell|cross-?sell|subscription|tax|catalog|meta pixel/],["builder",/builder|ai website|generate.*store|storefront|onboarding/],["delzonic",/delzonic|tiktok|extension|chrome/],["pinsevo",/pinsevo|pinterest|\bpins?\b/],["projects",/project|built|side|saas|portfolio|deal ?iq|real estate|3d|mockup|t-?shirt|hoodie|auth|landing|modern ui|pizza|socket|camo|camogear|game/],["everbee",/everbee|oposhop|job|work|experience|role|company/],["skills",/skill|stack|tech|react|next|node|rails|ruby|language|typescript/],["education",/study|education|college|degree|cert|award/],["about",/who|about|intro|yourself|summary|hi\b|hello/]];
+  const rules=[["beyond",/anime|movies?\b|hobb|interests?|\bwatch|naruto|one piece|demon slayer|solo level|inception|shutter island|beyond code|free time|outside work/],["connectors",/social|twitter|\bx\b|online|profile|connector|follow/],["resume",/resume|\bcv\b|download/],["contact",/contact|email|reach|hire|phone|talk/],["activity",/github|commit|contribut|active|activity|graph|streak/],["mcp",/mcp|agent|tool/],["checkout",/checkout|payment|stripe|paypal|upsell|cross-?sell|subscription|tax|catalog|meta pixel/],["builder",/builder|ai website|generate.*store|storefront|onboarding/],["delzonic",/delzonic|tiktok|extension|chrome/],["pinsevo",/pinsevo|pinterest|\bpins?\b/],["projects",/project|built|side|saas|portfolio|deal ?iq|real estate|3d|mockup|t-?shirt|hoodie|auth|landing|modern ui|pizza|socket|camo|camogear|game/],["everbee",/everbee|oposhop|job|work|experience|role|company/],["skills",/skill|stack|tech|react|next|node|rails|ruby|language|typescript/],["education",/study|education|college|degree|cert|award/],["about",/who|about|intro|yourself|summary|hi\b|hello/]];
   const hit=rules.find(([,re])=>re.test(t));return hit?hit[0]:null;
 }
 function fallback(text){
@@ -1255,9 +1297,12 @@ function pvLocal(key){const [t,k]=key.split(":");
     if(k==="activity")return{host:"activity.graph",html:pvFacts("GitHub activity",[`<b>${fmt(L12)}</b> contributions in the last 12 months`,`<b>${fmt(YNOW)}</b> so far in ${SNAP.getFullYear()}`,`<b>${fmt(ALL)}</b> since January 2024`])};
     const f=folders[k];if(f){const names=Object.keys(f.files),v=f.files[names[0]];return{host:f.title+(f.single?"":"/"),html:`<div class="pvc"><b class="pvc-t">${esc(f.title)}${f.single?"":"/"}</b><div class="pvc-files">${names.map(n=>`<span>${I.doc}${esc(n)}</span>`).join("")}</div><p>${esc(strip(typeof v==="function"?"":v).slice(0,170))}…</p></div>`}}}
   if(t==="s"){const c=chats[k];if(c){const first=c.a.find(x=>x&&x.p);return{host:"Ask Abhishek",html:`<div class="pvc"><span class="pvc-q">${esc(c.q)}</span><b class="pvc-t">${esc(c.t)}</b><p>${esc(first?strip(first.p).slice(0,190):"")}${first&&strip(first.p).length>190?"…":""}</p></div>`}}}
+  if(t==="f"&&FAV[k]){const [ti,ty,g]=FAV[k];return{host:ty==="Genre"?"Favourite genre":ty==="Anime"?"Anime":"Movie",html:`<div class="pvf"><div class="pvf-cv">${cover(k)}</div><div class="pvf-tx"><span class="pvf-ty">${ty}</span><b>${ti}</b><small>${g}</small></div></div>`}}
   if(t==="e"){const E={
     everbee:["everbee.io",pvFacts("EverBee · OpoShop",["Associate Software Engineer, <b>Jun 2025 – Present</b>","Software Engineer Intern, <b>Sep 2024 – May 2025</b>","Remote, US-based team","Won <b>“The Lightning”</b> award"])],
-    btech:["Education",pvFacts("B.Tech, Computer Science",["Chandigarh Engineering College (CGC), Landran","CGPA <b>7.13</b>"])],
+    btech:["College",pvFacts("B.Tech, Computer Science",["Chandigarh Engineering College (CGC), Landran","CGPA <b>7.13</b>"])],
+    senior:["Classes 11 to 12",pvFacts("Senior secondary",["Classes 11 to 12","Government Model Senior Secondary School 33","Chandigarh"])],
+    school:["Classes 1 to 10",pvFacts("Schooling",["Classes 1 to 10","Guru Har Krishan Public School"])],
     postman:["badgr.com",pvFacts("Postman Student Expert",["API Fundamentals","Verified badge on Badgr","Opens the badge in a new tab"])],
     redhat:["Certification",pvFacts("Red Hat DO101",["Introduction to OpenShift Applications","Deploying apps on OpenShift"])],
     gssoc:["Open source",pvFacts("GirlScript Summer of Code",["Contributor, <b>2023</b>","Open-source program for student contributors"])],
@@ -1318,13 +1363,14 @@ function applyTheme(anim){const t=store.get("ak-theme2",{t:"default",m:"system"}
   if(t.t!=="default"||t.m==="system")delete r.dataset.theme;else r.dataset.theme=t.m;
   const dark=t.t==="default"?(t.m==="dark"||(t.m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches)):!!DARKTH[t.t];
   document.querySelector('meta[name=theme-color]').content=getComputedStyle(r).getPropertyValue("--bg").trim().startsWith("#")?getComputedStyle(r).getPropertyValue("--bg").trim():(dark?"#101012":"#ffffff");
-  $("themePop").innerHTML=`<h5>Theme</h5><div class="th-list">${THEMES.map(([k,n,b1,b2,ac])=>`<button data-th-pick="${k}" aria-pressed="${t.t===k}"><span class="th-prev" style="--b1:${b1};--b2:${b2};--ac:${ac}"><i></i><i></i><i></i></span>${n}</button>`).join("")}</div>${t.t==="default"?`<h5>Appearance</h5><div class="seg th-seg">${MODES.map(([k,n])=>`<button data-mode="${k}" class="${t.m===k?"on":""}" aria-pressed="${t.m===k}">${n}</button>`).join("")}</div>`:""}<label class="lq-tg"><span><b>Liquid background</b><small>Swirls with your cursor</small></span><input type="checkbox" role="switch" id="lqToggle"${store.get("ak-liquid",true)!==false?" checked":""}><i aria-hidden="true"></i></label>`}
+  $("themePop").innerHTML=`<h5>Theme</h5><div class="th-list">${THEMES.map(([k,n,b1,b2,ac])=>`<button data-th-pick="${k}" aria-pressed="${t.t===k}"><span class="th-prev" style="--b1:${b1};--b2:${b2};--ac:${ac}"><i></i><i></i><i></i></span>${n}</button>`).join("")}</div>${t.t==="default"?`<h5>Appearance</h5><div class="seg th-seg">${MODES.map(([k,n])=>`<button data-mode="${k}" class="${t.m===k?"on":""}" aria-pressed="${t.m===k}">${n}</button>`).join("")}</div>`:""}<div class="lq-tg"><span><b>Liquid background</b><small>Swirls softly with your cursor</small></span><div class="seg lq-seg" role="radiogroup" aria-label="Liquid background">${[["off","Off"],["subtle","Subtle"],["lively","Lively"]].map(([k,n])=>`<button type="button" role="radio" data-lq="${k}" aria-checked="${(window.liquid?window.liquid.level:store.get("ak-liquid2","subtle"))===k}" class="${(window.liquid?window.liquid.level:store.get("ak-liquid2","subtle"))===k?"on":""}">${n}</button>`).join("")}</div></div>`}
 applyTheme();
 $("themeBtn").onclick=e=>{e.stopPropagation();const p=$("themePop"),o=p.hidden;p.hidden=!o;$("themeBtn").setAttribute("aria-expanded",String(o));if(o)p.querySelector("button[aria-pressed=true]")?.focus()};
 document.addEventListener("click",e=>{const pop=$("themePop");const tp=e.target.closest("[data-th-pick]"),md=e.target.closest("[data-mode]");
   if(tp||md){const t=store.get("ak-theme2",{t:"default",m:"system"});if(tp)t.t=tp.dataset.thPick;if(md)t.m=md.dataset.mode;store.set("ak-theme2",t);applyTheme(true);(pop.querySelector(tp?`[data-th-pick="${t.t}"]`:`[data-mode="${t.m}"]`))?.focus();toast((tp?THEMES.find(x=>x[0]===t.t)[1]:MODES.find(x=>x[0]===t.m)[1])+" theme on");return}
   if(!e.target.closest(".th-wrap")&&!pop.hidden){pop.hidden=true;$("themeBtn").setAttribute("aria-expanded","false")}});
-document.addEventListener("change",e=>{if(e.target.id==="lqToggle"){const v=e.target.checked;if(window.liquid)window.liquid.set(v);else store.set("ak-liquid",v);toast(`Liquid background ${v?"on":"off"}`)}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lq]");if(!b)return;const v=b.dataset.lq;if(window.liquid)window.liquid.set(v);else store.set("ak-liquid2",v);
+  b.parentElement.querySelectorAll("[data-lq]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",String(on))});toast(`Liquid background: ${b.textContent}`)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("themePop").hidden){$("themePop").hidden=true;$("themeBtn").setAttribute("aria-expanded","false");$("themeBtn").focus()}});
 /* answer styles: the same pre-written answers, trimmed, expanded or reordered */
 const PERSONAS=[
@@ -1337,7 +1383,7 @@ let PERSONA=(PERSONAS.find(x=>x[0]===store.get("ak-persona","balanced"))||PERSON
 const KEYFACTS=()=>`<div class="kf" role="list" aria-label="Key facts">${[["2+ yrs","EverBee, remote US team"],["868+","Delzonic installs"],["~100","Pinsevo active users"],[fmt(L12),"GitHub contributions, 12 months"],["5 days","Available to join"]].map(([b,t])=>`<div class="kf-i" role="listitem"><b>${b}</b><small>${t}</small></div>`).join("")}</div>`;
 const firstSentence=h=>{const d=document.createElement("div");d.innerHTML=h;const t=d.textContent;const m=t.match(/^[\s\S]*?[.!?](?=\s|$)/);if(!m||m[0].length>=t.trim().length)return h;
   let left=m[0].length;const walk=n=>{for(const c of [...n.childNodes]){if(left<=0){c.remove();continue}if(c.nodeType===3){if(c.textContent.length>left){c.textContent=c.textContent.slice(0,left)}left-=c.textContent.length}else walk(c)}};walk(d);return d.innerHTML};
-const CORE=new Set(["contact","connectors","resume","projects","activity","skills"]);
+const CORE=new Set(["contact","connectors","resume","projects","activity","skills","beyond","education"]);
 function shape(c){const k=Object.keys(chats).find(x=>chats[x]===c),parts=c.a.slice(),isFu=x=>typeof x==="string"&&x.startsWith('<div class="follow">'),isTool=x=>x&&x.tool,isP=x=>x&&x.p;
   if(PERSONA==="concise"){const lead=parts.find(isP),out=[];const t=parts.find(isTool);if(t)out.push(t);if(lead)out.push(P(firstSentence(lead.p)));if(CORE.has(k))parts.forEach(x=>{if(!isP(x)&&!isTool(x)&&!isFu(x))out.push(x)});out.push(...parts.filter(isFu));return out}
   if(PERSONA==="recruiter"){const out=parts.filter(isTool);out.push(KEYFACTS());out.push(...parts.filter(x=>!isTool(x)));return out}

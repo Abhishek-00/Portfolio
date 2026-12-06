@@ -4,12 +4,17 @@
    Falls back to a soft static gradient without WebGL2, under reduced motion, or when turned off. */
 (() => {
   const root = document.documentElement;
-  const KEY = "ak-liquid";
+  const KEY = "ak-liquid2", OLD = "ak-liquid";
+  // three levels: off, subtle (default) and lively; the old on/off setting maps to off or subtle
+  const LEVELS = { subtle: { gain: .38, splat: .55, rad: .7, force: .6, fade: 1.6, drift: .5 }, lively: { gain: .85, splat: .85, rad: .9, force: .85, fade: .95, drift: .8 } };
+  try { if (localStorage.getItem(KEY) === null && localStorage.getItem(OLD) !== null) localStorage.setItem(KEY, JSON.stringify(JSON.parse(localStorage.getItem(OLD)) === false ? "off" : "subtle")); } catch {}
+  const level = () => { try { const v = JSON.parse(localStorage.getItem(KEY) ?? '"subtle"'); return v in LEVELS || v === "off" ? v : "subtle"; } catch { return "subtle"; } };
+  let L = LEVELS[level()] || LEVELS.subtle;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const coarse = matchMedia("(pointer: coarse)").matches;
   const lowPower = (navigator.hardwareConcurrency || 8) <= 4 && (navigator.deviceMemory || 8) <= 4;
 
-  const enabled = () => { try { return JSON.parse(localStorage.getItem(KEY) ?? "true") !== false; } catch { return true; } };
+  const enabled = () => level() !== "off";
 
   // static fallback: a soft two-hue gradient behind the main column
   const still = document.createElement("div");
@@ -134,25 +139,35 @@
     for (let i = 0; i < 18; i++) { gl.uniform1i(u.prs, prs.r.bind(0)); blit(prs.w); prs.swap(); }
     u = use("grad", vel.tx); gl.uniform1i(u.prs, prs.r.bind(0)); gl.uniform1i(u.vel, vel.r.bind(1)); blit(vel.w); vel.swap();
     u = use("advect", vel.tx); gl.uniform2f(u.stx, vel.tx[0], vel.tx[1]); gl.uniform1i(u.vel, vel.r.bind(0)); gl.uniform1i(u.src, vel.r.bind(0)); gl.uniform1f(u.dt, dt); gl.uniform1f(u.diss, .25); blit(vel.w); vel.swap();
-    u = use("advect", dye.tx); gl.uniform2f(u.stx, vel.tx[0], vel.tx[1]); gl.uniform1i(u.vel, vel.r.bind(0)); gl.uniform1i(u.src, dye.r.bind(1)); gl.uniform1f(u.dt, dt); gl.uniform1f(u.diss, .7); blit(dye.w); dye.swap();
+    u = use("advect", dye.tx); gl.uniform2f(u.stx, vel.tx[0], vel.tx[1]); gl.uniform1i(u.vel, vel.r.bind(0)); gl.uniform1i(u.src, dye.r.bind(1)); gl.uniform1f(u.dt, dt); gl.uniform1f(u.diss, L.fade); blit(dye.w); dye.swap();
   }
 
   function draw() {
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    const u = use("show", dye.tx); gl.uniform1i(u.dye, dye.r.bind(0)); gl.uniform1f(u.str, strength); blit(null);
+    const u = use("show", dye.tx); gl.uniform1i(u.dye, dye.r.bind(0)); gl.uniform1f(u.str, strength * L.gain * calm); blit(null);
     gl.disable(gl.BLEND);
   }
 
   /* ---------- input and ambient drift ---------- */
   const pts = new Map();
   let lastMove = 0, raf = 0, running = false, last = 0, ci = 0, idleT = 0;
-  const pick = (k) => { const c = palette[(ci++ + (k || 0)) % palette.length]; const m = .32 + Math.random() * .16; return c.map((v) => v * m); };
+  // auto-calm: ease down while reading, scrolling or typing, back up after 1.5s of quiet
+  let calm = 1, busyUntil = 0;
+  const hush = () => { busyUntil = performance.now() + 1500; };
+  addEventListener("scroll", hush, { passive: true, capture: true });
+  addEventListener("wheel", hush, { passive: true });
+  addEventListener("keydown", hush, { passive: true });
+  addEventListener("input", hush, { passive: true });
+  const pick = (k) => { const c = palette[(ci++ + (k || 0)) % palette.length]; const m = (.32 + Math.random() * .16) * L.splat; return c.map((v) => v * m); };
   function onMove(e) {
     if (!running) return;
     const x = e.clientX / innerWidth, y = 1 - e.clientY / innerHeight, p = pts.get(e.pointerId);
+    const over = !!(e.target && e.target.closest && e.target.closest("#thread .msg, .pane, .box, .pop, .th-pop, .mp-pop"));
+    if (over) busyUntil = performance.now() + 1500;
     if (p) { const dx = x - p.x, dy = y - p.y; if (Math.abs(dx) + Math.abs(dy) > 0) { p.dx += dx; p.dy += dy; } p.x = x; p.y = y; }
     else pts.set(e.pointerId, { x, y, dx: 0, dy: 0, c: pick() });
+    pts.get(e.pointerId).over = over;
     lastMove = performance.now();
   }
   const onLeave = (e) => pts.delete(e.pointerId);
@@ -167,8 +182,9 @@
   function frame(now) {
     raf = 0; if (!running) return;
     const dt = Math.min(.033, (now - last) / 1000 || .016); last = now;
+    const target = now < busyUntil ? .45 : 1; calm += (target - calm) * Math.min(1, dt * (target < calm ? 4 : 1.2));
     for (const p of pts.values()) {
-      if (p.dx || p.dy) { const f = 5200; splat(p.x, p.y, p.dx * f, p.dy * f, p.c, coarse ? .6 : .42); p.dx = p.dy = 0;
+      if (p.dx || p.dy) { const f = 5200 * L.force, w = p.over ? .4 : 1; splat(p.x, p.y, p.dx * f, p.dy * f, p.c.map((v) => v * w), (coarse ? .6 : .42) * L.rad); p.dx = p.dy = 0;
         if (Math.random() < .02) p.c = pick(); }
     }
     // ambient: two slow currents that orbit the screen so the surface is never still
@@ -176,8 +192,8 @@
     if (now - idleT > (now - lastMove > 2500 ? 120 : 300)) {
       idleT = now;
       for (let i = 0; i < 2; i++) {
-        const a = t * (.11 + i * .05) + i * 2.4, x = .5 + Math.cos(a) * (.32 - i * .06), y = .5 + Math.sin(a * 1.3) * (.3 - i * .05);
-        splat(x, y, -Math.sin(a) * 90, Math.cos(a * 1.3) * 90, palette[i].map((v) => v * .03), .9);
+        const a = t * (.11 + i * .05) * L.drift + i * 2.4, x = .5 + Math.cos(a) * (.32 - i * .06), y = .5 + Math.sin(a * 1.3) * (.3 - i * .05);
+        splat(x, y, -Math.sin(a) * 90 * L.drift, Math.cos(a * 1.3) * 90 * L.drift, palette[i].map((v) => v * .03 * L.splat), .9);
       }
     }
     step(dt); draw();
@@ -220,9 +236,10 @@
 
   window.liquid = {
     get on() { return enabled(); },
-    set(v) { try { localStorage.setItem(KEY, JSON.stringify(!!v)); } catch {} setMode(); },
+    get level() { return level(); },
+    set(v) { v = v === true ? "subtle" : v === false ? "off" : v; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} L = LEVELS[level()] || LEVELS.subtle; setMode(); },
     get running() { return running; },
   };
-  if (!ok) { window.liquid.set = (v) => { try { localStorage.setItem(KEY, JSON.stringify(!!v)); } catch {} root.classList.toggle("lq-on", !!v); }; root.classList.toggle("lq-on", enabled()); readTheme(); }
+  if (!ok) { window.liquid.set = (v) => { v = v === true ? "subtle" : v === false ? "off" : v; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} root.classList.toggle("lq-on", v !== "off"); }; root.classList.toggle("lq-on", enabled()); readTheme(); }
   else setMode();
 })();
