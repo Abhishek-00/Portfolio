@@ -270,6 +270,41 @@ pre{background:var(--side);border:1px solid var(--line);border-radius:12px;paddi
 .yr b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
 .key{display:flex;gap:14px;font-size:12.5px;color:var(--mute);flex-wrap:wrap}
 .key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+/* message actions */
+.msg.user{flex-direction:column;align-items:flex-end}
+.msg.bot .body{position:relative}
+.acts,.uacts{display:flex;align-items:center;gap:2px;margin-top:6px;opacity:0;transition:opacity .2s;position:relative}
+.uacts{margin-top:4px}
+.msg:hover .acts,.msg:focus-within .acts,.msg:hover .uacts,.msg:focus-within .uacts{opacity:1}
+@media(hover:none){.acts,.uacts{opacity:.75}}
+.acts .sep{width:1px;height:16px;background:var(--line2);margin:0 4px}
+.ab{position:relative;width:30px;height:30px;border:0;background:none;border-radius:8px;display:grid;place-items:center;color:var(--mute);cursor:pointer;transition:background .15s,color .15s}
+.ab svg{width:16px;height:16px}
+.ab:hover,.ab:focus-visible{background:var(--hover);color:var(--ink);outline:none}
+.ab:focus-visible{box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 45%,transparent)}
+.ab.on{color:var(--acc)}
+.ab[data-tip]:hover::after,.ab[data-tip]:focus-visible::after,.rp[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font:500 11.5px Geist,sans-serif;padding:4px 8px;border-radius:7px;background:light-dark(#18181b,#ededef);color:light-dark(#fff,#18181b);pointer-events:none;z-index:20}
+.reacts{display:flex;flex-wrap:wrap;gap:6px}
+.reacts:empty{display:none}
+.reacts:not(:empty){margin-top:4px}
+.rp{position:relative;display:inline-flex;align-items:center;gap:5px;border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line2));background:var(--accbg);border-radius:99px;padding:2px 9px;font-size:14px;cursor:pointer;min-height:28px}
+.rp b{font:600 12px Geist,sans-serif;color:var(--acc)}
+.emo-pop{position:absolute;bottom:calc(100% + 6px);left:0;display:flex;gap:2px;padding:5px;border-radius:14px;background:var(--card);border:1px solid var(--line2);box-shadow:var(--sh);z-index:30;animation:fadein .18s both}
+.emo-pop button{width:34px;height:34px;border:0;background:none;border-radius:9px;font-size:19px;cursor:pointer;transition:transform .15s,background .15s}
+.emo-pop button:hover,.emo-pop button:focus-visible{background:var(--hover);transform:scale(1.15);outline:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);background:light-dark(#18181b,#ededef);color:light-dark(#fff,#18181b);font:500 13px Geist,sans-serif;padding:8px 14px;border-radius:10px;box-shadow:var(--sh);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.rc{position:relative;display:flex;align-items:center}
+.rc .chat-link{padding-right:34px}
+.rc-more{position:absolute;right:4px;width:26px;height:26px;border:0;background:none;border-radius:7px;color:var(--mute);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s,background .15s}
+.rc-more svg{width:16px;height:16px}
+.rc:hover .rc-more,.rc-more:focus-visible,.rc-more[aria-expanded=true]{opacity:1}
+.rc-more:hover,.rc-more:focus-visible,.rc-more[aria-expanded=true]{background:var(--line2);outline:none}
+@media(hover:none){.rc-more{opacity:.7}}
+.rc-menu{position:absolute;right:4px;top:calc(100% + 2px);z-index:40;background:var(--card);border:1px solid var(--line2);border-radius:10px;box-shadow:var(--sh);padding:4px;min-width:140px}
+.rc-menu button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:7px;padding:7px 10px;font-size:13px;cursor:pointer;color:#d93636}
+.rc-menu button:hover,.rc-menu button:focus-visible{background:color-mix(in srgb,#d93636 10%,transparent);outline:none}
+.rc-restore{display:block;margin:6px 10px;border:0;background:none;padding:0;font-size:12.5px;color:var(--acc);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 /* featured projects: animated gradient outline in the card's own colours */
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 .pc.feat{border:1.5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--ang),var(--h2),var(--h1),color-mix(in srgb,var(--h2) 40%,#fff),var(--h1),var(--h2)) border-box;box-shadow:0 10px 30px -16px var(--glow),0 0 22px -10px var(--glow);animation:spin-ang 6s linear infinite}
@@ -393,7 +428,7 @@ const app=$("app"),thread=$("thread"),scroll=$("scroll"),input=$("input"),send=$
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const EMAIL="abhishekak040@gmail.com";
-const I={
+const I={dots:`<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>`,copy:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>`,smile:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>`,link:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>`,retry:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>`,up:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h5.5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.3 20H7"/></svg>`,down:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 13V4h3v9zM17 13l-4 7a2 2 0 0 1-3-2l1-4H5.5a2 2 0 0 1-2-2.3l1.2-6A2 2 0 0 1 6.7 4H17"/></svg>`,edit:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>`,
  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
  folder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
  chev:'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>',
@@ -512,7 +547,7 @@ const chats={
   art("pinsevo","pinsevo/","README, features, stack and architecture"),
   fu([["delzonic","And Delzonic?"],["connectors","Where can I find him?"]])]},
  skills:{t:"Skills and stack",q:"What's his stack?",a:[
-  tool("Reading skills","Read 6 skill groups",'read_profile({ section: "skills" })'),
+  tool("Reading skills","Read 7 skill groups",'read_profile({ section: "skills" })'),
   P(`Here's what he works with, grouped by area.`),
   {tools:1},
   fu([["education","Education and certifications"],["connectors","Where can I find him?"]])]},
@@ -540,7 +575,7 @@ const chats={
   art("resume","Resume.pdf","Full resume, one page")]}
 };
 const order=["about","everbee","mcp","projects","delzonic","pinsevo","activity","skills","education","connectors","contact"];
-const skills=[["Languages","JavaScript, TypeScript, Ruby, SQL, HTML, CSS, Python"],["Frontend","React, Next.js, Chrome extensions, responsive UI"],["Backend","Node.js, Ruby on Rails, REST APIs, Socket.io, Redis, BullMQ, job queues, web scraping"],["AI","AI agents, MCP servers, LLM APIs, LangChain, prompt engineering"],["Data and cloud","PostgreSQL, MongoDB, Supabase, Docker, AWS S3, Cloudflare R2, Vercel, Railway, Upstash"],["Integrations","Stripe, PayPal, Etsy API, Pinterest API, Meta Ads, Resend"]];
+const skills=[["Languages","JavaScript, TypeScript, Ruby, SQL, HTML, CSS, Python"],["Frontend","React, Next.js, Chrome extensions, responsive UI"],["Backend","Node.js, Ruby on Rails, REST APIs, Socket.io, Redis, BullMQ, job queues, web scraping"],["AI","AI agents, MCP servers, LLM APIs, LangChain, prompt engineering"],["Data and cloud","PostgreSQL, MongoDB, Supabase, Docker, AWS S3, Cloudflare R2, Vercel, Railway, Upstash"],["DevOps and servers","Nginx, Linux VPS servers, CI/CD with GitHub, Docker, deployments"],["Integrations","Stripe, PayPal, Etsy API, Pinterest API, Meta Ads, Resend"]];
 
 /* project folders: portfolio documents written from the resume until the repos can be read */
 const pend="";
@@ -586,7 +621,9 @@ PJ.filter(p=>p.feat).forEach(p=>{folders[p.id]={title:p.id,files:{
   "stack.json":`<h2>Stack</h2>${chipList(p.stack)}`}}});
 
 let busy=false;
-const renderRecents=f=>{const q=(f||"").toLowerCase();$("recents").innerHTML=order.filter(k=>chats[k].t.toLowerCase().includes(q)).map(k=>`<button class="chat-link" data-open="${k}">${esc(chats[k].t)}</button>`).join("")||`<p class="note" style="padding:6px 10px">No chats match.</p>`};
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const renderRecents=f=>{const q=(f||"").toLowerCase(),hid=store.get("ak-hidden",[]);const list=order.filter(k=>!hid.includes(k)&&chats[k].t.toLowerCase().includes(q));
+  $("recents").innerHTML=(list.map(k=>`<div class="rc"><button class="chat-link" data-open="${k}">${esc(chats[k].t)}</button><button class="rc-more" data-more="${k}" aria-label="More options for ${esc(chats[k].t)}" aria-haspopup="menu" aria-expanded="false">${I.dots}</button></div>`).join("")||`<p class="note" style="padding:6px 10px">No chats match.</p>`)+(hid.length?`<button class="rc-restore" data-restore>Restore ${hid.length} deleted chat${hid.length>1?"s":""}</button>`:"")};
 const setActive=k=>{document.querySelectorAll(".chat-link").forEach(b=>b.classList.toggle("on",b.dataset.open===k));$("title").textContent=k?chats[k].t:"New chat"};
 const down=()=>{scroll.scrollTop=scroll.scrollHeight};
 const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
@@ -615,6 +652,11 @@ async function ask(k,text){
   thread.appendChild(m);down();setActive(k);
   if(location.hash!=="#"+k)history.replaceState(null,"","#"+k);
   const body=m.querySelector(".body");
+  await play(body,c);
+  decorateBot(m,k);decorateUser(m.previousElementSibling);
+  busy=false;
+}
+async function play(body,c){
   await wait(500);body.innerHTML="";
   for(let part of c.a){
     if(typeof part==="function")part=part();
@@ -625,7 +667,6 @@ async function ask(k,text){
     if(part.conns){body.insertAdjacentHTML("beforeend",connCards());down();await wait(250);continue}
     const tmp=document.createElement("div");tmp.innerHTML=part;const el=tmp.firstElementChild;body.appendChild(el);countUp(el);down();await wait(200);
   }
-  busy=false;
 }
 function route(text){
   const t=text.toLowerCase();
@@ -635,6 +676,7 @@ function route(text){
 function fallback(text){
   if(thread.querySelector(".hello"))thread.innerHTML="";
   thread.insertAdjacentHTML("beforeend",`<div class="msg user"><div>${esc(text)}</div></div><div class="msg bot"><span class="mono">AK</span><div class="body"><p>I only know what's in Abhishek's portfolio, so I can't answer that one. Try one of these:</p>${fu([["about","Who is Abhishek?"],["projects","His projects"],["skills","His stack"],["connectors","His profiles"]])}</div></div>`);
+  const fm=thread.lastElementChild;decorateBot(fm,null);decorateUser(fm.previousElementSibling);
   down();
 }
 let cur=null;
@@ -727,6 +769,40 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){let raf=0,ev=null;
   document.addEventListener("pointermove",e=>{ev=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const c=ev.target.closest&&ev.target.closest(".pc");if(!c)return;const r=c.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;c.style.setProperty("--mx",(x*100).toFixed(1)+"%");c.style.setProperty("--my",(y*100).toFixed(1)+"%");if(!reduce){c.style.setProperty("--ry",((x-.5)*8).toFixed(2)+"deg");c.style.setProperty("--rx",((.5-y)*8).toFixed(2)+"deg");c.classList.add("tilt")}})},{passive:true});
   document.addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(".pc");if(c&&!c.contains(e.relatedTarget)){c.classList.remove("tilt");c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}});
 }
+
+/* message actions: copy, react, share, retry, feedback; edit and copy on questions; delete chats from local recents */
+const EMO=["👍","❤️","🔥","🚀","👏","😮","💡","🎉"];
+const toastEl=document.createElement("div");toastEl.className="toast";toastEl.setAttribute("role","status");toastEl.setAttribute("aria-live","polite");document.body.appendChild(toastEl);
+let toastT;const toast=t=>{toastEl.textContent=t;toastEl.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove("on"),1800)};
+const btn=(act,icon,label)=>`<button class="ab" data-act="${act}" aria-label="${label}" data-tip="${label}">${icon}</button>`;
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll(".acts,.reacts,.tool,.follow,.uacts,.emo-pop").forEach(x=>x.remove());return c.innerText.replace(/\n{3,}/g,"\n\n").trim()};
+const copyText=(t,done)=>navigator.clipboard.writeText(t).then(()=>toast(done),()=>toast("Couldn't copy"));
+function reactsHTML(k){const r=store.get("ak-react",{})[k||"_"]||[];return r.map(e=>`<button class="rp on" data-unreact="${e}" aria-label="Remove ${e} reaction" data-tip="Click to remove">${e}<b>1</b></button>`).join("")}
+function decorateBot(m,k){if(!m||m.querySelector(".acts"))return;m.dataset.k=k||"";const body=m.querySelector(".body");const fb=store.get("ak-fb",{})[k||"_"];
+  body.insertAdjacentHTML("beforeend",`<div class="reacts">${reactsHTML(k)}</div><div class="acts" role="toolbar" aria-label="Message actions">${btn("copy",I.copy,"Copy")}${btn("react",I.smile,"Add reaction")}${k?btn("share",I.link,"Share link"):""}${k?btn("retry",I.retry,"Retry"):""}<span class="sep"></span>${btn("up",I.up,"Helpful")}${btn("down",I.down,"Not helpful")}</div>`);
+  if(fb)body.querySelector(`[data-act="${fb}"]`)?.classList.add("on")}
+function decorateUser(u){if(!u||!u.classList.contains("msg")||u.querySelector(".uacts"))return;u.insertAdjacentHTML("beforeend",`<span class="uacts" role="toolbar" aria-label="Question actions">${btn("edit",I.edit,"Edit")}${btn("ucopy",I.copy,"Copy")}</span>`)}
+const closeEmo=()=>document.querySelectorAll(".emo-pop").forEach(p=>{p.previousElementSibling?.setAttribute?.("aria-expanded","false");p.remove()});
+const closeMenus=()=>{document.querySelectorAll(".rc-menu").forEach(x=>x.remove());document.querySelectorAll(".rc-more[aria-expanded=true]").forEach(b=>b.setAttribute("aria-expanded","false"))};
+function setReact(m,e,on){const k=m.dataset.k||"_",all=store.get("ak-react",{}),r=new Set(all[k]||[]);on?r.add(e):r.delete(e);all[k]=[...r];store.set("ak-react",all);document.querySelectorAll(`.msg.bot`).forEach(x=>{if((x.dataset.k||"_")===k){const rs=x.querySelector(".reacts");if(rs)rs.innerHTML=reactsHTML(m.dataset.k)}})}
+document.addEventListener("click",async e=>{
+  if(!e.target.closest(".emo-pop,[data-act=react]"))closeEmo();
+  if(!e.target.closest(".rc-menu,.rc-more"))closeMenus();
+  const em=e.target.closest("[data-emo]");if(em){const m=em.closest(".msg");setReact(m,em.dataset.emo,true);closeEmo();toast("Reacted "+em.dataset.emo);return}
+  const ur=e.target.closest("[data-unreact]");if(ur){setReact(ur.closest(".msg"),ur.dataset.unreact,false);return}
+  const mo=e.target.closest("[data-more]");if(mo){const open=mo.getAttribute("aria-expanded")==="true";closeMenus();if(open)return;mo.setAttribute("aria-expanded","true");mo.parentElement.insertAdjacentHTML("beforeend",`<div class="rc-menu" role="menu"><button role="menuitem" data-del="${mo.dataset.more}">Delete chat</button></div>`);mo.parentElement.querySelector("[data-del]").focus();return}
+  const del=e.target.closest("[data-del]");if(del){const k=del.dataset.del,h=store.get("ak-hidden",[]);if(!h.includes(k))h.push(k);store.set("ak-hidden",h);renderRecents($("searchIn").value);if(location.hash==="#"+k&&!busy)hello();toast("Chat removed from your recents");return}
+  if(e.target.closest("[data-restore]")){store.set("ak-hidden",[]);renderRecents($("searchIn").value);setActive(location.hash.slice(1)||null);toast("Chats restored");return}
+  const a=e.target.closest("[data-act]");if(!a)return;const m=a.closest(".msg"),act=a.dataset.act;
+  if(act==="copy")copyText(plain(m.querySelector(".body")),"Copied ✓");
+  if(act==="ucopy")copyText(m.firstElementChild.innerText.trim(),"Copied ✓");
+  if(act==="edit"){input.value=m.firstElementChild.innerText.trim();input.oninput();input.focus();input.setSelectionRange(input.value.length,input.value.length)}
+  if(act==="share")copyText(location.origin+location.pathname+"#"+m.dataset.k,"Link copied");
+  if(act==="react"){const open=a.nextElementSibling?.classList.contains("emo-pop");closeEmo();if(open)return;a.setAttribute("aria-expanded","true");a.insertAdjacentHTML("afterend",`<div class="emo-pop" role="menu" aria-label="Pick a reaction">${EMO.map(x=>`<button role="menuitem" data-emo="${x}" aria-label="React ${x}">${x}</button>`).join("")}</div>`);a.nextElementSibling.querySelector("button").focus()}
+  if(act==="up"||act==="down"){const all=store.get("ak-fb",{}),k=m.dataset.k||"_",was=a.classList.contains("on");m.querySelectorAll("[data-act=up],[data-act=down]").forEach(b=>b.classList.remove("on"));if(was)delete all[k];else{all[k]=act;a.classList.add("on");toast("Thanks for the feedback")}store.set("ak-fb",all)}
+  if(act==="retry"&&!busy&&chats[m.dataset.k]){busy=true;const body=m.querySelector(".body");body.innerHTML=`<div class="thinking">Thinking…</div>`;await play(body,chats[m.dataset.k]);m.querySelector(".acts")?.remove();decorateBot(m,m.dataset.k);busy=false}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeEmo();closeMenus()}});
 const start=location.hash.slice(1);
 if(chats[start])ask(start);else hello();
 }
