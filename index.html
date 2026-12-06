@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ask Abhishek Kumar</title>
-<meta name="description" content="Abhishek Kumar, full-stack software engineer. A portfolio you can chat with.">
+<meta name="description" content="Abhishek Kumar, software engineer. A portfolio you can chat with.">
 <meta property="og:title" content="Ask Abhishek Kumar">
-<meta property="og:description" content="Full-stack engineer building e-commerce software and the AI tools that run it.">
+<meta property="og:description" content="Software engineer building e-commerce software and the AI tools that run it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ask-abhishek.vercel.app/">
 <meta property="og:image" content="https://ask-abhishek.vercel.app/img/avatar.webp">
@@ -426,7 +426,7 @@ details.tool pre{border-radius:0 9px 9px 9px;font-size:12px}
 .pv-f{position:absolute;inset:0;display:none}
 .pv-f.on{display:block}
 .pv-f iframe{width:1280px;height:800px;border:0;transform:scale(.25);transform-origin:0 0;pointer-events:none;background:#fff}
-.pv-f img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pv-f>img{width:100%;height:100%;object-fit:cover;object-position:top}
 .pv-na{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px;color:#fff;font:500 12.5px Geist,sans-serif;background:radial-gradient(120% 140% at 100% 0%,var(--h2) 0%,transparent 55%),linear-gradient(135deg,var(--h1),color-mix(in srgb,var(--h1) 55%,#000))}
 .pv-na b{display:block;font:400 26px/1.1 "Instrument Serif",Georgia,serif;margin-bottom:4px}
 /* message actions */
@@ -474,6 +474,119 @@ details.tool pre{border-radius:0 9px 9px 9px;font-size:12px}
 .pj-h:first-child{margin-top:0}
 .pc-title{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
 .pc-star{font:600 10.5px Geist,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#1a1a1a;background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--h2) 35%,#fff));padding:3px 8px;border-radius:99px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.25);margin-bottom:2px}
+/* liquid background */
+.lq,.lq-still{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0;display:none;transition:opacity .8s}
+html.lq-on.lq-gl .lq{display:block}
+html.lq-on:not(.lq-gl) .lq-still{display:block}
+html.lq-chat .lq,html.lq-chat .lq-still{opacity:.5}
+.app{position:relative;z-index:1}
+.lq-tg{display:flex;align-items:center;gap:10px;margin:12px 2px 2px;padding:10px 8px 4px;border-top:1px solid var(--line);cursor:pointer;position:relative}
+.lq-tg span{flex:1;min-width:0}.lq-tg b{display:block;font-size:13px;font-weight:500}.lq-tg small{display:block;font-size:11.5px;color:var(--mute)}
+.lq-tg input{position:absolute;opacity:0;width:1px;height:1px}
+.lq-tg i{width:34px;height:20px;border-radius:99px;background:var(--line2);position:relative;flex:none;transition:background .2s}
+.lq-tg i::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.lq-tg input:checked+i{background:var(--acc)}.lq-tg input:checked+i::after{transform:translateX(14px)}
+.lq-tg input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
+/* model picker */
+.mp{position:relative;margin-left:auto}
+.mp-btn{display:flex;align-items:center;gap:5px;border:0;background:none;font:inherit;font-size:13px;color:var(--mute);padding:5px 8px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.mp-btn:hover,.mp-btn[aria-expanded=true]{background:var(--hover);color:var(--ink)}
+.mp-btn:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.mp-btn svg{width:13px;height:13px;transition:transform .2s}.mp-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.mp-lbl{display:inline-block}.mp-lbl.swap{animation:mpswap .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes mpswap{0%{opacity:0;transform:translateY(6px);filter:blur(3px)}100%{opacity:1;transform:none;filter:none}}
+.mp-pop{position:absolute;right:0;bottom:calc(100% + 10px);width:300px;background:var(--card);border:1px solid var(--line2);border-radius:16px;box-shadow:0 18px 50px -12px rgba(0,0,0,.35);padding:8px;z-index:60;animation:mpin .18s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom right}
+@keyframes mpin{from{opacity:0;transform:translateY(6px) scale(.98)}}
+.mp-pop[hidden]{display:none}
+.mp-pop h5{margin:4px 8px 6px;font:500 11px Geist,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.mp-pop ul{list-style:none;margin:0;padding:0;outline:none}
+.mp-pop li{display:flex;align-items:center;gap:10px;padding:8px;border-radius:11px;cursor:pointer;outline:none}
+.mp-pop li:hover,.mp-pop li:focus{background:var(--hover)}
+.mp-pop li:focus-visible{box-shadow:inset 0 0 0 2px var(--acc)}
+.mp-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--accbg);color:var(--acc);flex:none}.mp-ic svg{width:16px;height:16px}
+.mp-tx{flex:1;min-width:0}.mp-tx b{display:block;font-size:13.5px;font-weight:500;color:var(--ink)}.mp-tx small{display:block;font-size:12px;color:var(--mute);line-height:1.35}
+.mp-ck{width:16px;height:16px;color:var(--acc);opacity:0;display:grid;place-items:center}.mp-ck svg{width:16px;height:16px}
+.mp-pop li[aria-selected=true] .mp-ck{opacity:1}.mp-pop li[aria-selected=true] .mp-tx b{color:var(--acc)}
+.mp-note{margin:6px 8px 4px;font-size:11.5px;color:var(--faint)}
+@media(max-width:860px){.mp-v{display:none}}
+@media(max-width:560px){.mp-pop{right:-52px;width:min(300px,calc(100vw - 36px))}}
+/* recruiter key facts */
+.kf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.kf-i{border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));background:var(--accbg);border-radius:12px;padding:9px 11px;min-width:0}
+.kf-i b{display:block;font:600 17px/1.2 Geist,sans-serif;color:var(--ink)}.kf-i small{display:block;font-size:11.5px;color:var(--mute);line-height:1.3}
+@media(max-width:700px){.kf{grid-template-columns:repeat(2,minmax(0,1fr))}.kf-i:last-child{grid-column:1/-1}}
+/* link cards: same family as the project cards */
+.lcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px;perspective:1100px}
+.lcs.one{grid-template-columns:minmax(0,1fr)}
+.lc{--glow:color-mix(in srgb,var(--h2) 45%,transparent);--rx:0deg;--ry:0deg;--mx:50%;--my:50%;position:relative;display:flex;align-items:stretch;width:100%;min-height:66px;padding:0;margin:0;border:1px solid var(--line);background:var(--card);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+div.lc{cursor:default}
+.lc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx) var(--my),color-mix(in srgb,var(--h2) 16%,transparent),transparent 60%)}
+.lc-cv{position:relative;flex:none;width:58px;display:grid;place-items:center;color:#fff;background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--h2) 85%,transparent) 0%,transparent 60%),linear-gradient(135deg,var(--h1),color-mix(in srgb,var(--h1) 55%,#000));overflow:hidden}
+.lc-cv::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.2) 1px,transparent 0) 0 0/10px 10px;-webkit-mask:linear-gradient(200deg,#000,transparent 75%);mask:linear-gradient(200deg,#000,transparent 75%)}
+.lc-cv svg,.lc-cv .ci,.lc-cv .ci svg{position:relative;z-index:1;width:21px;height:21px;color:#fff;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.lc-tx{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:11px 10px 11px 14px}
+.lc-tx b{display:flex;align-items:center;gap:7px;font-weight:600;font-size:14px;line-height:1.3;color:var(--ink)}
+.lc-tx small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lc-go{display:flex;align-items:center;gap:5px;padding:0 14px 0 4px;font-size:12.5px;font-weight:500;color:var(--mute);white-space:nowrap}
+.lc-go svg{width:14px;height:14px;transition:transform .25s}
+.ok-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 20%,transparent);flex:none}
+.lc:focus-visible,.pj-more:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lc-row{display:flex;gap:8px;margin:-4px 0 14px}
+.lc-row .mini{gap:6px}.lc-row .mini svg{width:14px;height:14px}
+@media(hover:hover) and (pointer:fine){
+.lc:hover{border-color:color-mix(in srgb,var(--h2) 55%,var(--line));box-shadow:0 16px 36px -18px var(--glow),0 0 0 1px color-mix(in srgb,var(--h2) 22%,transparent),0 0 28px -8px var(--glow)}
+.lc:hover::after{opacity:1}
+a.lc:hover .lc-go,button.lc:hover .lc-go{color:var(--ink)}
+.lc.tilt{transition:transform .12s linear,box-shadow .35s,border-color .35s}
+.tg{--h2:var(--acc);--rx:0deg;--ry:0deg;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.tg:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 14px 30px -18px color-mix(in srgb,var(--acc) 50%,transparent)}
+.tg.tilt{transition:transform .12s linear,box-shadow .35s,border-color .35s}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.lc:hover,.tg:hover{transform:translateY(-3px) rotateX(var(--rx)) rotateY(var(--ry))}
+.lc:hover .lc-cv svg,.lc:hover .lc-cv .ci{transform:scale(1.1)}
+a.lc:hover .lc-go svg,button.lc:hover .lc-go svg{transform:translateX(2px)}
+}
+.tools{perspective:1100px}
+/* home suggestion cards in the same family */
+.sugs .sug.lc{padding:0;gap:0;align-items:stretch;min-height:64px;border-radius:16px}
+.sugs .sug.lc .lc-cv{width:50px}
+.sugs .sug.lc .lc-go{padding-right:12px}
+.sugs .sug.lc:hover,.sugs .sug.lc:focus-visible{box-shadow:0 16px 36px -18px var(--glow),0 0 0 1px color-mix(in srgb,var(--h2) 22%,transparent)}
+@media(max-width:560px){.lcs{grid-template-columns:minmax(0,1fr)}}
+/* projects: 4 at a time */
+.pj [hidden]{display:none!important}
+.pc.pj-in{animation:pjin .5s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes pjin{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.pj-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:-2px 0 16px;border:1px dashed var(--line2);background:transparent;border-radius:14px;color:var(--ink);font:500 13.5px Geist,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.pj-more:hover{background:var(--hover);border-color:color-mix(in srgb,var(--acc) 45%,var(--line2))}
+.pj-more::after{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .25s}
+.pj-more[aria-expanded=true]::after{transform:rotate(180deg)}
+/* local previews inside the floating window */
+.pv-loc{background:var(--card);color:var(--ink)}
+.pvp{position:relative;height:100%;padding:0 16px 10px;display:flex;flex-direction:column;font-size:12px}
+.pvp-cv{position:absolute;left:0;right:0;top:0;height:48px;background:radial-gradient(120% 160% at 100% 0%,var(--h2) 0%,transparent 60%),linear-gradient(135deg,var(--h1),color-mix(in srgb,var(--h1) 55%,#000))}
+.pvp-av{position:relative;margin-top:20px;width:50px;height:50px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px var(--card);flex:none}
+.pvp-av img{position:relative;width:100%;height:100%;object-fit:cover}
+.pvp-pl{position:absolute;right:12px;top:56px;display:flex;align-items:center;gap:5px;font:500 11px Geist,sans-serif;color:var(--mute)}
+.pvp-pl svg{width:12px;height:12px}
+.pvp b{font-size:15px;margin-top:4px}
+.pvp-h{font:500 11.5px "Geist Mono",monospace;color:var(--mute)}
+.pvp p{margin:4px 0 0;font-size:12px;line-height:1.45;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pvp-st{margin-top:auto;font-size:11.5px;color:var(--mute)}.pvp-st b{font-size:12px;color:var(--ink)}
+.pvm{height:100%;padding:12px 14px;display:flex;flex-direction:column;gap:2px;font-size:12px}
+.pvm-r{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.pvm-r span{width:52px;color:var(--mute)}.pvm-r b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvm-b{display:flex;flex-direction:column;gap:8px;padding-top:12px}.pvm-b i{height:8px;border-radius:5px;background:var(--hover)}
+.pvm-send{margin-top:auto;align-self:flex-end;display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:99px;background:var(--h1);color:#fff;font-weight:500}.pvm-send svg{width:12px;height:12px}
+.pvr{width:100%;display:block;background:#fff}
+.pvc{height:100%;padding:13px 15px;font-size:12px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.pvc-t{font:400 22px/1.1 "Instrument Serif",Georgia,serif}
+.pvc-q{font-size:11px;color:var(--mute)}
+.pvc p{margin:0;line-height:1.5;color:var(--mute);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.pvc ul{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pvc li{position:relative;padding-left:14px;line-height:1.4}
+.pvc li::before{content:"";position:absolute;left:2px;top:.5em;width:5px;height:5px;border-radius:1.5px;background:var(--h2);transform:rotate(45deg)}
+.pvc-files{display:flex;flex-wrap:wrap;gap:5px}.pvc-files span{display:inline-flex;align-items:center;gap:4px;font:500 10.5px "Geist Mono",monospace;padding:2px 7px;border-radius:6px;background:var(--hover)}.pvc-files svg{width:11px;height:11px}
 /* project showcase: every project and its full stack visible at once */
 .pj{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:0 0 14px}
 .pc{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--card);border-radius:18px;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
@@ -529,7 +642,6 @@ details.tool pre{border-radius:0 9px 9px 9px;font-size:12px}
   .tree .dir{display:none}
   .tree button{padding:5px 10px;width:auto;flex:none}
   .tools,.conns{grid-template-columns:minmax(0,1fr)}
-  .box-row .model{display:none}
 }
 @media(max-width:560px){.sugs{grid-template-columns:minmax(0,1fr)}.sug:nth-child(n+4){display:none}.file{padding:18px 18px 32px}.layer{grid-template-columns:minmax(0,1fr)}.arr{padding-left:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.thinking{color:var(--mute)}}
@@ -548,7 +660,7 @@ details.tool pre{border-radius:0 9px 9px 9px;font-size:12px}
     <div class="label hide-rail">Recents</div>
     <nav class="recents hide-rail" id="recents"></nav>
     <button class="side-act hide-rail" data-art="activity" title="Open GitHub activity"><span class="sa-cap" id="miniCap">GitHub contributions</span><div class="hm" id="miniHm" aria-hidden="true"></div></button>
-    <button class="me-chip" data-art="activity" title="GitHub activity"><span class="av"><span class="avf" aria-hidden="true">AK</span><img class="avimg" src="/img/avatar-96.webp" alt="Abhishek Kumar" width="96" height="96" loading="lazy" decoding="async" onerror="this.remove()"></span><div class="hide-rail">Abhishek Kumar<small>Full-stack engineer · Mohali</small></div></button>
+    <button class="me-chip" data-art="activity" title="GitHub activity"><span class="av"><span class="avf" aria-hidden="true">AK</span><img class="avimg" src="/img/avatar-96.webp" alt="Abhishek Kumar" width="96" height="96" loading="lazy" decoding="async" onerror="this.remove()"></span><div class="hide-rail">Abhishek Kumar<small>Software engineer · Mohali</small></div></button>
   </aside>
   <div class="scrim" id="scrim"></div>
 
@@ -568,7 +680,7 @@ details.tool pre{border-radius:0 9px 9px 9px;font-size:12px}
         <div class="box-row">
           <button type="button" class="chip-btn" id="connBtn" aria-expanded="false" aria-controls="pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5"/></svg>Connectors <span class="n" id="connN"></span></button>
           <div class="pop" id="pop" hidden><h5>Connected profiles</h5><div id="popList"></div></div>
-          <span class="model guess">Abhishek 2.0 · full-stack</span>
+          <div class="mp" id="mp"><button type="button" class="mp-btn" id="mpBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="mpList" aria-label="Answer style"><span class="mp-lbl" id="mpLbl"><span class="mp-v">Abhishek 2.1 · </span><span class="mp-n">Balanced</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="mp-pop" id="mpPop" hidden><h5>Answer style</h5><ul role="listbox" id="mpList" aria-label="Answer style" tabindex="-1"></ul><p class="mp-note">Same pre-written facts, arranged differently.</p></div></div>
           <button class="send" id="send" type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
         </div>
       </form>
@@ -601,7 +713,6 @@ const L={
  linkedin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>',
  github:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>',
  x:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>',
- instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>',
  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
  chrome:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.5M9 13.8 4.8 6.5M15 13.8 10.8 21"/></svg>'
 };
@@ -612,7 +723,7 @@ const conns=[
  ["chrome","Chrome Web Store","Delzonic","https://chromewebstore.google.com/detail/delzonic-tiktok-shop-prod/fipfhhjooblnckmflmcjmhnlnngmnola","#1a73e8",false],
  ["mail","Email",EMAIL,"mailto:"+EMAIL,"#2f5bff",false]
 ];
-const connCards=()=>`<div class="conns">${conns.map(([k,n,h,u,c,g])=>`<a class="conn" href="${u}" target="_blank" rel="noopener"><span class="lg" style="background:${c}">${L[k]}</span><span><b>${n}</b><small${g?' class="guess"':''}>${esc(h)}</small></span><span class="st">Connected</span></a>`).join("")}</div>`;
+const connCards=(keys)=>`<div class="lcs conns">${conns.filter(c=>!keys||keys.includes(c[0])).map(([k,n,h,u])=>lc({href:u,ext:!u.startsWith("mailto:"),k,ic:L[k],t:`${n}<i class="ok-dot" title="Connected" aria-label="Connected"></i>`,s:esc(h),go:k==="mail"?"Write":"Open",pv:"c:"+k})).join("")}</div>`;
 
 let GH={"2024-01-31":2,"2024-02-01":1,"2024-04-01":1,"2024-04-03":1,"2024-04-07":1,"2024-04-08":2,"2024-04-13":1,"2024-04-14":3,"2024-04-23":1,"2024-05-14":1,"2024-05-17":2,"2024-06-02":6,"2024-06-03":1,"2024-06-08":1,"2024-06-23":1,"2024-06-24":1,"2024-06-25":1,"2024-06-27":1,"2024-06-28":2,"2024-07-21":7,"2024-07-22":12,"2024-07-23":5,"2024-07-27":1,"2024-08-04":2,"2024-08-11":1,"2024-08-12":2,"2024-08-13":1,"2024-08-15":1,"2024-08-16":1,"2024-08-18":2,"2024-08-19":3,"2024-08-25":2,"2024-08-26":17,"2024-08-27":1,"2024-08-28":2,"2024-09-01":2,"2024-09-04":1,"2024-09-08":1,"2024-09-15":2,"2024-09-25":1,"2024-09-26":1,"2024-09-27":3,"2024-09-29":1,"2024-10-01":4,"2024-10-03":7,"2024-10-04":5,"2024-10-08":2,"2024-10-10":4,"2024-10-11":6,"2024-10-14":8,"2024-10-15":8,"2024-10-16":4,"2024-10-17":2,"2024-10-18":2,"2024-10-22":2,"2024-10-23":3,"2024-10-24":30,"2024-10-25":1,"2024-10-29":4,"2024-10-30":3,"2024-11-01":2,"2024-11-04":1,"2024-11-20":1,"2024-11-22":4,"2024-12-05":1,"2024-12-06":5,"2024-12-07":2,"2024-12-08":3,"2024-12-09":5,"2024-12-10":4,"2024-12-11":5,"2024-12-12":5,"2024-12-13":10,"2024-12-14":12,"2024-12-16":3,"2024-12-17":2,"2024-12-18":3,"2024-12-20":1,"2024-12-22":2,"2024-12-29":2,"2025-01-02":1,"2025-01-07":2,"2025-01-09":1,"2025-01-10":1,"2025-01-16":1,"2025-01-20":2,"2025-01-21":1,"2025-01-22":4,"2025-01-23":7,"2025-01-24":1,"2025-01-27":2,"2025-01-28":2,"2025-01-30":1,"2025-01-31":2,"2025-02-03":2,"2025-02-05":3,"2025-02-06":1,"2025-02-07":2,"2025-02-10":3,"2025-02-11":3,"2025-02-12":1,"2025-02-13":2,"2025-02-14":1,"2025-02-15":1,"2025-02-17":1,"2025-02-18":4,"2025-02-19":6,"2025-02-26":4,"2025-02-27":3,"2025-02-28":1,"2025-03-01":2,"2025-03-03":6,"2025-03-04":2,"2025-03-05":2,"2025-03-06":2,"2025-03-10":2,"2025-03-12":1,"2025-03-13":7,"2025-03-17":5,"2025-03-18":6,"2025-03-19":5,"2025-03-20":6,"2025-03-21":3,"2025-03-22":6,"2025-03-24":2,"2025-03-25":2,"2025-03-26":1,"2025-03-27":2,"2025-03-28":3,"2025-03-31":2,"2025-04-01":2,"2025-04-02":2,"2025-04-04":1,"2025-04-07":4,"2025-04-08":3,"2025-04-09":2,"2025-04-10":3,"2025-04-11":3,"2025-04-12":6,"2025-04-13":2,"2025-04-14":4,"2025-04-15":1,"2025-04-16":2,"2025-04-17":4,"2025-04-18":3,"2025-04-21":5,"2025-04-22":4,"2025-04-23":3,"2025-04-24":4,"2025-04-25":3,"2025-04-28":3,"2025-04-29":2,"2025-04-30":1,"2025-05-01":4,"2025-05-02":9,"2025-05-05":4,"2025-05-06":2,"2025-05-07":1,"2025-05-08":2,"2025-05-09":1,"2025-05-10":2,"2025-05-11":1,"2025-05-12":2,"2025-05-13":3,"2025-05-14":3,"2025-05-15":4,"2025-05-16":2,"2025-05-19":1,"2025-05-20":4,"2025-05-21":1,"2025-05-22":11,"2025-05-23":3,"2025-05-27":3,"2025-05-28":2,"2025-05-29":4,"2025-05-30":3,"2025-06-02":2,"2025-06-04":3,"2025-06-05":1,"2025-06-06":8,"2025-06-09":1,"2025-06-10":1,"2025-06-11":1,"2025-06-12":1,"2025-06-13":4,"2025-06-16":5,"2025-06-17":5,"2025-06-19":5,"2025-06-20":2,"2025-06-24":6,"2025-06-25":9,"2025-06-26":4,"2025-06-27":3,"2025-06-30":6,"2025-07-02":2,"2025-07-03":7,"2025-07-04":1,"2025-07-07":4,"2025-07-08":9,"2025-07-09":4,"2025-07-10":3,"2025-07-11":1,"2025-07-16":3,"2025-07-17":1,"2025-07-18":3,"2025-07-21":3,"2025-07-22":1,"2025-07-24":3,"2025-07-31":4,"2025-08-01":3,"2025-08-04":8,"2025-08-05":3,"2025-08-08":8,"2025-08-11":3,"2025-08-12":3,"2025-08-13":14,"2025-08-14":13,"2025-08-17":4,"2025-08-18":5,"2025-08-19":11,"2025-08-20":3,"2025-08-21":9,"2025-08-22":5,"2025-08-25":4,"2025-08-26":14,"2025-08-27":11,"2025-08-28":12,"2025-08-29":2,"2025-09-01":2,"2025-09-02":6,"2025-09-04":6,"2025-09-05":1,"2025-09-10":7,"2025-09-11":3,"2025-09-12":7,"2025-09-18":14,"2025-09-22":5,"2025-09-23":9,"2025-09-24":19,"2025-09-25":10,"2025-09-26":9,"2025-09-29":1,"2025-09-30":3,"2025-10-01":6,"2025-10-03":5,"2025-10-04":1,"2025-10-13":9,"2025-10-14":15,"2025-10-15":8,"2025-10-16":8,"2025-10-17":4,"2025-10-21":7,"2025-10-22":2,"2025-10-23":3,"2025-10-24":8,"2025-10-27":4,"2025-10-28":6,"2025-10-29":9,"2025-10-30":1,"2025-10-31":2,"2025-11-03":1,"2025-11-04":8,"2025-11-05":6,"2025-11-06":2,"2025-11-07":3,"2025-11-10":7,"2025-11-11":6,"2025-11-12":6,"2025-11-13":1,"2025-11-14":1,"2025-11-18":10,"2025-11-19":1,"2025-11-20":2,"2025-11-21":5,"2025-11-24":1,"2025-11-25":12,"2025-11-26":1,"2025-11-28":6,"2025-12-01":10,"2025-12-02":4,"2025-12-03":20,"2025-12-04":6,"2025-12-05":1,"2025-12-08":2,"2025-12-09":3,"2025-12-10":5,"2025-12-11":6,"2025-12-12":6,"2025-12-13":2,"2025-12-14":1,"2025-12-15":3,"2025-12-17":3,"2025-12-18":5,"2025-12-19":6,"2026-01-02":8,"2026-01-03":2,"2026-01-05":3,"2026-01-06":5,"2026-01-07":5,"2026-01-08":11,"2026-01-12":2,"2026-01-13":1,"2026-01-14":1,"2026-01-15":8,"2026-01-16":4,"2026-01-19":4,"2026-01-20":2,"2026-01-21":4,"2026-01-22":11,"2026-01-23":1,"2026-01-26":2,"2026-01-27":1,"2026-01-29":8,"2026-01-30":3,"2026-02-02":2,"2026-02-03":8,"2026-02-04":6,"2026-02-05":3,"2026-02-06":7,"2026-02-09":12,"2026-02-10":8,"2026-02-11":4,"2026-02-12":2,"2026-02-16":3,"2026-02-17":2,"2026-02-19":6,"2026-02-20":9,"2026-02-22":9,"2026-02-23":1,"2026-02-24":15,"2026-02-25":2,"2026-02-26":1,"2026-02-27":9,"2026-03-02":4,"2026-03-06":4,"2026-03-10":2,"2026-03-12":4,"2026-03-13":8,"2026-03-16":3,"2026-03-17":1,"2026-03-18":4,"2026-03-19":6,"2026-03-20":2,"2026-03-23":6,"2026-03-24":14,"2026-03-25":16,"2026-03-26":10,"2026-03-27":5,"2026-03-30":4,"2026-03-31":4,"2026-04-01":8,"2026-04-02":6,"2026-04-06":3,"2026-04-07":1,"2026-04-08":4,"2026-04-14":1,"2026-04-15":11,"2026-04-16":3,"2026-04-17":4,"2026-04-21":1,"2026-04-22":2,"2026-04-23":2,"2026-04-24":7,"2026-04-25":1,"2026-04-27":7,"2026-04-28":2,"2026-04-29":6,"2026-04-30":8,"2026-05-01":6,"2026-05-04":3,"2026-05-05":4,"2026-05-06":6,"2026-05-07":4,"2026-05-11":3,"2026-05-12":5,"2026-05-13":4,"2026-05-14":2,"2026-05-15":4,"2026-05-18":6,"2026-05-19":1,"2026-05-20":6,"2026-05-21":1,"2026-05-22":6,"2026-05-24":1,"2026-05-25":3,"2026-05-27":2,"2026-05-29":1,"2026-06-01":1,"2026-06-02":3,"2026-06-04":3,"2026-06-08":3,"2026-06-09":4,"2026-06-11":9,"2026-06-12":7,"2026-06-15":5,"2026-06-16":2,"2026-06-18":1,"2026-06-19":1,"2026-06-22":3,"2026-06-25":1,"2026-06-26":9,"2026-06-29":6,"2026-06-30":5,"2026-07-01":3,"2026-07-02":3,"2026-07-03":5,"2026-07-06":3,"2026-07-07":2,"2026-07-08":3,"2026-07-09":3,"2026-07-10":3,"2026-07-11":3,"2026-07-13":4,"2026-07-14":5,"2026-07-15":6,"2026-07-16":3,"2026-07-17":6,"2026-07-19":1,"2026-07-20":2,"2026-07-21":3,"2026-07-22":4,"2026-07-23":1,"2026-07-27":3,"2026-07-28":3,"2026-07-29":4,"2026-07-30":1,"2026-07-31":4,"2026-08-04":1,"2026-08-05":2,"2026-08-06":5,"2026-08-11":2,"2026-08-12":2,"2026-08-13":1,"2026-08-14":1,"2026-08-16":2,"2026-08-17":2,"2026-08-18":12,"2026-08-19":1,"2026-08-20":4,"2026-08-21":9,"2026-08-23":2,"2026-08-24":2,"2026-08-25":6,"2026-08-26":7,"2026-08-27":15,"2026-08-28":1,"2026-08-30":8,"2026-09-02":1,"2026-09-03":2,"2026-09-04":5,"2026-09-07":5,"2026-09-08":9,"2026-09-09":11,"2026-09-10":9,"2026-09-14":4,"2026-09-15":3,"2026-09-16":1,"2026-09-17":2,"2026-09-18":6,"2026-09-19":1,"2026-09-21":6,"2026-09-22":2,"2026-09-23":12,"2026-09-24":11,"2026-09-27":2,"2026-09-28":13,"2026-09-30":2,"2026-10-05":7,"2026-10-06":3,"2026-10-07":5,"2026-10-08":8,"2026-10-09":6,"2026-10-11":2,"2026-10-12":9,"2026-10-13":17,"2026-10-14":8,"2026-10-15":5,"2026-10-16":2,"2026-10-19":5,"2026-10-20":1,"2026-10-21":1,"2026-10-22":9,"2026-10-23":7,"2026-10-25":2,"2026-10-27":4,"2026-10-28":1,"2026-10-29":5,"2026-10-30":3,"2026-11-02":3,"2026-11-03":7,"2026-11-04":4,"2026-11-05":9,"2026-11-06":9,"2026-11-07":2,"2026-11-10":15,"2026-11-11":5,"2026-11-12":31,"2026-11-13":7,"2026-11-14":2,"2026-11-15":3,"2026-11-16":6,"2026-11-17":2,"2026-11-18":24,"2026-11-19":11,"2026-11-20":25,"2026-11-25":14,"2026-11-26":14,"2026-11-27":23,"2026-11-30":12,"2026-12-01":2,"2026-12-02":2,"2026-12-03":1,"2026-12-06":1};
 const pad=n=>String(n).padStart(2,"0");
@@ -652,7 +763,21 @@ let ALL,YNOW,L12;const YEARS=()=>{const a=[];for(let y=SNAP.getFullYear();y>=202
 const recalc=()=>{ALL=sumRange(new Date(2024,0,1),SNAP);YNOW=sumRange(new Date(SNAP.getFullYear(),0,1),SNAP);L12=sumRange(...rangeOf("12m"))};recalc();
 const actCard=()=>`<button class="act" data-art="activity" aria-label="Open GitHub activity"><div class="act-head"><b>${fmt(L12)} contributions</b><span>in the last 12 months on GitHub</span></div>${heat(...rangeOf("12m"),"all")}<div class="act-foot">${legend}<span class="go">Open by year ›</span></div></button>`;
 const tool=(run,done,args)=>({tool:[run,done,args]});
-const art=(id,t,s)=>`<button class="art-btn" data-art="${id}"><span class="ic">${id==="resume"?I.doc:I.folder}</span><span><b>${t}</b><small>${s}</small></span><span class="open">Open ›</span></button>`;
+/* link cards: one family with the project cards (gradient cover, icon, title, line, arrow) */
+const ARR=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+const EXT=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>`;
+const IC={badge:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg>`,
+ cap:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>`,
+ bolt:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>`,
+ code:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>`,
+ cloud:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19 11a3.5 3.5 0 0 1-.5 7z"/></svg>`,
+ bag:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`};
+const HUE={about:["#4f46e5","#a5b4fc"],everbee:["#b45309","#fbbf24"],mcp:["#6d28d9","#c4b5fd"],projects:["#0369a1","#7dd3fc"],delzonic:["#be185d","#f9a8d4"],pinsevo:["#b91c1c","#fca5a5"],activity:["#15803d","#86efac"],skills:["#0f766e","#5eead4"],education:["#a16207","#fde047"],resume:["#c62828","#ff9e80"],connectors:["#1d4ed8","#93c5fd"],contact:["#c2410c","#fdba74"],
+ linkedin:["#0a66c2","#5aa9ff"],github:["#24292f","#a78bfa"],x:["#0f0f10","#9ca3af"],chrome:["#1a73e8","#34d399"],mail:["#2f5bff","#a78bfa"],postman:["#e8542a","#ffb38a"],redhat:["#b91c1c","#fca5a5"],gssoc:["#a16207","#fde68a"],btech:["#4338ca","#a5b4fc"],lightning:["#b45309","#fde047"]};
+const hueOf=k=>{const p=typeof PJ!=="undefined"&&PJ.find(q=>q.id===k);return p?[p.h1,p.h2]:HUE[k]||["#4f46e5","#a5b4fc"]};
+const lc=({href,ext,attrs="",k,ic,t,s,go="Open",pv,tag})=>{tag=tag||(href?"a":"button");const [h1,h2]=hueOf(k);
+  return `<${tag} class="lc"${href?` href="${href}"${ext?' target="_blank" rel="noopener noreferrer"':""}`:tag==="button"?' type="button"':""} ${attrs}${pv?` data-pv="${pv}"`:""} style="--h1:${h1};--h2:${h2}"><span class="lc-cv" aria-hidden="true">${ic}</span><span class="lc-tx"><b>${t}</b><small>${s}</small></span>${go?`<span class="lc-go">${go}${ext?EXT:ARR}</span>`:""}</${tag}>`};
+const art=(id,t,s)=>`<div class="lcs one">${lc({attrs:`data-art="${id}"`,k:id,ic:id==="resume"?I.doc:I.folder,t,s,pv:"a:"+id})}</div>`;
 const fu=list=>`<div class="follow">${list.map(([k,l])=>`<button class="sug" data-open="${k}">${l}</button>`).join("")}</div>`;
 const P=h=>({p:h});
 /* projects: products first, then builds newest first. Dates are first to last commit on GitHub. code is set only for public repos. */
@@ -670,12 +795,21 @@ const PJ=[
 ];
 PJ.sort((a,b)=>(b.top||0)-(a.top||0));
 const pcard=p=>`<article class="pc${p.top?" feat":""}" data-pid="${p.id}" style="--h1:${p.h1};--h2:${p.h2}"><div class="pc-cover"><div class="pc-tags"><span>${esc(p.kind)}</span><span>${esc(p.when)}</span></div><div class="pc-title"><b class="pc-mark">${esc(p.name)}</b>${p.top?`<span class="pc-star">★ Featured</span>`:""}</div></div><div class="pc-body"><p>${esc(p.tag)}</p>${p.hi?`<div class="pc-hi">${p.hi.map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join("")}</div>`:""}<div class="pc-stack"><span>Stack</span><ul>${p.stack.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div></div><div class="pc-foot"><button class="mini pri" data-art="${p.id}">Details</button>${p.live?`<a class="mini" href="${p.live[1]}" target="_blank" rel="noopener">Live ↗</a>`:""}${p.code?`<a class="mini" href="${p.code}" target="_blank" rel="noopener">Code ↗</a>`:""}</div></article>`;
-const showcase=()=>`<div class="pj" aria-label="Projects"><h4 class="pj-h">Featured</h4>${PJ.filter(p=>p.top).map(pcard).join("")}<h4 class="pj-h">More builds</h4>${PJ.filter(p=>!p.top).map(pcard).join("")}</div>`;
+/* projects show 4 at a time; "Show more" reveals the next 4 */
+const PJN=4,moreLbl=n=>`Show ${Math.min(PJN,n)} more · ${n} left`;
+const showcase=()=>{const top=PJ.filter(p=>p.top),rest=PJ.filter(p=>!p.top),hid=(h,i)=>i>=PJN&&PERSONA!=="deep"?h.replace('<article class="pc','<article hidden class="pc'):h,n=top.length+rest.length;
+  return `<div class="pj-wrap"><div class="pj" aria-label="Projects"><h4 class="pj-h">Featured</h4>${top.map((p,i)=>hid(pcard(p),i)).join("")}<h4 class="pj-h pj-more-h"${top.length>=PJN&&PERSONA!=="deep"?" hidden":""}>More builds</h4>${rest.map((p,i)=>hid(pcard(p),top.length+i)).join("")}</div>${n>PJN?`<button class="pj-more" type="button" data-pj-more aria-expanded="${PERSONA==="deep"}">${PERSONA==="deep"?"Show fewer":moreLbl(n-PJN)}</button>`:""}</div>`};
+const scrollBox=el=>{for(let e=el.parentElement;e;e=e.parentElement){const o=getComputedStyle(e).overflowY;if((o==="auto"||o==="scroll")&&e.scrollHeight>e.clientHeight)return e}return document.scrollingElement};
+function pjMore(btn){const w=btn.closest(".pj-wrap"),cards=[...w.querySelectorAll(".pc")],hidden=cards.filter(c=>c.hidden);
+  if(hidden.length){hidden.slice(0,PJN).forEach((c,i)=>{c.hidden=false;if(!reduce){c.style.animationDelay=i*70+"ms";c.classList.add("pj-in");c.addEventListener("animationend",()=>{c.classList.remove("pj-in");c.style.animationDelay=""},{once:true})}});
+    const left=cards.filter(c=>c.hidden).length;btn.textContent=left?moreLbl(left):"Show fewer";btn.setAttribute("aria-expanded",String(!left))}
+  else{const box=scrollBox(btn),before=btn.getBoundingClientRect().top;cards.forEach((c,i)=>{c.hidden=i>=PJN;c.classList.remove("pj-in")});btn.textContent=moreLbl(cards.length-PJN);btn.setAttribute("aria-expanded","false");box.scrollTop+=btn.getBoundingClientRect().top-before;const r=btn.getBoundingClientRect(),br=box.getBoundingClientRect();if(r.top<br.top||r.bottom>br.bottom)btn.scrollIntoView({block:"nearest"})}
+  const h=w.querySelector(".pj-more-h");if(h)h.hidden=!w.querySelector(".pc:not(.feat):not([hidden])")}
 
 const chats={
  about:{t:"Who is Abhishek?",q:"Who is Abhishek?",a:[
   tool("Reading profile","Read profile",'read_profile({ name: "abhishek" })'),
-  P(`Abhishek Kumar is a full-stack software engineer in Mohali, India. For 2+ years he has worked in a remote, US-based team at <b>EverBee</b> on OpoShop, an AI website builder and online store platform.`),
+  P(`Abhishek Kumar is a software engineer in Mohali, India. For 2+ years he has worked in a remote, US-based team at <b>EverBee</b> on OpoShop, an AI website builder and online store platform.`),
   P(`He works across a Rails API, a Next.js and React admin app and the AI website builder. He owns checkout, payments and upsells with Stripe and PayPal, and built the MCP tools that let AI agents run a store.`),
   P(`On the side he has built two SaaS products with real users, from scratch to deployment and customer support: <b>Delzonic</b> (868+ installs) and <b>Pinsevo</b> (~100 active users).`),
   fu([["everbee","What does he do at EverBee?"],["projects","Show me his projects"],["connectors","Where can I find him?"]])]},
@@ -684,6 +818,7 @@ const chats={
   P(`<b>Associate Software Engineer</b> since Jun 2025, after joining as a Software Engineer Intern in Sep 2024. OpoShop is an AI website builder and store platform, a Shopify alternative.`),
   `<ul><li><b>AI website builder.</b> Re-architected the existing website builder into an AI website builder that lets sellers generate a complete, editable store with AI, and built its storefront sections.</li><li><b>AI agent tools.</b> Built an MCP server from scratch that lets AI agents edit stores and manage Meta Ads, cross-sell offers, content and SEO. Added AI-generated product titles and descriptions to seller onboarding.</li><li><b>Checkout and payments.</b> Regular and subscription checkouts with Stripe and PayPal, including PayPal subscriptions.</li><li><b>Post-purchase upsells.</b> One-click upsells on the order confirmation page that charge the saved card with no re-entry, with a countdown timer and variants pre-selected from the original order.</li></ul>`,
   P(`He won EverBee's <b>"The Lightning"</b> award for going above and beyond.`),
+  `<div class="lcs one">${lc({href:"https://everbee.io",ext:1,k:"everbee",ic:IC.bag,t:"EverBee.io",s:"OpoShop: AI website builder and online store platform",go:"Visit",pv:"e:everbee"})}</div>`,
   art("resume","Resume.pdf","Full resume, one page"),
   fu([["mcp","Tell me about the MCP server"],["projects","What has he built on his own?"]])]},
  mcp:{t:"MCP server for AI agents",q:"Tell me about the MCP server",a:[
@@ -695,7 +830,7 @@ const chats={
  projects:{t:"His side projects",q:"Show me his projects",a:[
   tool("Listing artifacts",`Listed ${PJ.length} projects`,'list_artifacts({ owner: "abhishek", type: "project" })'),
   P(`His four biggest projects come first: <b>Delzonic</b> and <b>Pinsevo</b>, two products with real users, plus <b>CamoGearFinder</b> and <b>Realtime Pizza</b>. After them come the other builds, newest first. Open any card for its features and stack.`),
-  showcase(),
+  ()=>showcase(),
   fu([["skills","What's his stack?"],["connectors","Where can I find him?"]])]},
  delzonic:{t:"Delzonic: TikTok Shop research",q:"Tell me about Delzonic",a:[
   tool("Opening project","Opened delzonic/",'open_artifact({ id: "delzonic" })'),
@@ -722,7 +857,7 @@ const chats={
  education:{t:"Education and certifications",q:"Where did he study?",a:[
   tool("Reading education","Read education",'read_profile({ section: "education" })'),
   P(`<b>B.Tech, Computer Science Engineering</b>, Chandigarh Engineering College (CGC), Landran.`),
-  `<h3>Certifications and achievements</h3><ul><li>Postman Student Expert (API Fundamentals)</li><li>Red Hat DO101: Introduction to OpenShift Applications</li><li>Contributor, GirlScript Summer of Code 2023</li><li>"The Lightning" award at EverBee</li></ul>`,
+  `<div class="lc-grp"><div class="lcs one">${lc({tag:"div",k:"btech",ic:IC.cap,t:"B.Tech, Computer Science Engineering",s:"Chandigarh Engineering College (CGC), Landran",go:"",pv:"e:btech"})}</div><h3>Certifications and achievements</h3><div class="lcs conns">${lc({href:"https://badgr.com/public/assertions/ioAwcdnUSqm0PgKSi_FmwA",ext:1,k:"postman",ic:IC.badge,t:"Postman Student Expert",s:"API Fundamentals · verified badge",go:"Verify",pv:"e:postman"})}${lc({tag:"div",k:"redhat",ic:IC.cloud,t:"Red Hat DO101",s:"Introduction to OpenShift Applications",go:"",pv:"e:redhat"})}${lc({tag:"div",k:"gssoc",ic:IC.code,t:"GirlScript Summer of Code",s:"Open-source contributor, 2023",go:"",pv:"e:gssoc"})}${lc({tag:"div",k:"lightning",ic:IC.bolt,t:"“The Lightning” award",s:"EverBee, for going above and beyond",go:"",pv:"e:lightning"})}</div></div>`,
   fu([["connectors","Where can I find him?"]])]},
  connectors:{t:"Connectors: find Abhishek online",q:"Where can I find him online?",a:[
   tool("Checking connectors",`${conns.length} connectors connected`,'list_connectors({ status: "connected" })'),
@@ -732,12 +867,12 @@ const chats={
  resume:{t:"Resume",q:"Can I see his resume?",a:[
   tool("Opening resume","Opened Resume.pdf",'open_artifact({ id: "resume" })'),
   P(`Here's his latest one-page resume. Open it to read it here, or download the PDF.`),
-  `<div class="res-card"><span class="rs-ic">${I.doc}</span><div class="rs-t"><b>Abhishek_Kumar_Resume.pdf</b><small>One page · PDF</small></div><button class="mini" data-art="resume">View</button><a class="mini pri" href="${RES}" download="Abhishek_Kumar_Resume.pdf">${I.dl} Download</a></div>`,
+  `<div class="res-card" data-pv="a:resume"><span class="rs-ic">${I.doc}</span><div class="rs-t"><b>Abhishek_Kumar_Resume.pdf</b><small>One page · PDF</small></div><button class="mini" data-art="resume">View</button><a class="mini pri" href="${RES}" download="Abhishek_Kumar_Resume.pdf">${I.dl} Download</a></div>`,
   fu([["contact","How do I reach him?"],["projects","Show me his projects"]])]},
  contact:{t:"Get in touch",q:"How do I reach him?",a:[
   tool("Opening contact card","Opened contact card",'open_contact_card()'),
   P(`<span class="guess">He's looking for full-stack roles where he can work on product, payments or AI agent tooling.</span> Email is the fastest way to reach him.`),
-  `<div class="card"><div class="contact-row"><div><b>Email</b><br><span>${EMAIL}</span></div><button class="mini" data-copy="${EMAIL}">Copy</button></div><div class="contact-row"><div><b>LinkedIn</b><br><span>linkedin.com/in/abhishek-00-</span></div><a class="mini" href="https://www.linkedin.com/in/abhishek-00-/" target="_blank" rel="noopener">Open ↗</a></div><div class="contact-row"><div><b>GitHub</b><br><span>github.com/Abhishek-00</span></div><a class="mini" href="https://github.com/Abhishek-00" target="_blank" rel="noopener">Open ↗</a></div></div>`,
+  `<div class="lc-grp">${connCards(["mail","linkedin","github"])}<div class="lc-row"><button class="mini" data-copy="${EMAIL}">${I.copy} Copy email</button></div></div>`,
   art("resume","Resume.pdf","Full resume, one page"),
   fu([["projects","Show me his projects"],["everbee","What does he do at EverBee?"]])]}
 };
@@ -814,7 +949,7 @@ const greet=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";
 const sugList=[["about","Who is Abhishek?","Two-minute intro"],["everbee","What does he do at EverBee?","AI website builder, checkout, MCP"],["projects","Show me his projects","Delzonic, Pinsevo and 8 builds"],["resume","Can I see his resume?","View or download the PDF"]];
 function hello(){
   const words=`${greet}. Ask me about <em>Abhishek.</em>`.split(" ");
-  thread.innerHTML=`<div class="hello"><div class="orb"><span class="avf" aria-hidden="true">AK</span><img class="avimg" src="/img/avatar.webp" alt="Abhishek Kumar" width="384" height="384" loading="lazy" decoding="async" onerror="this.remove()"></div><h1>${words.map((w,i)=>`<span class="w" style="animation-delay:${i*70}ms">${w}</span>`).join(" ")}</h1><p>Full-stack engineer building e-commerce software and the AI tools that run it. Pick a question or type your own.</p>${actCard()}<div class="sugs">${sugList.map(([k,l,s],i)=>`<button class="sug" data-open="${k}" style="animation-delay:${600+i*80}ms">${CI[k]||I.spark}<span>${l}<small>${s}</small></span></button>`).join("")}</div></div>`;
+  thread.innerHTML=`<div class="hello"><div class="orb"><span class="avf" aria-hidden="true">AK</span><img class="avimg" src="/img/avatar.webp" alt="Abhishek Kumar" width="384" height="384" loading="lazy" decoding="async" onerror="this.remove()"></div><h1>${words.map((w,i)=>`<span class="w" style="animation-delay:${i*70}ms">${w}</span>`).join(" ")}</h1><p>Software engineer building e-commerce software and the AI tools that run it. Pick a question or type your own.</p>${actCard()}<div class="sugs">${sugList.map(([k,l,s],i)=>`<button class="sug lc" type="button" data-open="${k}" data-pv="s:${k}" style="animation-delay:${600+i*80}ms;--h1:${hueOf(k)[0]};--h2:${hueOf(k)[1]}"><span class="lc-cv" aria-hidden="true">${CI[k]||I.spark}</span><span class="lc-tx"><b>${l}</b><small>${s}</small></span><span class="lc-go">${ARR}</span></button>`).join("")}</div></div>`;
   setActive(null);
   if(location.hash)history.replaceState(null,"",location.pathname+location.search);
 }
@@ -842,9 +977,9 @@ async function ask(k,text){
 }
 async function play(body,c){
   await wait(500);body.innerHTML="";
-  for(let part of c.a){
+  for(let part of shape(c)){
     if(typeof part==="function")part=part();
-    if(part.tool){const [run,done,args]=part.tool;const d=document.createElement("details");d.className="tool";d.innerHTML=`<summary><span class="spin"></span><span>${esc(run)}…</span>${I.chev}</summary><pre>${esc(args)}</pre>`;body.appendChild(d);down();await wait(750);d.querySelector("summary").innerHTML=`${I.tick}<span><b>${esc(done)}</b></span>${I.chev}`;await wait(150);continue}
+    if(part.tool){const [run,done,args]=part.tool;const d=document.createElement("details");d.className="tool";d.innerHTML=`<summary><span class="spin"></span><span>${esc(run)}…</span>${I.chev}</summary><pre>${esc(args)}</pre>`;body.appendChild(d);down();await wait(750);d.querySelector("summary").innerHTML=`${I.tick}<span><b>${esc(done)}</b></span>${I.chev}`;if(PERSONA==="deep")d.open=true;await wait(150);continue}
     if(part.p){const p=document.createElement("p");p.innerHTML=part.p;body.appendChild(p);const ms=streamWords(p);down();await wait(Math.min(ms,1400)+80);continue}
     if(part.tools){body.insertAdjacentHTML("beforeend",`<div class="tools">${skills.map(([h,l])=>`<div class="tg"><b>${esc(h)}</b><p>${esc(l)}</p></div>`).join("")}</div>`);down();await wait(250);continue}
     if(part.heat){body.insertAdjacentHTML("beforeend",actCard());down();await wait(400);continue}
@@ -854,7 +989,7 @@ async function play(body,c){
 }
 function route(text){
   const t=text.toLowerCase();
-  const rules=[["connectors",/social|twitter|\bx\b|instagram|online|profile|connector|follow/],["resume",/resume|\bcv\b|download/],["contact",/contact|email|reach|hire|phone|talk/],["activity",/github|commit|contribut|active|activity|graph|streak/],["mcp",/mcp|agent|tool/],["delzonic",/delzonic|tiktok|extension|chrome/],["pinsevo",/pinsevo|pinterest|\bpins?\b/],["projects",/project|built|side|saas|portfolio|deal ?iq|real estate|3d|mockup|t-?shirt|hoodie|auth|landing|modern ui|pizza|socket|camo|camogear|game/],["everbee",/everbee|oposhop|job|work|experience|checkout|payment|stripe|paypal|upsell|builder/],["skills",/skill|stack|tech|react|next|node|rails|ruby|language|typescript/],["education",/study|education|college|degree|cert|award/],["about",/who|about|intro|yourself|summary|hi\b|hello/]];
+  const rules=[["connectors",/social|twitter|\bx\b|online|profile|connector|follow/],["resume",/resume|\bcv\b|download/],["contact",/contact|email|reach|hire|phone|talk/],["activity",/github|commit|contribut|active|activity|graph|streak/],["mcp",/mcp|agent|tool/],["delzonic",/delzonic|tiktok|extension|chrome/],["pinsevo",/pinsevo|pinterest|\bpins?\b/],["projects",/project|built|side|saas|portfolio|deal ?iq|real estate|3d|mockup|t-?shirt|hoodie|auth|landing|modern ui|pizza|socket|camo|camogear|game/],["everbee",/everbee|oposhop|job|work|experience|checkout|payment|stripe|paypal|upsell|builder/],["skills",/skill|stack|tech|react|next|node|rails|ruby|language|typescript/],["education",/study|education|college|degree|cert|award/],["about",/who|about|intro|yourself|summary|hi\b|hello/]];
   const hit=rules.find(([,re])=>re.test(t));return hit?hit[0]:null;
 }
 function fallback(text){
@@ -933,7 +1068,7 @@ function openArt(id){
   showFile(names[0]);
   app.classList.add("pane-open");app.classList.remove("side-open");
 }
-$("popList").innerHTML=conns.map(([k,n,h,u,c])=>`<a href="${u}" target="_blank" rel="noopener"><span class="lg" style="background:${c}">${L[k]}</span>${n}<span class="sw" aria-label="Connected"></span></a>`).join("");
+$("popList").innerHTML=conns.map(([k,n,h,u,c])=>`<a href="${u}" target="_blank" rel="noopener" data-pv="c:${k}"><span class="lg" style="background:${c}">${L[k]}</span>${n}<span class="sw" aria-label="Connected"></span></a>`).join("");
 $("connN").textContent=conns.length;
 const pop=$("pop"),cb=$("connBtn");
 const closePop=()=>{pop.hidden=true;cb.setAttribute("aria-expanded","false")};
@@ -945,6 +1080,7 @@ document.addEventListener("click",e=>{
   const hc=e.target.closest(".file .hm i[data-k]");if(hc){showTip(hc);return}hideTip();
   const f=e.target.closest("[data-file]");if(f){showFile(f.dataset.file);return}
   const o=e.target.closest("[data-open]");if(o){app.classList.remove("side-open");ask(o.dataset.open);return}
+  const pm=e.target.closest("[data-pj-more]");if(pm){pjMore(pm);return}
   const a=e.target.closest("[data-art]");if(a){openArt(a.dataset.art);return}
   const cp=e.target.closest("[data-copy]");if(cp){navigator.clipboard.writeText(cp.dataset.copy).then(()=>{cp.textContent="Copied ✓"},()=>{cp.textContent=cp.dataset.copy});setTimeout(()=>{cp.textContent="Copy"},2500)}
 });
@@ -987,8 +1123,8 @@ fetch("/api/github").then(r=>r.ok?r.json():null).then(j=>{
 
 /* project card hover: tilt toward the cursor and move the spotlight, one rAF per frame */
 if(matchMedia("(hover:hover) and (pointer:fine)").matches){let raf=0,ev=null;
-  document.addEventListener("pointermove",e=>{ev=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const c=ev.target.closest&&ev.target.closest(".pc");if(!c)return;const r=c.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;c.style.setProperty("--mx",(x*100).toFixed(1)+"%");c.style.setProperty("--my",(y*100).toFixed(1)+"%");if(!reduce){c.style.setProperty("--ry",((x-.5)*8).toFixed(2)+"deg");c.style.setProperty("--rx",((.5-y)*8).toFixed(2)+"deg");c.classList.add("tilt")}})},{passive:true});
-  document.addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(".pc");if(c&&!c.contains(e.relatedTarget)){c.classList.remove("tilt");c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}});
+  document.addEventListener("pointermove",e=>{ev=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const c=ev.target.closest&&ev.target.closest(".pc,.lc,.tg");if(!c)return;const r=c.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;c.style.setProperty("--mx",(x*100).toFixed(1)+"%");c.style.setProperty("--my",(y*100).toFixed(1)+"%");if(!reduce){c.style.setProperty("--ry",((x-.5)*8).toFixed(2)+"deg");c.style.setProperty("--rx",((.5-y)*8).toFixed(2)+"deg");c.classList.add("tilt")}})},{passive:true});
+  document.addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(".pc,.lc,.tg");if(c&&!c.contains(e.relatedTarget)){c.classList.remove("tilt");c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}});
 }
 
 /* message actions: copy, react, share, retry, feedback; edit and copy on questions; delete chats from local recents */
@@ -1026,6 +1162,30 @@ document.addEventListener("click",async e=>{
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeEmo();closeMenus()}});
 
+/* local previews for link cards: profile cards, a compose card, the resume page, or the card's own content */
+const strip=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent.replace(/\s+/g," ").trim()};
+const PITCH="Software engineer building e-commerce software and the AI tools that run it.";
+const pvFacts=(title,items)=>`<div class="pvc"><b class="pvc-t">${title}</b><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+function pvLocal(key){const [t,k]=key.split(":");
+  const prof=(plat,handle,line,extra="")=>({host:plat==="X"?"x.com/hey_abhiK":handle,html:`<div class="pvp"><div class="pvp-cv"></div><span class="pvp-av"><span class="avf" aria-hidden="true">AK</span><img src="/img/avatar-96.webp" alt="" width="96" height="96" decoding="async" onerror="this.remove()"></span><span class="pvp-pl">${L[k]||""}${plat}</span><b>Abhishek Kumar</b><span class="pvp-h">${esc(handle)}</span><p>${esc(line)}</p>${extra}</div>`});
+  if(t==="c"){
+    if(k==="linkedin")return prof("LinkedIn","linkedin.com/in/abhishek-00-","Software Engineer · React / Next.js · Node.js / Rails · AI Agents (MCP)");
+    if(k==="github")return prof("GitHub","github.com/Abhishek-00",PITCH,`<span class="pvp-st"><b>${fmt(L12)}</b> contributions in the last year</span>`);
+    if(k==="x")return prof("X","@hey_abhiK",PITCH);
+    if(k==="mail")return{host:"New message",html:`<div class="pvm"><div class="pvm-r"><span>To</span><b>${EMAIL}</b></div><div class="pvm-r"><span>Subject</span><b>Hello Abhishek</b></div><div class="pvm-b"><i style="width:92%"></i><i style="width:78%"></i><i style="width:55%"></i></div><span class="pvm-send">${I.up} Send</span></div>`}}
+  if(t==="a"){
+    if(k==="resume")return{host:"Abhishek_Kumar_Resume.pdf",html:`<img class="pvr" src="/resume/preview.webp" alt="" decoding="async">`};
+    if(k==="activity")return{host:"activity.graph",html:pvFacts("GitHub activity",[`<b>${fmt(L12)}</b> contributions in the last 12 months`,`<b>${fmt(YNOW)}</b> so far in ${SNAP.getFullYear()}`,`<b>${fmt(ALL)}</b> since January 2024`])};
+    const f=folders[k];if(f){const names=Object.keys(f.files),v=f.files[names[0]];return{host:f.title+(f.single?"":"/"),html:`<div class="pvc"><b class="pvc-t">${esc(f.title)}${f.single?"":"/"}</b><div class="pvc-files">${names.map(n=>`<span>${I.doc}${esc(n)}</span>`).join("")}</div><p>${esc(strip(typeof v==="function"?"":v).slice(0,170))}…</p></div>`}}}
+  if(t==="s"){const c=chats[k];if(c){const first=c.a.find(x=>x&&x.p);return{host:"Ask Abhishek",html:`<div class="pvc"><span class="pvc-q">${esc(c.q)}</span><b class="pvc-t">${esc(c.t)}</b><p>${esc(first?strip(first.p).slice(0,190):"")}${first&&strip(first.p).length>190?"…":""}</p></div>`}}}
+  if(t==="e"){const E={
+    everbee:["everbee.io",pvFacts("EverBee · OpoShop",["Associate Software Engineer, <b>Jun 2025 – Present</b>","Software Engineer Intern, <b>Sep 2024 – May 2025</b>","Remote, US-based team","Won <b>“The Lightning”</b> award"])],
+    btech:["Education",pvFacts("B.Tech, Computer Science",["Chandigarh Engineering College (CGC), Landran","CGPA <b>7.13</b>"])],
+    postman:["badgr.com",pvFacts("Postman Student Expert",["API Fundamentals","Verified badge on Badgr","Opens the badge in a new tab"])],
+    redhat:["Certification",pvFacts("Red Hat DO101",["Introduction to OpenShift Applications","Deploying apps on OpenShift"])],
+    gssoc:["Open source",pvFacts("GirlScript Summer of Code",["Contributor, <b>2023</b>","Open-source program for student contributors"])],
+    lightning:["EverBee award",pvFacts("“The Lightning” award",["Given at EverBee","For going above and beyond"])]}[k];if(E)return{host:E[0],html:E[1]}}
+  return null}
 /* project hover preview: a small browser window that follows the cursor and loads the live site */
 if(matchMedia("(hover:hover) and (pointer:fine)").matches){
   const pv=document.createElement("div");pv.className="pv";pv.setAttribute("aria-hidden","true");
@@ -1042,7 +1202,16 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
     else if(p.live){const fr=document.createElement("iframe");fr.setAttribute("sandbox","allow-scripts allow-same-origin");fr.setAttribute("loading","lazy");fr.setAttribute("tabindex","-1");fr.title=p.name+" preview";fr.onload=()=>{loaded[p.id]=1;if(cur===p.id)load.classList.add("done")};fr.src=p.live[1];f.appendChild(fr)}
     else{f.innerHTML=`<div class="pv-na"><div><b>${esc(p.name)}</b>Preview unavailable · private client project</div></div>`;loaded[p.id]=1}
     body.appendChild(f);return frames[p.id]=f}
-  function show(id,e){const p=PJ.find(q=>q.id===id);if(!p)return;cur=id;
+  function showLocal(id,e){const c=pvLocal(id);if(!c)return;cur=id;const [h1,h2]=hueOf(id.split(":")[1]);
+    pv.style.setProperty("--h1",h1);pv.style.setProperty("--h2",h2);pv.querySelector(".pv-host").textContent=c.host;pv.querySelector(".pv-msg").textContent="Loading preview…";
+    Object.values(frames).forEach(f=>f.classList.remove("on"));
+    let f=frames[id];if(!f){f=frames[id]=document.createElement("div");f.className="pv-f pv-loc";f.innerHTML=c.html;body.appendChild(f)}
+    else if(id==="c:github"||id==="a:activity")f.innerHTML=c.html;
+    f.classList.add("on");load.classList.toggle("done",!!loaded[id]);
+    if(!loaded[id])setTimeout(()=>{loaded[id]=1;if(cur===id)load.classList.add("done")},reduce?0:380);
+    if(!shown){target(e.clientX,e.clientY);x=tx;y=ty;pv.style.setProperty("--x",x+"px");pv.style.setProperty("--y",y+"px")}
+    shown=true;pv.classList.add("on");kick()}
+  function show(id,e){if(id==="c:chrome")id="delzonic";if(id.includes(":"))return showLocal(id,e);const p=PJ.find(q=>q.id===id);if(!p)return;cur=id;
     pv.style.setProperty("--h1",p.h1);pv.style.setProperty("--h2",p.h2);
     pv.querySelector(".pv-host").textContent=p.live?host(p.live[1]):"private client project";
     pv.querySelector(".pv-msg").textContent=`Loading ${p.live?host(p.live[1]):p.name}…`;
@@ -1053,10 +1222,12 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
   const hide=()=>{clearTimeout(timer);cur=null;shown=false;pv.classList.remove("on")};
   let last=null;
   document.addEventListener("pointermove",e=>{last=e;if(shown){target(e.clientX,e.clientY);kick()}},{passive:true});
-  document.addEventListener("pointerover",e=>{const c=e.target.closest&&e.target.closest(".pc[data-pid]");if(!c)return;const id=c.dataset.pid;if(id===cur)return;clearTimeout(timer);
+  const SEL=".pc[data-pid],[data-pv]";
+  document.addEventListener("pointerover",e=>{const c=e.target.closest&&e.target.closest(SEL);if(!c)return;let id=c.dataset.pid||c.dataset.pv;if(id==="c:chrome")id="delzonic";if(id===cur)return;clearTimeout(timer);
     if(shown)show(id,e);else timer=setTimeout(()=>show(id,last||e),250)});
-  document.addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(".pc[data-pid]");if(c&&!(e.relatedTarget&&c.contains(e.relatedTarget))){const n=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest(".pc[data-pid]");if(!n)hide()}});
-  document.addEventListener("scroll",e=>{if(shown&&last){const el=document.elementFromPoint(last.clientX,last.clientY);if(!el||!el.closest(".pc[data-pid]"))hide()}},true);
+  document.addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(SEL);if(c&&!(e.relatedTarget&&c.contains(e.relatedTarget))){const n=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest(SEL);if(!n)hide()}});
+  document.addEventListener("click",e=>{if(shown&&e.target.closest&&e.target.closest(SEL+",[data-pj-more]"))hide()},true);
+  document.addEventListener("scroll",e=>{if(shown&&last){const el=document.elementFromPoint(last.clientX,last.clientY);if(!el||!el.closest(SEL))hide()}},true);
 }
 
 /* themes: full palettes the visitor can switch between; Default follows light or dark */
@@ -1070,16 +1241,53 @@ function applyTheme(anim){const t=store.get("ak-theme2",{t:"default",m:"system"}
   if(t.t!=="default"||t.m==="system")delete r.dataset.theme;else r.dataset.theme=t.m;
   const dark=t.t==="default"?(t.m==="dark"||(t.m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches)):!!DARKTH[t.t];
   document.querySelector('meta[name=theme-color]').content=getComputedStyle(r).getPropertyValue("--bg").trim().startsWith("#")?getComputedStyle(r).getPropertyValue("--bg").trim():(dark?"#101012":"#ffffff");
-  $("themePop").innerHTML=`<h5>Theme</h5><div class="th-list">${THEMES.map(([k,n,b1,b2,ac])=>`<button data-th-pick="${k}" aria-pressed="${t.t===k}"><span class="th-prev" style="--b1:${b1};--b2:${b2};--ac:${ac}"><i></i><i></i><i></i></span>${n}</button>`).join("")}</div>${t.t==="default"?`<h5>Appearance</h5><div class="seg th-seg">${MODES.map(([k,n])=>`<button data-mode="${k}" class="${t.m===k?"on":""}" aria-pressed="${t.m===k}">${n}</button>`).join("")}</div>`:""}`}
+  $("themePop").innerHTML=`<h5>Theme</h5><div class="th-list">${THEMES.map(([k,n,b1,b2,ac])=>`<button data-th-pick="${k}" aria-pressed="${t.t===k}"><span class="th-prev" style="--b1:${b1};--b2:${b2};--ac:${ac}"><i></i><i></i><i></i></span>${n}</button>`).join("")}</div>${t.t==="default"?`<h5>Appearance</h5><div class="seg th-seg">${MODES.map(([k,n])=>`<button data-mode="${k}" class="${t.m===k?"on":""}" aria-pressed="${t.m===k}">${n}</button>`).join("")}</div>`:""}<label class="lq-tg"><span><b>Liquid background</b><small>Swirls with your cursor</small></span><input type="checkbox" role="switch" id="lqToggle"${store.get("ak-liquid",true)!==false?" checked":""}><i aria-hidden="true"></i></label>`}
 applyTheme();
 $("themeBtn").onclick=e=>{e.stopPropagation();const p=$("themePop"),o=p.hidden;p.hidden=!o;$("themeBtn").setAttribute("aria-expanded",String(o));if(o)p.querySelector("button[aria-pressed=true]")?.focus()};
 document.addEventListener("click",e=>{const pop=$("themePop");const tp=e.target.closest("[data-th-pick]"),md=e.target.closest("[data-mode]");
   if(tp||md){const t=store.get("ak-theme2",{t:"default",m:"system"});if(tp)t.t=tp.dataset.thPick;if(md)t.m=md.dataset.mode;store.set("ak-theme2",t);applyTheme(true);(pop.querySelector(tp?`[data-th-pick="${t.t}"]`:`[data-mode="${t.m}"]`))?.focus();toast((tp?THEMES.find(x=>x[0]===t.t)[1]:MODES.find(x=>x[0]===t.m)[1])+" theme on");return}
   if(!e.target.closest(".th-wrap")&&!pop.hidden){pop.hidden=true;$("themeBtn").setAttribute("aria-expanded","false")}});
+document.addEventListener("change",e=>{if(e.target.id==="lqToggle"){const v=e.target.checked;if(window.liquid)window.liquid.set(v);else store.set("ak-liquid",v);toast(`Liquid background ${v?"on":"off"}`)}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("themePop").hidden){$("themePop").hidden=true;$("themeBtn").setAttribute("aria-expanded","false");$("themeBtn").focus()}});
+/* answer styles: the same pre-written answers, trimmed, expanded or reordered */
+const PERSONAS=[
+ ["balanced","Balanced","The full answers, as written",`<path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/>`],
+ ["concise","Concise","One-line answers, then where to go next",`<path d="M4 7h16M4 12h10M4 17h6"/>`],
+ ["deep","Deep dive","Everything expanded, tool calls open",`<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/>`],
+ ["recruiter","Recruiter mode","Impact, numbers and availability first",`<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 12v3"/>`],
+ ["builder","Builder mode","Projects and stack before the story",`<path d="m14.7 6.3 3 3M3 21l3.5-1 11-11-2.5-2.5-11 11zM16 4l4 4"/>`]];
+let PERSONA=(PERSONAS.find(x=>x[0]===store.get("ak-persona","balanced"))||PERSONAS[0])[0];
+const KEYFACTS=()=>`<div class="kf" role="list" aria-label="Key facts">${[["2+ yrs","EverBee, remote US team"],["868+","Delzonic installs"],["~100","Pinsevo active users"],[fmt(L12),"GitHub contributions, 12 months"],["5 days","Available to join"]].map(([b,t])=>`<div class="kf-i" role="listitem"><b>${b}</b><small>${t}</small></div>`).join("")}</div>`;
+const firstSentence=h=>{const d=document.createElement("div");d.innerHTML=h;const t=d.textContent;const m=t.match(/^[\s\S]*?[.!?](?=\s|$)/);if(!m||m[0].length>=t.trim().length)return h;
+  let left=m[0].length;const walk=n=>{for(const c of [...n.childNodes]){if(left<=0){c.remove();continue}if(c.nodeType===3){if(c.textContent.length>left){c.textContent=c.textContent.slice(0,left)}left-=c.textContent.length}else walk(c)}};walk(d);return d.innerHTML};
+const CORE=new Set(["contact","connectors","resume","projects","activity","skills"]);
+function shape(c){const k=Object.keys(chats).find(x=>chats[x]===c),parts=c.a.slice(),isFu=x=>typeof x==="string"&&x.startsWith('<div class="follow">'),isTool=x=>x&&x.tool,isP=x=>x&&x.p;
+  if(PERSONA==="concise"){const lead=parts.find(isP),out=[];const t=parts.find(isTool);if(t)out.push(t);if(lead)out.push(P(firstSentence(lead.p)));if(CORE.has(k))parts.forEach(x=>{if(!isP(x)&&!isTool(x)&&!isFu(x))out.push(x)});out.push(...parts.filter(isFu));return out}
+  if(PERSONA==="recruiter"){const out=parts.filter(isTool);out.push(KEYFACTS());out.push(...parts.filter(x=>!isTool(x)));return out}
+  if(PERSONA==="builder"){const t=parts.filter(isTool),cards=parts.filter(x=>!isTool(x)&&!isP(x)&&!isFu(x)),ps=parts.filter(isP),f=parts.filter(isFu);return [...t,...cards,...ps,...f]}
+  return parts}
+function renderPersonas(){$("mpList").innerHTML=PERSONAS.map(([k,n,d,ic])=>`<li role="option" id="mp-${k}" data-persona="${k}" aria-selected="${k===PERSONA}" tabindex="-1"><span class="mp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span><span class="mp-tx"><b>${n}</b><small>${d}</small></span><span class="mp-ck" aria-hidden="true">${I.tick}</span></li>`).join("");
+  $("mpLbl").querySelector(".mp-n").textContent=PERSONAS.find(x=>x[0]===PERSONA)[1];document.documentElement.dataset.persona=PERSONA}
+renderPersonas();
+const mpOpen=o=>{const pop=$("mpPop");pop.hidden=!o;$("mpBtn").setAttribute("aria-expanded",String(o));if(o){const cur=$("mp-"+PERSONA);$("mpList").setAttribute("aria-activedescendant",cur.id);cur.focus()}};
+function setPersona(k){if(k===PERSONA){mpOpen(false);$("mpBtn").focus();return}PERSONA=k;store.set("ak-persona",k);renderPersonas();mpOpen(false);$("mpBtn").focus();
+  const l=$("mpLbl");l.classList.remove("swap");void l.offsetWidth;l.classList.add("swap");
+  toast(`Switched to ${PERSONAS.find(x=>x[0]===k)[1]}`);
+  const m=[...thread.querySelectorAll(".msg.bot")].pop();if(m&&!busy&&chats[m.dataset.k]){busy=true;hurry=true;const body=m.querySelector(".body");body.innerHTML="";play(body,chats[m.dataset.k]).then(()=>{m.querySelector(".acts")?.remove();m.querySelector(".reacts")?.remove();decorateBot(m,m.dataset.k);next()})}}
+$("mpBtn").onclick=e=>{e.stopPropagation();mpOpen($("mpPop").hidden)};
+$("mpBtn").onkeydown=e=>{if(e.key==="ArrowUp"||e.key==="ArrowDown"){e.preventDefault();mpOpen(true)}};
+$("mpList").addEventListener("click",e=>{const o=e.target.closest("[data-persona]");if(o)setPersona(o.dataset.persona)});
+$("mpList").addEventListener("keydown",e=>{const opts=[...$("mpList").querySelectorAll("[role=option]")],i=opts.indexOf(document.activeElement);
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const n=opts[(i+(e.key==="ArrowDown"?1:-1)+opts.length)%opts.length];n.focus();$("mpList").setAttribute("aria-activedescendant",n.id)}
+  else if(e.key==="Home"||e.key==="End"){e.preventDefault();(e.key==="Home"?opts[0]:opts[opts.length-1]).focus()}
+  else if(e.key==="Enter"||e.key===" "){e.preventDefault();if(i>=0)setPersona(opts[i].dataset.persona)}
+  else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();mpOpen(false);$("mpBtn").focus()}
+  else if(e.key==="Tab")mpOpen(false)});
+document.addEventListener("click",e=>{if(!$("mpPop").hidden&&!e.target.closest("#mp"))mpOpen(false)});
 const start=location.hash.slice(1);
 if(chats[start])ask(start);else hello();
 }
 </script>
+<script src="/js/liquid.js" defer></script>
 </body>
 </html>
