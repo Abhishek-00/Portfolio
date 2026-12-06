@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Abhishek Kumar</title>
+<meta name="description" content="Abhishek Kumar, full-stack software engineer. A portfolio you can chat with.">
+<meta property="og:title" content="Ask Abhishek Kumar">
+<meta property="og:description" content="Full-stack engineer building e-commerce software and the AI tools that run it.">
+<meta name="theme-color" content="#101012">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE a shipped, modern desktop AI chat app; quiet chrome, the portfolio is the conversation
+   IDEA an assistant whose only subject is Abhishek: recents = his work, connectors = his social profiles, artifacts = project folders
+   PICTURE the app itself: rail sidebar, streaming answers with live tool calls, a file-tree artifact pane for each project
+   COLOUR near-black graphite at night, clean white by day; one electric-blue accent, green for "connected"
+   TYPE Instrument Serif for the greeting and big numbers, Geist for UI and text, Geist Mono for tool calls and files
+   LAYOUT laptop: 264px sidebar (collapses to a 60px rail), 740px chat column, artifact pane 46%; phone: chat only, sidebar and pane as sheets */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101012);--side:light-dark(#f7f7f5,#0b0b0d);--ink:light-dark(#18181b,#ededef);--mute:light-dark(#6e6e76,#8e8e98);--faint:light-dark(#a1a1aa,#5c5c66);--line:light-dark(#ebebee,#232328);--line2:light-dark(#dcdce1,#2f2f36);--card:light-dark(#ffffff,#17171a);--hover:light-dark(#efeff1,#1c1c20);--me:light-dark(#f1f1f3,#1f1f24);--acc:light-dark(#2f5bff,#6f8cff);--accbg:light-dark(#edf1ff,#171d3a);--ok:#22a35a;--sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px -12px rgba(0,0,0,.18)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.65 Geist,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
+button{font:inherit;color:inherit}
+a{color:var(--acc);text-underline-offset:3px}
+code,.mono-t{font-family:"Geist Mono",ui-monospace,Menlo,monospace}
+::selection{background:color-mix(in srgb,var(--acc) 28%,transparent)}
+.app{display:grid;grid-template-columns:264px minmax(0,1fr) 0;height:100%;transition:grid-template-columns .35s cubic-bezier(.2,.8,.2,1)}
+.app.rail{grid-template-columns:60px minmax(0,1fr) 0}
+.app.pane-open{grid-template-columns:264px minmax(0,1fr) minmax(0,46%)}
+.app.rail.pane-open{grid-template-columns:60px minmax(0,1fr) minmax(0,46%)}
+/* sidebar */
+.side{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:10px 8px;gap:2px;overflow:hidden}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 6px 10px;min-height:46px}
+.brand .name{font-weight:600;font-size:15px;line-height:1.15;white-space:nowrap}
+.brand small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.collapse{margin-left:auto}
+.mono{width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 12.5px Geist,sans-serif;letter-spacing:.02em;flex:none;position:relative}
+.mono::after{content:"";position:absolute;right:-2px;bottom:-2px;width:9px;height:9px;border-radius:50%;background:var(--ok);border:2px solid var(--side)}
+.nav{display:flex;align-items:center;gap:11px;width:100%;border:0;background:none;padding:8px 10px;border-radius:9px;cursor:pointer;text-align:left;font-size:14px;min-height:38px;white-space:nowrap;transition:background .15s}
+.nav:hover,.nav:focus-visible{background:var(--hover);outline:none}
+.nav svg{width:18px;height:18px;flex:none;color:var(--mute)}
+.nav .k{margin-left:auto;font:11.5px "Geist Mono",monospace;color:var(--faint)}
+.nav.new{font-weight:500}
+.nav.new .plus{width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;margin-left:-2px}
+.nav.new .plus svg{color:#fff;width:14px;height:14px}
+.search{display:none;margin:2px 2px 6px}
+.search.on{display:block}
+.search input{width:100%;font:inherit;font-size:16px;padding:7px 10px;border-radius:9px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.search input:focus{outline:2px solid color-mix(in srgb,var(--acc) 40%,transparent)}
+.label{font-size:12px;color:var(--faint);padding:16px 10px 6px;white-space:nowrap}
+.recents{overflow-y:auto;flex:1;margin:0 -4px;padding:0 4px;scrollbar-width:thin}
+.chat-link{display:block;width:100%;border:0;background:none;text-align:left;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:34px;color:color-mix(in srgb,var(--ink) 85%,var(--mute));transition:background .15s}
+.chat-link:hover,.chat-link:focus-visible{background:var(--hover);outline:none}
+.chat-link.on{background:var(--hover);color:var(--ink);font-weight:500}
+.me-chip{display:flex;align-items:center;gap:10px;padding:10px 6px 4px;border-top:1px solid var(--line);margin-top:6px;white-space:nowrap}
+.me-chip .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#2f5bff,#18b4e8);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.me-chip div{font-size:13px;line-height:1.3}
+.me-chip small{color:var(--mute);display:block}
+.app.rail .hide-rail{display:none}
+.app.rail .nav{justify-content:center;padding:8px}
+.app.rail .brand{justify-content:center;flex-direction:column;gap:8px}
+.app.rail .collapse{margin:0}
+.app.rail .me-chip{justify-content:center}
+/* main */
+.main{display:flex;flex-direction:column;height:100%;overflow:hidden;position:relative}
+.top{display:flex;align-items:center;gap:8px;padding:8px 14px;min-height:52px}
+.top .title{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .2s}
+.icon-btn{border:0;background:none;border-radius:9px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;flex:none;color:var(--mute);transition:background .15s,color .15s}
+.icon-btn:hover,.icon-btn:focus-visible{background:var(--hover);color:var(--ink);outline:none}
+.icon-btn svg{width:19px;height:19px}
+.menu-btn{display:none}
+.top .spacer{flex:1}
+.pill-btn{border:1px solid var(--line2);background:var(--card);border-radius:9px;padding:6px 12px;cursor:pointer;font-size:13px;min-height:34px;display:inline-flex;gap:6px;align-items:center;transition:border-color .15s}
+.pill-btn:hover,.pill-btn:focus-visible{border-color:var(--faint);outline:none}
+.scroll{flex:1;overflow-y:auto;padding:8px 18px 28px;scroll-behavior:smooth}
+.col{max-width:740px;margin:0 auto}
+/* empty state */
+.hello{min-height:calc(100% - 10px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px 0 30px}
+.orb{width:56px;height:56px;border-radius:16px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 19px Geist,sans-serif;margin-bottom:18px;position:relative;animation:float 6s ease-in-out infinite}
+.orb::before{content:"";position:absolute;inset:-14px;border-radius:24px;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 35%,transparent),transparent);z-index:-1;animation:glow 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+@keyframes glow{50%{opacity:.45;transform:scale(1.15)}}
+.hello h1{font:400 clamp(36px,5.2vw,56px)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.hello h1 em{font-style:italic;color:var(--acc)}
+.hello h1 .w{display:inline-block;animation:wordin .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wordin{from{opacity:0;transform:translateY(12px);filter:blur(6px)}}
+.hello p{color:var(--mute);margin:14px 0 0;max-width:50ch;animation:fadein .8s .5s both}
+.sugs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;width:100%;max-width:620px}
+.sug{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:14px;min-height:44px;text-align:left;display:flex;gap:10px;align-items:flex-start;transition:border-color .2s,transform .2s,box-shadow .2s;animation:fadein .6s both}
+.sug small{display:block;color:var(--mute);font-size:12.5px}
+.sug svg{width:18px;height:18px;color:var(--acc);flex:none;margin-top:2px}
+.sug:hover,.sug:focus-visible{border-color:var(--line2);transform:translateY(-2px);box-shadow:var(--sh);outline:none}
+.follow .sug{display:inline-flex;width:auto;padding:7px 12px;border-radius:99px;font-size:13.5px;min-height:36px;align-items:center;animation:none}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}}
+/* messages */
+.msg{margin:26px 0}
+.msg.user{display:flex;justify-content:flex-end;animation:fadein .35s both}
+.msg.user div{background:var(--me);border-radius:18px 18px 4px 18px;padding:10px 16px;max-width:82%}
+.msg.bot{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px}
+.msg.bot .mono{width:30px;height:30px;font-size:11px;border-radius:9px;margin-top:2px}
+.msg.bot .mono::after{display:none}
+.body>*{animation:fadein .4s cubic-bezier(.2,.8,.2,1) both}
+.body p{margin:0 0 12px}
+.body ul{margin:0 0 14px;padding-left:20px}
+.body li{margin-bottom:7px}
+.body li::marker{color:var(--faint)}
+.body h3{font:600 15.5px Geist,sans-serif;margin:18px 0 8px}
+.w{animation:wfade .45s both}
+@keyframes wfade{from{opacity:0;filter:blur(3px)}}
+.thinking{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:4px 0 10px;background:linear-gradient(90deg,var(--mute) 30%,var(--ink) 50%,var(--mute) 70%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+details.tool{border:1px solid var(--line);border-radius:12px;margin:0 0 14px;background:var(--card);max-width:100%;overflow:hidden}
+details.tool summary{list-style:none;display:flex;align-items:center;gap:9px;padding:8px 12px;cursor:pointer;font-size:13.5px;color:var(--mute);min-height:40px}
+details.tool summary::-webkit-details-marker{display:none}
+details.tool summary b{color:var(--ink);font-weight:500}
+details.tool summary .chev{margin-left:auto;transition:transform .2s;width:16px;height:16px}
+details.tool[open] summary .chev{transform:rotate(180deg)}
+details.tool pre{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--side)}
+.spin{width:15px;height:15px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--acc);animation:rot .7s linear infinite;flex:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+.tick{width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none;animation:pop .3s cubic-bezier(.3,1.6,.5,1) both}
+.tick svg{width:10px;height:10px}
+@keyframes pop{from{transform:scale(0)}}
+.card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px 18px;margin:0 0 12px;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:var(--line2);box-shadow:var(--sh)}
+.card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.card h4{margin:0;font:600 17px Geist,sans-serif;letter-spacing:-.01em}
+.card .sub{color:var(--mute);font-size:13.5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:12px;margin:14px 0 4px}
+.stat b{display:block;font:400 34px/1 "Instrument Serif",Georgia,serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat small{color:var(--mute);font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font:12px "Geist Mono",monospace;border:1px solid var(--line2);border-radius:7px;padding:2px 8px;color:color-mix(in srgb,var(--ink) 80%,var(--mute))}
+.art-btn{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;margin:0 0 12px;cursor:pointer;text-align:left;min-height:60px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.art-btn:hover,.art-btn:focus-visible{border-color:var(--line2);box-shadow:var(--sh);transform:translateY(-1px);outline:none}
+.art-btn .ic{width:38px;height:38px;border-radius:10px;background:var(--accbg);color:var(--acc);display:grid;place-items:center;flex:none}
+.art-btn .ic svg{width:18px;height:18px}
+.art-btn b{font-weight:500}
+.art-btn small{display:block;color:var(--mute);font-size:12.5px}
+.art-btn .open{margin-left:auto;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.tg{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px}
+.tg b{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:500}
+.tg p{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.follow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+/* connectors */
+.conns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.conn{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:62px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.conn:hover,.conn:focus-visible{border-color:var(--line2);box-shadow:var(--sh);transform:translateY(-1px);outline:none}
+.conn .lg{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none;color:#fff}
+.conn .lg svg{width:18px;height:18px}
+.conn b{font-weight:500;font-size:14px;display:block;line-height:1.3}
+.conn small{color:var(--mute);font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conn .st{margin-left:auto;font-size:12px;color:var(--ok);white-space:nowrap;display:flex;align-items:center;gap:5px}
+.conn .st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 20%,transparent)}
+.pop{position:absolute;left:0;bottom:calc(100% + 8px);width:min(340px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line2);border-radius:16px;box-shadow:0 18px 50px -12px rgba(0,0,0,.35);padding:8px;z-index:10;transform-origin:bottom left;animation:popin .2s cubic-bezier(.2,.8,.2,1) both}
+.pop[hidden]{display:none}
+@keyframes popin{from{opacity:0;transform:scale(.96) translateY(4px)}}
+.pop h5{margin:4px 8px 6px;font:500 12px Geist,sans-serif;color:var(--faint)}
+.pop a{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:14px;min-height:44px}
+.pop a:hover,.pop a:focus-visible{background:var(--hover);outline:none}
+.pop .lg{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none}
+.pop .lg svg{width:15px;height:15px}
+.pop .sw{margin-left:auto;width:30px;height:18px;border-radius:99px;background:var(--ok);position:relative;flex:none}
+.pop .sw::after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.contact-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.contact-row:first-child{border-top:0}
+.contact-row span{color:var(--mute);font-size:13.5px}
+.mini{border:1px solid var(--line2);background:none;border-radius:8px;padding:5px 11px;cursor:pointer;font-size:13px;min-height:34px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.mini:hover,.mini:focus-visible{border-color:var(--faint);outline:none}
+.note{font-size:12.5px;color:var(--mute)}
+
+/* composer */
+.composer{padding:0 18px 12px}
+.box{max-width:740px;margin:0 auto;border:1px solid var(--line2);background:var(--card);border-radius:22px;padding:14px 12px 10px 18px;box-shadow:var(--sh);position:relative;transition:border-color .2s,box-shadow .2s}
+.box:focus-within{border-color:color-mix(in srgb,var(--acc) 50%,var(--line2));box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 12%,transparent),var(--sh)}
+.box textarea{width:100%;border:0;background:none;resize:none;font:inherit;font-size:16px;color:var(--ink);outline:none;min-height:26px;max-height:150px}
+.box textarea::placeholder{color:var(--faint)}
+.box-row{display:flex;align-items:center;gap:6px;margin-top:8px;margin-left:-8px;position:relative}
+.box-row .model{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap;padding:0 6px}
+.send{width:36px;height:36px;border:0;border-radius:11px;background:var(--ink);color:var(--bg);cursor:pointer;display:grid;place-items:center;transition:opacity .2s,transform .15s}
+.send:not(:disabled):active{transform:scale(.92)}
+.send:disabled{opacity:.25;cursor:default}
+.send svg{width:18px;height:18px}
+.chip-btn{border:1px solid var(--line2);background:none;border-radius:99px;padding:0 12px 0 9px;min-height:34px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:var(--mute)}
+.chip-btn:hover,.chip-btn:focus-visible,.chip-btn[aria-expanded=true]{color:var(--ink);border-color:var(--faint);outline:none}
+.chip-btn svg{width:16px;height:16px}
+.chip-btn .n{font:11px "Geist Mono",monospace;background:var(--accbg);color:var(--acc);border-radius:99px;padding:0 6px}
+.foot{max-width:740px;margin:8px auto 0;text-align:center;font-size:12px;color:var(--faint)}
+.foot button{border:0;background:none;color:var(--acc);cursor:pointer;font-size:12px;padding:0 4px}
+/* artifact pane: file tree */
+.pane{border-left:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;overflow:hidden}
+.pane-top{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 16px;border-bottom:1px solid var(--line);min-height:52px}
+.pane-top b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pane-top .crumb{font:12.5px "Geist Mono",monospace;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.ide{flex:1;display:grid;grid-template-columns:190px minmax(0,1fr);overflow:hidden}
+.ide.single{grid-template-columns:minmax(0,1fr)}
+.ide.single .tree{display:none}
+.tree{border-right:1px solid var(--line);background:var(--side);overflow-y:auto;padding:10px 6px;font:13px "Geist Mono",monospace}
+.tree .dir{padding:5px 8px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.tree button{display:flex;align-items:center;gap:7px;width:100%;border:0;background:none;text-align:left;padding:5px 8px 5px 22px;border-radius:7px;cursor:pointer;font:inherit;min-height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree button:hover,.tree button:focus-visible{background:var(--hover);outline:none}
+.tree button.on{background:var(--accbg);color:var(--acc)}
+.tree svg{width:14px;height:14px;flex:none}
+.file{overflow-y:auto;padding:24px 28px 40px;animation:fadein .3s both}
+.file h2{font:400 36px/1.05 "Instrument Serif",Georgia,serif;margin:0 0 6px;letter-spacing:-.01em}
+.file h3{font:600 14.5px Geist,sans-serif;margin:22px 0 8px}
+.file p,.file li{font-size:14.5px}
+.file ul{padding-left:18px}
+.file .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.file .row span{color:var(--mute);font-size:13.5px;white-space:nowrap}
+pre{background:var(--side);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:12.5px/1.6 "Geist Mono",monospace;overflow-x:auto;margin:0 0 12px}
+.k1{color:var(--acc)}.k2{color:#1f9d6a}.k3{color:var(--mute)}
+.arch{display:grid;gap:8px;margin:12px 0}
+.layer{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center}
+.layer>span{font-size:12.5px;color:var(--mute)}
+.layer div{display:flex;flex-wrap:wrap;gap:6px}
+.layer i{font:normal 12.5px "Geist Mono",monospace;border:1px solid var(--line2);background:var(--bg);border-radius:8px;padding:6px 10px}
+.layer:first-child i{border-color:var(--acc);color:var(--acc)}
+.arr{padding-left:106px;color:var(--faint);font-size:13px;line-height:1}
+.scrim{display:none}
+/* contribution heatmap */
+:root{--l0:light-dark(#eceef3,#1c1e25);--l1:color-mix(in srgb,var(--acc) 28%,var(--l0));--l2:color-mix(in srgb,var(--acc) 52%,var(--l0));--l3:color-mix(in srgb,var(--acc) 76%,var(--l0));--l4:var(--acc)}
+.hm{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px}
+.hm i{display:block;aspect-ratio:1;border-radius:2.5px;background:var(--l0);animation:cell .5s cubic-bezier(.2,.8,.2,1) both}
+.hm i.v1{background:var(--l1)}.hm i.v2{background:var(--l2)}.hm i.v3{background:var(--l3)}.hm i.v4{background:var(--l4)}
+.hm i.x{visibility:hidden;animation:none}
+.hm i[data-k]:hover{outline:1.5px solid var(--ink);outline-offset:1px}
+@keyframes cell{from{opacity:0;transform:scale(.4)}}
+.months{display:grid;grid-auto-columns:minmax(0,1fr);gap:3px;font-size:11px;color:var(--faint);margin-bottom:5px;height:15px;line-height:15px}
+.months span{grid-row:1;white-space:nowrap;overflow:visible}
+.legend{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--faint);flex-wrap:wrap}
+.legend i{width:11px;height:11px;border-radius:2.5px;display:inline-block}
+.act{width:100%;max-width:640px;margin-top:26px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px 18px 14px;animation:fadein .7s .45s both;cursor:pointer;transition:border-color .2s,box-shadow .2s;display:block;font:inherit;color:inherit}
+.act:hover,.act:focus-visible{border-color:var(--line2);box-shadow:var(--sh);outline:none}
+.act-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin-bottom:12px}
+.act-head b{font:400 26px/1 "Instrument Serif",Georgia,serif;font-variant-numeric:tabular-nums}
+.act-head span{font-size:13px;color:var(--mute)}
+.act-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.act-foot .go{font-size:12.5px;color:var(--acc);white-space:nowrap}
+.body .act{margin:0 0 12px;max-width:none;animation:none}
+.me-chip{border:0;background:none;width:100%;text-align:left;cursor:pointer;border-radius:10px;font:inherit;color:inherit}
+.me-chip:hover,.me-chip:focus-visible{background:var(--hover);outline:none}
+.me-chip .hm{width:84px;gap:1.5px;margin-top:5px}
+.me-chip .hm i{border-radius:1.5px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:7px;padding:4px 10px;font-size:13px;cursor:pointer;min-height:32px;color:var(--mute)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px;margin:16px 0}
+.kpis b{display:block;font:400 30px/1.05 "Instrument Serif",Georgia,serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpis small{font-size:12.5px;color:var(--mute)}
+.tip{font-size:12.5px;color:var(--mute);min-height:20px;margin-top:8px;font-variant-numeric:tabular-nums}
+.yr{display:grid;grid-template-columns:3.2em minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin:8px 0;font-size:13.5px}
+.yr .bar{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--l0)}
+.yr .bar i{display:block;height:100%}
+.yr .w{background:var(--acc)}
+.ghtip{position:fixed;z-index:50;pointer-events:none;background:light-dark(#24292f,#e6e6ea);color:light-dark(#fff,#18181b);font-size:12px;line-height:1.3;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,calc(-100% - 8px));opacity:0;transition:opacity .12s}
+.ghtip.on{opacity:1}
+.ghtip::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:light-dark(#24292f,#e6e6ea)}
+.yr b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.key{display:flex;gap:14px;font-size:12.5px;color:var(--mute);flex-wrap:wrap}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media(max-width:560px){.hm{gap:2px}.months{gap:2px}.act{padding:14px}}
+@media(max-width:1180px){.app.pane-open{grid-template-columns:60px minmax(0,1fr) minmax(0,52%)}.app.pane-open .hide-rail{display:none}.app.pane-open .nav{justify-content:center;padding:8px}.app.pane-open .brand{justify-content:center;flex-direction:column}}
+@media(max-width:860px){
+  .app,.app.pane-open,.app.rail,.app.rail.pane-open{grid-template-columns:minmax(0,1fr)}
+  .app .hide-rail,.app.pane-open .hide-rail{display:revert}
+  .app.pane-open .nav,.app.rail .nav{justify-content:flex-start;padding:8px 10px}
+  .app.pane-open .brand,.app.rail .brand{flex-direction:row;justify-content:flex-start}
+  .side{position:fixed;inset:0 auto 0 0;width:min(290px,86vw);z-index:20;transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .app.side-open .side{transform:none}
+  .app.side-open .scrim{display:block;position:fixed;inset:0;background:#0007;z-index:15;animation:fadein .2s both}
+  .collapse{display:none}
+  .menu-btn{display:grid}
+  .pane{position:fixed;inset:0;z-index:25;transform:translateY(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .app.pane-open .pane{transform:none}
+  .ide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .tree{border-right:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding:6px}
+  .tree .dir{display:none}
+  .tree button{padding:5px 10px;width:auto;flex:none}
+  .tools,.conns{grid-template-columns:minmax(0,1fr)}
+  .box-row .model{display:none}
+}
+@media(max-width:560px){.sugs{grid-template-columns:minmax(0,1fr)}.sug:nth-child(n+4){display:none}.file{padding:18px 18px 32px}.layer{grid-template-columns:minmax(0,1fr)}.arr{padding-left:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.thinking{color:var(--mute)}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Chats">
+    <div class="brand"><span class="mono">AK</span><div class="hide-rail"><div class="name">Ask Abhishek</div><small>Portfolio · Abhishek Kumar</small></div><button class="icon-btn collapse" id="collapse" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>
+    <button class="nav new" id="newChat"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span><span class="hide-rail">New chat</span></button>
+    <button class="nav" id="searchBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="hide-rail">Search</span><span class="k hide-rail">/</span></button>
+    <div class="search" id="searchBox"><input id="searchIn" type="search" placeholder="Search chats" aria-label="Search chats"></div>
+    <button class="nav" data-open="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="hide-rail">Projects</span></button>
+    <button class="nav" data-art="resume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span class="hide-rail">Artifacts</span></button>
+    <button class="nav" data-open="connectors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5"/></svg><span class="hide-rail">Connectors</span></button>
+    <div class="label hide-rail">Recents</div>
+    <nav class="recents hide-rail" id="recents"></nav>
+    <button class="me-chip" data-art="activity" title="GitHub activity"><span class="av">AK</span><div class="hide-rail">Abhishek Kumar<small>Full-stack engineer · Mohali</small><div class="hm" id="miniHm" aria-hidden="true"></div></div></button>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <div class="top">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <span class="title" id="title">New chat</span>
+      <span class="spacer"></span>
+      <button class="pill-btn" id="shareBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copy link</span></button>
+    </div>
+    <div class="scroll" id="scroll"><div class="col" id="thread"></div></div>
+    <div class="composer">
+      <form class="box" id="form">
+        <textarea id="input" rows="1" placeholder="Ask about Abhishek's work, projects or stack…" aria-label="Message"></textarea>
+        <div class="box-row">
+          <button type="button" class="chip-btn" id="connBtn" aria-expanded="false" aria-controls="pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5"/></svg>Connectors <span class="n" id="connN"></span></button>
+          <div class="pop" id="pop" hidden><h5>Connected profiles</h5><div id="popList"></div></div>
+          <span class="model guess">Abhishek 2.0 · full-stack</span>
+          <button class="send" id="send" type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        </div>
+      </form>
+      <div class="foot">Answers are pre-written from Abhishek's resume, not generated live.</div>
+    </div>
+  </main>
+
+  <section class="pane" aria-label="Artifact">
+    <div class="pane-top"><b id="paneTitle">Artifact</b><span class="crumb" id="crumb"></span><button class="icon-btn" id="paneClose" aria-label="Close artifact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="ide" id="ide"><nav class="tree" id="tree" aria-label="Files"></nav><div class="file" id="file"></div></div>
+  </section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const app=$("app"),thread=$("thread"),scroll=$("scroll"),input=$("input"),send=$("send");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const EMAIL="abhishekak040@gmail.com";
+const I={
+ doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
+ folder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+ chev:'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>',
+ tick:'<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span>',
+ spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>'
+};
+const L={
+ linkedin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>',
+ github:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>',
+ instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>',
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+ chrome:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.5M9 13.8 4.8 6.5M15 13.8 10.8 21"/></svg>'
+};
+const conns=[
+ ["linkedin","LinkedIn","in/abhishek-00-","https://www.linkedin.com/in/abhishek-00-/","#0a66c2",false],
+ ["github","GitHub","Abhishek-00","https://github.com/Abhishek-00","#24292f",false],
+ ["x","X","@Abhishek_ak_02","https://x.com/Abhishek_ak_02","#000000",true],
+ ["instagram","Instagram","@btw_itsabhishek02","https://www.instagram.com/btw_itsabhishek02","#d62976",true],
+ ["chrome","Chrome Web Store","Delzonic","https://chromewebstore.google.com/detail/delzonic-tiktok-shop-prod/fipfhhjooblnckmflmcjmhnlnngmnola","#1a73e8",false],
+ ["mail","Email",EMAIL,"mailto:"+EMAIL,"#2f5bff",false]
+];
+const connCards=()=>`<div class="conns">${conns.map(([k,n,h,u,c,g])=>`<a class="conn" href="${u}" target="_blank" rel="noopener"><span class="lg" style="background:${c}">${L[k]}</span><span><b>${n}</b><small${g?' class="guess"':''}>${esc(h)}</small></span><span class="st">Connected</span></a>`).join("")}</div>`;
+
+let GH={"2024-01-31":2,"2024-02-01":1,"2024-04-01":1,"2024-04-03":1,"2024-04-07":1,"2024-04-08":2,"2024-04-13":1,"2024-04-14":3,"2024-04-23":1,"2024-05-14":1,"2024-05-17":2,"2024-06-02":6,"2024-06-03":1,"2024-06-08":1,"2024-06-23":1,"2024-06-24":1,"2024-06-25":1,"2024-06-27":1,"2024-06-28":2,"2024-07-21":7,"2024-07-22":12,"2024-07-23":5,"2024-07-27":1,"2024-08-04":2,"2024-08-11":1,"2024-08-12":2,"2024-08-13":1,"2024-08-15":1,"2024-08-16":1,"2024-08-18":2,"2024-08-19":3,"2024-08-25":2,"2024-08-26":17,"2024-08-27":1,"2024-08-28":2,"2024-09-01":2,"2024-09-04":1,"2024-09-08":1,"2024-09-15":2,"2024-09-25":1,"2024-09-26":1,"2024-09-27":3,"2024-09-29":1,"2024-10-01":4,"2024-10-03":7,"2024-10-04":5,"2024-10-08":2,"2024-10-10":4,"2024-10-11":6,"2024-10-14":8,"2024-10-15":8,"2024-10-16":4,"2024-10-17":2,"2024-10-18":2,"2024-10-22":2,"2024-10-23":3,"2024-10-24":30,"2024-10-25":1,"2024-10-29":4,"2024-10-30":3,"2024-11-01":2,"2024-11-04":1,"2024-11-20":1,"2024-11-22":4,"2024-12-05":1,"2024-12-06":5,"2024-12-07":2,"2024-12-08":3,"2024-12-09":5,"2024-12-10":4,"2024-12-11":5,"2024-12-12":5,"2024-12-13":10,"2024-12-14":12,"2024-12-16":3,"2024-12-17":2,"2024-12-18":3,"2024-12-20":1,"2024-12-22":2,"2024-12-29":2,"2025-01-02":1,"2025-01-07":2,"2025-01-09":1,"2025-01-10":1,"2025-01-16":1,"2025-01-20":2,"2025-01-21":1,"2025-01-22":4,"2025-01-23":7,"2025-01-24":1,"2025-01-27":2,"2025-01-28":2,"2025-01-30":1,"2025-01-31":2,"2025-02-03":2,"2025-02-05":3,"2025-02-06":1,"2025-02-07":2,"2025-02-10":3,"2025-02-11":3,"2025-02-12":1,"2025-02-13":2,"2025-02-14":1,"2025-02-15":1,"2025-02-17":1,"2025-02-18":4,"2025-02-19":6,"2025-02-26":4,"2025-02-27":3,"2025-02-28":1,"2025-03-01":2,"2025-03-03":6,"2025-03-04":2,"2025-03-05":2,"2025-03-06":2,"2025-03-10":2,"2025-03-12":1,"2025-03-13":7,"2025-03-17":5,"2025-03-18":6,"2025-03-19":5,"2025-03-20":6,"2025-03-21":3,"2025-03-22":6,"2025-03-24":2,"2025-03-25":2,"2025-03-26":1,"2025-03-27":2,"2025-03-28":3,"2025-03-31":2,"2025-04-01":2,"2025-04-02":2,"2025-04-04":1,"2025-04-07":4,"2025-04-08":3,"2025-04-09":2,"2025-04-10":3,"2025-04-11":3,"2025-04-12":6,"2025-04-13":2,"2025-04-14":4,"2025-04-15":1,"2025-04-16":2,"2025-04-17":4,"2025-04-18":3,"2025-04-21":5,"2025-04-22":4,"2025-04-23":3,"2025-04-24":4,"2025-04-25":3,"2025-04-28":3,"2025-04-29":2,"2025-04-30":1,"2025-05-01":4,"2025-05-02":9,"2025-05-05":4,"2025-05-06":2,"2025-05-07":1,"2025-05-08":2,"2025-05-09":1,"2025-05-10":2,"2025-05-11":1,"2025-05-12":2,"2025-05-13":3,"2025-05-14":3,"2025-05-15":4,"2025-05-16":2,"2025-05-19":1,"2025-05-20":4,"2025-05-21":1,"2025-05-22":11,"2025-05-23":3,"2025-05-27":3,"2025-05-28":2,"2025-05-29":4,"2025-05-30":3,"2025-06-02":2,"2025-06-04":3,"2025-06-05":1,"2025-06-06":8,"2025-06-09":1,"2025-06-10":1,"2025-06-11":1,"2025-06-12":1,"2025-06-13":4,"2025-06-16":5,"2025-06-17":5,"2025-06-19":5,"2025-06-20":2,"2025-06-24":6,"2025-06-25":9,"2025-06-26":4,"2025-06-27":3,"2025-06-30":6,"2025-07-02":2,"2025-07-03":7,"2025-07-04":1,"2025-07-07":4,"2025-07-08":9,"2025-07-09":4,"2025-07-10":3,"2025-07-11":1,"2025-07-16":3,"2025-07-17":1,"2025-07-18":3,"2025-07-21":3,"2025-07-22":1,"2025-07-24":3,"2025-07-31":4,"2025-08-01":3,"2025-08-04":8,"2025-08-05":3,"2025-08-08":8,"2025-08-11":3,"2025-08-12":3,"2025-08-13":14,"2025-08-14":13,"2025-08-17":4,"2025-08-18":5,"2025-08-19":11,"2025-08-20":3,"2025-08-21":9,"2025-08-22":5,"2025-08-25":4,"2025-08-26":14,"2025-08-27":11,"2025-08-28":12,"2025-08-29":2,"2025-09-01":2,"2025-09-02":6,"2025-09-04":6,"2025-09-05":1,"2025-09-10":7,"2025-09-11":3,"2025-09-12":7,"2025-09-18":14,"2025-09-22":5,"2025-09-23":9,"2025-09-24":19,"2025-09-25":10,"2025-09-26":9,"2025-09-29":1,"2025-09-30":3,"2025-10-01":6,"2025-10-03":5,"2025-10-04":1,"2025-10-13":9,"2025-10-14":15,"2025-10-15":8,"2025-10-16":8,"2025-10-17":4,"2025-10-21":7,"2025-10-22":2,"2025-10-23":3,"2025-10-24":8,"2025-10-27":4,"2025-10-28":6,"2025-10-29":9,"2025-10-30":1,"2025-10-31":2,"2025-11-03":1,"2025-11-04":8,"2025-11-05":6,"2025-11-06":2,"2025-11-07":3,"2025-11-10":7,"2025-11-11":6,"2025-11-12":6,"2025-11-13":1,"2025-11-14":1,"2025-11-18":10,"2025-11-19":1,"2025-11-20":2,"2025-11-21":5,"2025-11-24":1,"2025-11-25":12,"2025-11-26":1,"2025-11-28":6,"2025-12-01":10,"2025-12-02":4,"2025-12-03":20,"2025-12-04":6,"2025-12-05":1,"2025-12-08":2,"2025-12-09":3,"2025-12-10":5,"2025-12-11":6,"2025-12-12":6,"2025-12-13":2,"2025-12-14":1,"2025-12-15":3,"2025-12-17":3,"2025-12-18":5,"2025-12-19":6,"2026-01-02":8,"2026-01-03":2,"2026-01-05":3,"2026-01-06":5,"2026-01-07":5,"2026-01-08":11,"2026-01-12":2,"2026-01-13":1,"2026-01-14":1,"2026-01-15":8,"2026-01-16":4,"2026-01-19":4,"2026-01-20":2,"2026-01-21":4,"2026-01-22":11,"2026-01-23":1,"2026-01-26":2,"2026-01-27":1,"2026-01-29":8,"2026-01-30":3,"2026-02-02":2,"2026-02-03":8,"2026-02-04":6,"2026-02-05":3,"2026-02-06":7,"2026-02-09":12,"2026-02-10":8,"2026-02-11":4,"2026-02-12":2,"2026-02-16":3,"2026-02-17":2,"2026-02-19":6,"2026-02-20":9,"2026-02-22":9,"2026-02-23":1,"2026-02-24":15,"2026-02-25":2,"2026-02-26":1,"2026-02-27":9,"2026-03-02":4,"2026-03-06":4,"2026-03-10":2,"2026-03-12":4,"2026-03-13":8,"2026-03-16":3,"2026-03-17":1,"2026-03-18":4,"2026-03-19":6,"2026-03-20":2,"2026-03-23":6,"2026-03-24":14,"2026-03-25":16,"2026-03-26":10,"2026-03-27":5,"2026-03-30":4,"2026-03-31":4,"2026-04-01":8,"2026-04-02":6,"2026-04-06":3,"2026-04-07":1,"2026-04-08":4,"2026-04-14":1,"2026-04-15":11,"2026-04-16":3,"2026-04-17":4,"2026-04-21":1,"2026-04-22":2,"2026-04-23":2,"2026-04-24":7,"2026-04-25":1,"2026-04-27":7,"2026-04-28":2,"2026-04-29":6,"2026-04-30":8,"2026-05-01":6,"2026-05-04":3,"2026-05-05":4,"2026-05-06":6,"2026-05-07":4,"2026-05-11":3,"2026-05-12":5,"2026-05-13":4,"2026-05-14":2,"2026-05-15":4,"2026-05-18":6,"2026-05-19":1,"2026-05-20":6,"2026-05-21":1,"2026-05-22":6,"2026-05-24":1,"2026-05-25":3,"2026-05-27":2,"2026-05-29":1,"2026-06-01":1,"2026-06-02":3,"2026-06-04":3,"2026-06-08":3,"2026-06-09":4,"2026-06-11":9,"2026-06-12":7,"2026-06-15":5,"2026-06-16":2,"2026-06-18":1,"2026-06-19":1,"2026-06-22":3,"2026-06-25":1,"2026-06-26":9,"2026-06-29":6,"2026-06-30":5,"2026-07-01":3,"2026-07-02":3,"2026-07-03":5,"2026-07-06":3,"2026-07-07":2,"2026-07-08":3,"2026-07-09":3,"2026-07-10":3,"2026-07-11":3,"2026-07-13":4,"2026-07-14":5,"2026-07-15":6,"2026-07-16":3,"2026-07-17":6,"2026-07-19":1,"2026-07-20":2,"2026-07-21":3,"2026-07-22":4,"2026-07-23":1,"2026-07-27":3,"2026-07-28":3,"2026-07-29":4,"2026-07-30":1,"2026-07-31":4,"2026-08-04":1,"2026-08-05":2,"2026-08-06":5,"2026-08-11":2,"2026-08-12":2,"2026-08-13":1,"2026-08-14":1,"2026-08-16":2,"2026-08-17":2,"2026-08-18":12,"2026-08-19":1,"2026-08-20":4,"2026-08-21":9,"2026-08-23":2,"2026-08-24":2,"2026-08-25":6,"2026-08-26":7,"2026-08-27":15,"2026-08-28":1,"2026-08-30":8,"2026-09-02":1,"2026-09-03":2,"2026-09-04":5,"2026-09-07":5,"2026-09-08":9,"2026-09-09":11,"2026-09-10":9,"2026-09-14":4,"2026-09-15":3,"2026-09-16":1,"2026-09-17":2,"2026-09-18":6,"2026-09-19":1,"2026-09-21":6,"2026-09-22":2,"2026-09-23":12,"2026-09-24":11,"2026-09-27":2,"2026-09-28":13,"2026-09-30":2,"2026-10-05":7,"2026-10-06":3,"2026-10-07":5,"2026-10-08":8,"2026-10-09":6,"2026-10-11":2,"2026-10-12":9,"2026-10-13":17,"2026-10-14":8,"2026-10-15":5,"2026-10-16":2,"2026-10-19":5,"2026-10-20":1,"2026-10-21":1,"2026-10-22":9,"2026-10-23":7,"2026-10-25":2,"2026-10-27":4,"2026-10-28":1,"2026-10-29":5,"2026-10-30":3,"2026-11-02":3,"2026-11-03":7,"2026-11-04":4,"2026-11-05":9,"2026-11-06":9,"2026-11-07":2,"2026-11-10":15,"2026-11-11":5,"2026-11-12":31,"2026-11-13":7,"2026-11-14":2,"2026-11-15":3,"2026-11-16":6,"2026-11-17":2,"2026-11-18":24,"2026-11-19":11,"2026-11-20":25,"2026-11-25":14,"2026-11-26":14,"2026-11-27":23,"2026-11-30":12,"2026-12-01":2,"2026-12-02":2,"2026-12-03":1,"2026-12-06":1};
+const pad=n=>String(n).padStart(2,"0");
+const keyOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+let SNAP=new Date(2026,11,6);let GSTATS=null;
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const fmt=n=>n.toLocaleString("en-US");
+const val=k=>GH[k]||0;
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const lvl=n=>n===0?0:n<=2?1:n<=5?2:n<=10?3:4;
+const rangeOf=r=>r==="12m"?[addD(SNAP,-364),SNAP]:[new Date(+r,0,1),new Date(+r,11,31)];
+function sumRange(a,b,src){let t=0;for(let d=new Date(a);d<=b;d=addD(d,1))t+=val(keyOf(d),src);return t}
+function heat(a,b,src,mini){
+  const s=addD(a,-a.getDay());let col=0,cells="",months="",lastCol=-9;const e=addD(b,6-b.getDay());
+  for(let d=new Date(s),i=0;d<=e;d=addD(d,1),i++){
+    col=Math.floor(i/7);
+    const inR=d>=a&&d<=b,k=keyOf(d);
+    if(!inR){cells+='<i class="x"></i>';continue}
+    if(!mini&&d.getDay()===0&&d.getDate()<=7&&col-lastCol>=4){months+=`<span style="grid-column:${col+1}">${MON[d.getMonth()]}</span>`;lastCol=col}
+    const n=d>SNAP?0:val(k,src);
+    cells+=mini?`<i class="v${lvl(n)}"></i>`:`<i class="v${lvl(n)}" data-k="${k}" data-n="${n}" style="animation-delay:${col*9}ms"></i>`;
+  }
+  return mini?cells:`<div class="months" style="grid-template-columns:repeat(${col+1},minmax(0,1fr))">${months}</div><div class="hm">${cells}</div>`;
+}
+function stats(a,b,src){
+  let total=0,active=0,run=0,best=0,top=0,topK="";const end=b>SNAP?SNAP:b;
+  for(let d=new Date(a);d<=end;d=addD(d,1)){const k=keyOf(d),n=val(k,src);total+=n;if(n){active++;run++;if(run>best)best=run}else run=0;if(n>top){top=n;topK=k}}
+  return {total,active,best,top,topK};
+}
+const FULLM=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const ord=n=>n+(n%100>=11&&n%100<=13?"th":["th","st","nd","rd"][n%10]||"th");
+const ghTip=(k,n)=>{const [y,m,dd]=k.split("-").map(Number);return `${n===0?"No":n} contribution${n===1?"":"s"} on ${FULLM[m-1]} ${ord(dd)}.`};
+const niceDate=k=>{const [y,m,d]=k.split("-").map(Number);const x=new Date(y,m-1,d);return `${DOW[x.getDay()]}, ${d} ${MON[m-1]} ${y}`};
+const legend=`<span class="legend">Less <i style="background:var(--l0)"></i><i style="background:var(--l1)"></i><i style="background:var(--l2)"></i><i style="background:var(--l3)"></i><i style="background:var(--l4)"></i> More</span>`;
+let ALL,YNOW,L12;const YEARS=()=>{const a=[];for(let y=SNAP.getFullYear();y>=2024;y--)a.push(y);return a};
+const recalc=()=>{ALL=sumRange(new Date(2024,0,1),SNAP);YNOW=sumRange(new Date(SNAP.getFullYear(),0,1),SNAP);L12=sumRange(...rangeOf("12m"))};recalc();
+const actCard=()=>`<button class="act" data-art="activity" aria-label="Open GitHub activity"><div class="act-head"><b>${fmt(L12)} contributions</b><span>in the last 12 months on GitHub</span></div>${heat(...rangeOf("12m"),"all")}<div class="act-foot">${legend}<span class="go">Open by year ›</span></div></button>`;
+const tool=(run,done,args)=>({tool:[run,done,args]});
+const art=(id,t,s)=>`<button class="art-btn" data-art="${id}"><span class="ic">${id==="resume"?I.doc:I.folder}</span><span><b>${t}</b><small>${s}</small></span><span class="open">Open ›</span></button>`;
+const fu=list=>`<div class="follow">${list.map(([k,l])=>`<button class="sug" data-open="${k}">${l}</button>`).join("")}</div>`;
+const P=h=>({p:h});
+
+const chats={
+ about:{t:"Who is Abhishek?",q:"Who is Abhishek?",a:[
+  tool("Reading profile","Read profile",'read_profile({ name: "abhishek" })'),
+  P(`Abhishek Kumar is a full-stack software engineer in Mohali, India. For 2+ years he has worked in a remote, US-based team at <b>EverBee</b> on OpoShop, an AI website builder and online store platform.`),
+  P(`He works across a Rails API, a Next.js and React admin app and the AI website builder. He owns checkout, payments and upsells with Stripe and PayPal, and built the MCP tools that let AI agents run a store.`),
+  P(`On the side he has built two SaaS products with real users, from scratch to deployment and customer support: <b>Delzonic</b> (868+ installs) and <b>Pinsevo</b> (~100 active users).`),
+  fu([["everbee","What does he do at EverBee?"],["projects","Show me his projects"],["connectors","Where can I find him?"]])]},
+ everbee:{t:"Building OpoShop at EverBee",q:"What does he do at EverBee?",a:[
+  tool("Reading experience","Read experience",'read_experience({ company: "EverBee.io" })'),
+  P(`<b>Associate Software Engineer</b> since Jun 2025, after joining as a Software Engineer Intern in Sep 2024. OpoShop is an AI website builder and store platform, a Shopify alternative.`),
+  `<ul><li><b>AI website builder.</b> Re-architected the existing website builder into an AI website builder that lets sellers generate a complete, editable store with AI, and built its storefront sections.</li><li><b>AI agent tools.</b> Built an MCP server from scratch that lets AI agents edit stores and manage Meta Ads, cross-sell offers, content and SEO. Added AI-generated product titles and descriptions to seller onboarding.</li><li><b>Checkout and payments.</b> Regular and subscription checkouts with Stripe and PayPal, including PayPal subscriptions.</li><li><b>Post-purchase upsells.</b> One-click upsells on the order confirmation page that charge the saved card with no re-entry, with a countdown timer and variants pre-selected from the original order.</li></ul>`,
+  P(`He won EverBee's <b>"The Lightning"</b> award for going above and beyond.`),
+  art("resume","Resume.pdf","Full resume, one page"),
+  fu([["mcp","Tell me about the MCP server"],["projects","What has he built on his own?"]])]},
+ mcp:{t:"MCP server for AI agents",q:"Tell me about the MCP server",a:[
+  tool("Opening chat","Opened chat",'open_chat({ title: "MCP server for AI agents" })'),
+  P(`This is the work closest to the app you're using now. Abhishek built an MCP server from scratch so AI agents can run an OpoShop store through tools instead of the admin screens.`),
+  P(`With it, an agent can edit the store in the website builder, manage Meta Ads, set up cross-sell offers, and write content and SEO.`),
+  art("mcp","oposhop-agent/","How an agent edits a store"),
+  fu([["skills","What's his stack?"],["connectors","Where can I find him?"]])]},
+ projects:{t:"His side projects",q:"Show me his projects",a:[
+  tool("Listing artifacts","Listed 2 projects",'list_artifacts({ owner: "abhishek", type: "project" })'),
+  P(`He has built two products on his own, from the first line of code to deployment and support.`),
+  `<div class="card"><div class="card-head"><div><h4>Delzonic</h4><span class="sub">TikTok Shop product research Chrome extension</span></div><a class="mini" href="https://chromewebstore.google.com/detail/delzonic-tiktok-shop-prod/fipfhhjooblnckmflmcjmhnlnngmnola" target="_blank" rel="noopener">Chrome Web Store ↗</a></div><div class="stats"><div class="stat"><b data-n="868" data-s="+">868+</b><small>installs</small></div><div class="stat"><b data-n="5" data-d="1">5.0</b><small>rating</small></div><div class="stat"><b data-n="334">334</b><small>active users</small></div></div></div>`,
+  art("delzonic","delzonic/","README, features, stack and architecture"),
+  `<div class="card"><div class="card-head"><div><h4>Pinsevo</h4><span class="sub">AI Pinterest automation SaaS</span></div><a class="mini" href="https://www.pinsevo.com/" target="_blank" rel="noopener">pinsevo.com ↗</a></div><div class="stats"><div class="stat"><b data-n="100" data-p="~">~100</b><small>active users</small></div></div></div>`,
+  art("pinsevo","pinsevo/","README, features, stack and architecture"),
+  fu([["skills","What's his stack?"],["connectors","Where can I find him?"]])]},
+ delzonic:{t:"Delzonic: TikTok Shop research",q:"Tell me about Delzonic",a:[
+  tool("Opening project","Opened delzonic/",'open_artifact({ id: "delzonic" })'),
+  P(`Delzonic is a Chrome extension for TikTok Shop sellers and creators, with <b>868+ installs</b>, a <b>5.0 rating</b> and <b>334 active users</b>. Abhishek built both the extension and its Node.js backend.`),
+  art("delzonic","delzonic/","README, features, stack and architecture"),
+  fu([["pinsevo","And Pinsevo?"],["skills","What's his stack?"]])]},
+ pinsevo:{t:"Pinsevo: AI Pinterest automation",q:"Tell me about Pinsevo",a:[
+  tool("Opening project","Opened pinsevo/",'open_artifact({ id: "pinsevo" })'),
+  P(`Pinsevo turns online stores and blogs into Pinterest pins, with AI writing and designing each pin. It has about <b>100 active users</b>.`),
+  art("pinsevo","pinsevo/","README, features, stack and architecture"),
+  fu([["delzonic","And Delzonic?"],["connectors","Where can I find him?"]])]},
+ skills:{t:"Skills and stack",q:"What's his stack?",a:[
+  tool("Reading skills","Read 6 skill groups",'read_profile({ section: "skills" })'),
+  P(`Here's what he works with, grouped by area.`),
+  {tools:1},
+  fu([["education","Education and certifications"],["connectors","Where can I find him?"]])]},
+ activity:{t:"GitHub activity, 2024 to 2026",q:"How active is he on GitHub?",a:[
+  tool("Fetching GitHub activity","Fetched contributions",'github.contributions({ user: "abhishek", years: [2024, 2025, 2026] })'),
+  ()=>P(`<b>${fmt(ALL)} contributions</b> since January 2024, including <b>${fmt(YNOW)}</b> so far in ${SNAP.getFullYear()}.`+(GSTATS?` That includes <b>${fmt(GSTATS.pullRequests)}</b> pull requests and <b>${fmt(GSTATS.reviews)}</b> code reviews in public repositories.`:"")),
+  {heat:1},
+  P(`Much of it is in private repositories, so GitHub shows it as counts only.`),
+  art("activity","activity.graph","By year, streaks and busiest days"),
+  fu([["everbee","What does he build at EverBee?"],["projects","Show me his projects"]])]},
+ education:{t:"Education and certifications",q:"Where did he study?",a:[
+  tool("Reading education","Read education",'read_profile({ section: "education" })'),
+  P(`<b>B.Tech, Computer Science Engineering</b>, Chandigarh Engineering College (CGC), Landran.`),
+  `<h3>Certifications and achievements</h3><ul><li>Postman Student Expert (API Fundamentals)</li><li>Red Hat DO101: Introduction to OpenShift Applications</li><li>Contributor, GirlScript Summer of Code 2023</li><li>"The Lightning" award at EverBee</li></ul>`,
+  fu([["connectors","Where can I find him?"]])]},
+ connectors:{t:"Connectors: find Abhishek online",q:"Where can I find him online?",a:[
+  tool("Checking connectors","6 connectors connected",'list_connectors({ status: "connected" })'),
+  P(`These are his connected profiles. Each one opens in a new tab.`),
+  {conns:1},
+  fu([["contact","How do I reach him directly?"],["projects","Show me his projects"]])]},
+ contact:{t:"Get in touch",q:"How do I reach him?",a:[
+  tool("Opening contact card","Opened contact card",'open_contact_card()'),
+  P(`<span class="guess">He's looking for full-stack roles where he can work on product, payments or AI agent tooling.</span> Email is the fastest way to reach him.`),
+  `<div class="card"><div class="contact-row"><div><b>Email</b><br><span>${EMAIL}</span></div><button class="mini" data-copy="${EMAIL}">Copy</button></div><div class="contact-row"><div><b>LinkedIn</b><br><span>linkedin.com/in/abhishek-00-</span></div><a class="mini" href="https://www.linkedin.com/in/abhishek-00-/" target="_blank" rel="noopener">Open ↗</a></div><div class="contact-row"><div><b>GitHub</b><br><span>github.com/Abhishek-00</span></div><a class="mini" href="https://github.com/Abhishek-00" target="_blank" rel="noopener">Open ↗</a></div></div>`,
+  art("resume","Resume.pdf","Full resume, one page")]}
+};
+const order=["about","everbee","mcp","projects","delzonic","pinsevo","activity","skills","education","connectors","contact"];
+const skills=[["Languages","JavaScript, TypeScript, Ruby, SQL, HTML, CSS, Python"],["Frontend","React, Next.js, Chrome extensions, responsive UI"],["Backend","Node.js, Ruby on Rails, REST APIs, Socket.io, Redis, BullMQ, job queues, web scraping"],["AI","AI agents, MCP servers, LLM APIs, LangChain, prompt engineering"],["Data and cloud","PostgreSQL, MongoDB, Supabase, Docker, AWS S3, Cloudflare R2, Vercel, Railway, Upstash"],["Integrations","Stripe, PayPal, Etsy API, Pinterest API, Meta Ads, Resend"]];
+
+/* project folders: portfolio documents written from the resume until the repos can be read */
+const pend="";
+const chipList=a=>`<ul class="chips">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+const json=o=>`<pre>${esc(JSON.stringify(o,null,2)).replace(/(&quot;[^&]+&quot;)(:)/g,'<span class="k1">$1</span>$2').replace(/: (&quot;[^&]*&quot;)/g,': <span class="k2">$1</span>')}</pre>`;
+const arch=rows=>`<div class="arch">${rows.map((r,i)=>(i?`<div class="arr">↓</div>`:"")+`<div class="layer"><span>${r[0]}</span><div>${r[1].map(x=>`<i>${esc(x)}</i>`).join("")}</div></div>`).join("")}</div>`;
+const folders={
+ resume:{title:"Resume.pdf",single:true,files:{"Resume.pdf":`<h2>Abhishek Kumar</h2><p class="note">Full-stack software engineer · React / Next.js · Node.js / Rails · AI agents (MCP) · Mohali, India</p>
+  <h3>Experience</h3><div class="row"><b>EverBee.io, OpoShop</b><span>Remote</span></div><div class="row"><span>Associate Software Engineer</span><span>Jun 2025 to now</span></div><div class="row"><span>Software Engineer Intern</span><span>Sep 2024 to May 2025</span></div>
+  <ul><li>Re-architected the website builder into an AI website builder that generates a complete, editable store.</li><li>Built an MCP server that lets AI agents edit stores and manage Meta Ads, cross-sells, content and SEO.</li><li>Regular and subscription checkouts with Stripe and PayPal.</li><li>One-click post-purchase upsells with a countdown timer.</li><li>Won "The Lightning" award.</li></ul>
+  <h3>Projects</h3><ul><li><b>Delzonic</b>: TikTok Shop research Chrome extension, 868+ installs, 5.0 rating.</li><li><b>Pinsevo</b>: AI Pinterest automation SaaS, ~100 active users.</li></ul>
+  <h3>Education</h3><p>B.Tech, Computer Science Engineering, Chandigarh Engineering College (CGC), Landran</p>`}},
+ delzonic:{title:"delzonic",files:{
+  "README.md":`<h2>Delzonic</h2><p class="note">TikTok Shop product research Chrome extension · Project</p>
+   <div class="stats"><div class="stat"><b>868+</b><small>installs</small></div><div class="stat"><b>5.0</b><small>Chrome Web Store rating</small></div><div class="stat"><b>334</b><small>active users</small></div></div>
+   <p>Delzonic helps TikTok Shop sellers and creators decide what to sell and what to make videos about. It adds product, shop, creator and video analytics on top of TikTok Shop, with revenue data and price and sales history. Abhishek built the extension and its Node.js backend.</p>
+   <p><a href="https://chromewebstore.google.com/detail/delzonic-tiktok-shop-prod/fipfhhjooblnckmflmcjmhnlnngmnola" target="_blank" rel="noopener">View on the Chrome Web Store ↗</a></p>`,
+  "features.md":`<h2>Features</h2><h3>Analytics</h3><ul><li>Product, shop, creator and video analytics for TikTok Shop.</li><li>Revenue data, plus 7, 30 and 90-day price and sales history.</li></ul><h3>AI and market insights</h3><ul><li>AI product analysis that judges whether a product is worth making videos for.</li><li>Market trend data on sales and GMV.</li></ul>`,
+  "stack.json":`<h2>Stack</h2>${json({extension:"Chrome extension",backend:"Node.js",database:["Supabase","MongoDB"],cache_and_queues:["Redis","Upstash queues"],storage:"Cloudflare R2",email:"Resend",hosting:"Vercel"})}${pend}`,
+  "architecture.md":`<h2>Architecture</h2><p>How the parts fit together, from the stack list.</p>${arch([["Client",["Chrome extension"]],["API",["Node.js on Vercel"]],["Data",["Supabase","MongoDB","Redis"]],["Services",["Upstash queues","Cloudflare R2","Resend"]]])}`}},
+ pinsevo:{title:"pinsevo",files:{
+  "README.md":`<h2>Pinsevo</h2><p class="note">AI Pinterest automation SaaS · Project</p>
+   <div class="stats"><div class="stat"><b>~100</b><small>active users</small></div></div>
+   <p>Pinsevo turns online stores and blogs into Pinterest pins. It imports a seller's products, has AI design each pin and write its title and description, then schedules and publishes them to Pinterest.</p>
+   <p><a href="https://www.pinsevo.com/" target="_blank" rel="noopener">Visit pinsevo.com ↗</a></p>`,
+  "features.md":`<h2>Features</h2><h3>Import</h3><ul><li>An Etsy API integration imports a seller's listings.</li><li>Website scraping pulls products and posts from Shopify stores and blogs.</li></ul><h3>AI pins</h3><ul><li>AI creates the pin design, title and description for each product.</li></ul><h3>Scheduling</h3><ul><li>One click spreads pins across the user's calendar and auto-publishes them to Pinterest.</li></ul>`,
+  "stack.json":`<h2>Stack</h2>${json({frontend:"Next.js",backend:"Node.js",queues:["Redis","BullMQ","Upstash"],ai:"LLM APIs",auth:"Pinterest OAuth",integrations:["Etsy API","Pinterest API"]})}${pend}`,
+  "architecture.md":`<h2>Architecture</h2><p>How the parts fit together, from the stack list.</p>${arch([["Client",["Next.js app"]],["API",["Node.js"]],["Jobs",["BullMQ workers","Redis / Upstash"]],["Outside",["Etsy API","LLM APIs","Pinterest API"]]])}`}},
+ activity:{title:"activity.graph",single:true,files:{"activity.graph":()=>actView()}},
+ mcp:{title:"oposhop-agent",files:{
+  "example.md":`<h2>An agent edits a store</h2><p class="note">Illustration of the idea. Tool names are simplified, not the real API.</p>
+   <h3>Seller asks</h3><p>"Add a one-click upsell for saucers after checkout, and write SEO titles for the new products."</p>
+   <h3>Agent calls tools on the MCP server</h3><pre><span class="k1">store.add_section</span>({ type: <span class="k2">"upsell"</span> })
+<span class="k1">products.update_seo</span>({ ids: [<span class="k3">…3 items</span>] })
+<span class="k1">cross_sell.create</span>({ offer: <span class="k2">"saucer"</span>, price: 12 })</pre>
+   <h3>Result</h3><p>The upsell appears on the order confirmation page with a countdown, charging the saved card in one click. Nobody opens the admin screens.</p>`,
+  "capabilities.md":`<h2>What agents can do</h2><ul><li>Edit the store in the website builder</li><li>Manage Meta Ads</li><li>Create cross-sell offers</li><li>Write content and SEO</li></ul>`}}
+};
+
+let busy=false;
+const renderRecents=f=>{const q=(f||"").toLowerCase();$("recents").innerHTML=order.filter(k=>chats[k].t.toLowerCase().includes(q)).map(k=>`<button class="chat-link" data-open="${k}">${esc(chats[k].t)}</button>`).join("")||`<p class="note" style="padding:6px 10px">No chats match.</p>`};
+const setActive=k=>{document.querySelectorAll(".chat-link").forEach(b=>b.classList.toggle("on",b.dataset.open===k));$("title").textContent=k?chats[k].t:"New chat"};
+const down=()=>{scroll.scrollTop=scroll.scrollHeight};
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const hour=new Date().getHours();
+const greet=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";
+const sugList=[["about","Who is Abhishek?","Two-minute intro"],["everbee","What does he do at EverBee?","AI website builder, checkout, MCP"],["projects","Show me his projects","Delzonic and Pinsevo"],["connectors","Where can I find him online?","LinkedIn, GitHub, X and more"]];
+function hello(){
+  const words=`${greet}. Ask me about <em>Abhishek.</em>`.split(" ");
+  thread.innerHTML=`<div class="hello"><div class="orb">AK</div><h1>${words.map((w,i)=>`<span class="w" style="animation-delay:${i*70}ms">${w}</span>`).join(" ")}</h1><p>Full-stack engineer building e-commerce software and the AI tools that run it. Pick a question or type your own.</p>${actCard()}<div class="sugs">${sugList.map(([k,l,s],i)=>`<button class="sug" data-open="${k}" style="animation-delay:${600+i*80}ms">${I.spark}<span>${l}<small>${s}</small></span></button>`).join("")}</div></div>`;
+  setActive(null);
+  if(location.hash)history.replaceState(null,"",location.pathname+location.search);
+}
+function streamWords(el){
+  let n=0;const walk=node=>{for(const c of [...node.childNodes]){if(c.nodeType===3&&c.textContent.trim()){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const s=document.createElement("span");s.className="w";s.style.animationDelay=(n++*22)+"ms";s.textContent=t;f.appendChild(s)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)}};
+  walk(el);return n*22;
+}
+function countUp(root){
+  root.querySelectorAll("b[data-n]").forEach(b=>{const to=+b.dataset.n,d=+(b.dataset.d||0),pre=b.dataset.p||"",suf=b.dataset.s||"";if(reduce)return;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/900),v=to*(1-(1-k)**3);b.textContent=pre+v.toFixed(d)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+}
+async function ask(k,text){
+  if(busy)return;busy=true;
+  if(thread.querySelector(".hello"))thread.innerHTML="";
+  const c=chats[k];
+  thread.insertAdjacentHTML("beforeend",`<div class="msg user"><div>${esc(text||c.q)}</div></div>`);
+  const m=document.createElement("div");m.className="msg bot";m.innerHTML=`<span class="mono">AK</span><div class="body"><div class="thinking">Thinking…</div></div>`;
+  thread.appendChild(m);down();setActive(k);
+  if(location.hash!=="#"+k)history.replaceState(null,"","#"+k);
+  const body=m.querySelector(".body");
+  await wait(500);body.innerHTML="";
+  for(let part of c.a){
+    if(typeof part==="function")part=part();
+    if(part.tool){const [run,done,args]=part.tool;const d=document.createElement("details");d.className="tool";d.innerHTML=`<summary><span class="spin"></span><span>${esc(run)}…</span>${I.chev}</summary><pre>${esc(args)}</pre>`;body.appendChild(d);down();await wait(750);d.querySelector("summary").innerHTML=`${I.tick}<span><b>${esc(done)}</b></span>${I.chev}`;await wait(150);continue}
+    if(part.p){const p=document.createElement("p");p.innerHTML=part.p;body.appendChild(p);const ms=streamWords(p);down();await wait(Math.min(ms,1400)+80);continue}
+    if(part.tools){body.insertAdjacentHTML("beforeend",`<div class="tools">${skills.map(([h,l])=>`<div class="tg"><b>${esc(h)}</b><p>${esc(l)}</p></div>`).join("")}</div>`);down();await wait(250);continue}
+    if(part.heat){body.insertAdjacentHTML("beforeend",actCard());down();await wait(400);continue}
+    if(part.conns){body.insertAdjacentHTML("beforeend",connCards());down();await wait(250);continue}
+    const tmp=document.createElement("div");tmp.innerHTML=part;const el=tmp.firstElementChild;body.appendChild(el);countUp(el);down();await wait(200);
+  }
+  busy=false;
+}
+function route(text){
+  const t=text.toLowerCase();
+  const rules=[["connectors",/social|twitter|\bx\b|instagram|online|profile|connector|follow/],["contact",/contact|email|reach|hire|phone|talk|resume|cv/],["activity",/github|commit|contribut|active|activity|graph|streak/],["mcp",/mcp|agent|tool/],["delzonic",/delzonic|tiktok|extension|chrome/],["pinsevo",/pinsevo|pinterest|\bpins?\b/],["projects",/project|built|side|saas|portfolio/],["everbee",/everbee|oposhop|job|work|experience|checkout|payment|stripe|paypal|upsell|builder/],["skills",/skill|stack|tech|react|next|node|rails|ruby|language|typescript/],["education",/study|education|college|degree|cert|award/],["about",/who|about|intro|yourself|summary|hi\b|hello/]];
+  const hit=rules.find(([,re])=>re.test(t));return hit?hit[0]:null;
+}
+function fallback(text){
+  if(thread.querySelector(".hello"))thread.innerHTML="";
+  thread.insertAdjacentHTML("beforeend",`<div class="msg user"><div>${esc(text)}</div></div><div class="msg bot"><span class="mono">AK</span><div class="body"><p>I only know what's in Abhishek's portfolio, so I can't answer that one. Try one of these:</p>${fu([["about","Who is Abhishek?"],["projects","His projects"],["skills","His stack"],["connectors","His profiles"]])}</div></div>`);
+  down();
+}
+let cur=null;
+const AV={r:"12m",src:"all"};
+function actView(){
+  const [a,b]=rangeOf(AV.r),st=stats(a,b,AV.src);
+  const ys=YEARS().slice().reverse().map(y=>[y,sumRange(new Date(y,0,1),new Date(y,11,31))]);
+  const mx=Math.max(...ys.map(x=>x[1]));
+  const seg=(name,opts)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button data-av="${name}:${v}" class="${AV[name]===v?"on":""}" aria-pressed="${AV[name]===v}">${l}</button>`).join("")}</div>`;
+  const label=AV.r==="12m"?"in the last 12 months":(+AV.r===SNAP.getFullYear()?`in ${AV.r} so far`:"in "+AV.r);
+  return `<h2>GitHub activity</h2><p class="note">Contributions on GitHub, including private repositories. Updated ${niceDate(keyOf(SNAP)).replace(/^\w+, /,"")}.</p>
+  <div class="ctrls">${seg("r",[["12m","Last 12 months"],...YEARS().map(y=>[String(y),String(y)])])}</div>
+  <div class="kpis"><div><b>${fmt(st.total)}</b><small>contributions ${label}</small></div><div><b>${st.active}</b><small>active days</small></div><div><b>${st.best} days</b><small>longest streak</small></div><div><b>${st.top}</b><small>${st.topK?"busiest day, "+niceDate(st.topK).replace(/^\w+, /,""):"busiest day"}</small></div></div>
+  ${heat(a,b,AV.src)}
+  <div class="act-foot"><span class="note">Hover or tap a day to see its count.</span>${legend}</div>
+  <h3>By year</h3>
+  ${ys.map(([y,t])=>`<div class="yr"><span>${y}</span><div class="bar"><i class="w" style="width:${t/mx*100}%"></i></div><b>${fmt(t)}</b></div>`).join("")}
+  ${GSTATS?`<h3>Since 2024, in public repositories</h3><div class="kpis"><div><b>${fmt(GSTATS.commits)}</b><small>commits</small></div><div><b>${fmt(GSTATS.pullRequests)}</b><small>pull requests</small></div><div><b>${fmt(GSTATS.reviews)}</b><small>code reviews</small></div><div><b>${fmt(GSTATS.issues)}</b><small>issues</small></div></div>`:""}
+  <p class="note">Private repositories appear only as daily counts, never by name or code.</p>`;
+}
+function showFile(name){
+  const f=folders[cur];if(!f)return;
+  document.querySelectorAll("#tree button").forEach(b=>b.classList.toggle("on",b.dataset.file===name));
+  $("crumb").textContent=f.single?"":`${f.title}/${name}`;
+  const el=$("file");el.style.animation="none";el.offsetHeight;el.style.animation="";const v=f.files[name];el.innerHTML=typeof v==="function"?v():v;el.scrollTop=0;
+}
+function openArt(id){
+  const f=folders[id];if(!f)return;cur=id;
+  $("paneTitle").textContent=f.single?f.title:f.title+"/";
+  $("ide").classList.toggle("single",!!f.single);
+  const names=Object.keys(f.files);
+  $("tree").innerHTML=`<div class="dir">${I.folder}${esc(f.title)}</div>`+names.map(n=>`<button data-file="${n}">${I.doc}${n}</button>`).join("");
+  showFile(names[0]);
+  app.classList.add("pane-open");app.classList.remove("side-open");
+}
+$("popList").innerHTML=conns.map(([k,n,h,u,c])=>`<a href="${u}" target="_blank" rel="noopener"><span class="lg" style="background:${c}">${L[k]}</span>${n}<span class="sw" aria-label="Connected"></span></a>`).join("");
+$("connN").textContent=conns.length;
+const pop=$("pop"),cb=$("connBtn");
+const closePop=()=>{pop.hidden=true;cb.setAttribute("aria-expanded","false")};
+cb.onclick=e=>{e.stopPropagation();const o=pop.hidden;pop.hidden=!o;cb.setAttribute("aria-expanded",String(o))};
+
+document.addEventListener("click",e=>{
+  if(!e.target.closest("#pop"))closePop();
+  const av=e.target.closest("[data-av]");if(av){const [k,v]=av.dataset.av.split(":");AV[k]=v;const sc=$("file").scrollTop;$("file").innerHTML=actView();$("file").scrollTop=sc;return}
+  const hc=e.target.closest(".file .hm i[data-k]");if(hc){showTip(hc);return}hideTip();
+  const f=e.target.closest("[data-file]");if(f){showFile(f.dataset.file);return}
+  const o=e.target.closest("[data-open]");if(o){app.classList.remove("side-open");ask(o.dataset.open);return}
+  const a=e.target.closest("[data-art]");if(a){openArt(a.dataset.art);return}
+  const cp=e.target.closest("[data-copy]");if(cp){navigator.clipboard.writeText(cp.dataset.copy).then(()=>{cp.textContent="Copied ✓"},()=>{cp.textContent=cp.dataset.copy});setTimeout(()=>{cp.textContent="Copy"},2500)}
+});
+const tipEl=document.createElement("div");tipEl.className="ghtip";tipEl.setAttribute("role","tooltip");document.body.appendChild(tipEl);
+function showTip(c){const r=c.getBoundingClientRect();tipEl.textContent=ghTip(c.dataset.k,+c.dataset.n);tipEl.style.left=(r.left+r.width/2)+"px";tipEl.style.top=r.top+"px";tipEl.classList.add("on");
+  const tw=tipEl.offsetWidth/2,vw=innerWidth;let x=r.left+r.width/2;if(x-tw<6)x=tw+6;if(x+tw>vw-6)x=vw-6-tw;tipEl.style.left=x+"px"}
+const hideTip=()=>tipEl.classList.remove("on");
+document.addEventListener("mouseover",e=>{const c=e.target.closest(".hm i[data-k]");c?showTip(c):hideTip()});
+document.addEventListener("scroll",hideTip,true);
+$("newChat").onclick=()=>{if(busy)return;hello();app.classList.remove("side-open")};
+const toggleSearch=()=>{if(app.classList.contains("rail"))app.classList.remove("rail");const b=$("searchBox");b.classList.toggle("on");if(b.classList.contains("on"))$("searchIn").focus();else{$("searchIn").value="";renderRecents("");setActive(location.hash.slice(1)||null)}};
+$("searchBtn").onclick=toggleSearch;
+$("searchIn").oninput=e=>renderRecents(e.target.value);
+$("collapse").onclick=()=>app.classList.toggle("rail");
+$("menuBtn").onclick=()=>app.classList.add("side-open");
+$("scrim").onclick=()=>app.classList.remove("side-open");
+$("paneClose").onclick=()=>app.classList.remove("pane-open");
+$("shareBtn").onclick=e=>{const s=e.currentTarget.querySelector("span");navigator.clipboard.writeText(location.href).then(()=>{s.textContent="Copied"},()=>{s.textContent="Copy failed"});setTimeout(()=>{s.textContent="Copy link"},2000)};
+input.oninput=()=>{send.disabled=!input.value.trim();input.style.height="auto";input.style.height=Math.min(input.scrollHeight,150)+"px"};
+input.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("form").requestSubmit()}};
+$("form").onsubmit=e=>{e.preventDefault();const v=input.value.trim();if(!v||busy)return;input.value="";input.oninput();const k=route(v);k?ask(k,v):fallback(v)};
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closePop();app.classList.remove("pane-open","side-open")}
+  if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();input.focus()}
+});
+$("miniHm").innerHTML=heat(addD(SNAP,-83),SNAP,"all",true);
+$("miniHm").style.gridTemplateRows="repeat(7,minmax(0,1fr))";
+renderRecents("");
+fetch("/api/github").then(r=>r.ok?r.json():null).then(j=>{
+  if(!j||!j.days||!Object.keys(j.days).length)return;
+  GH=j.days;GSTATS=j.stats||null;
+  const u=new Date(j.updated);if(!isNaN(u))SNAP=new Date(u.getFullYear(),u.getMonth(),u.getDate());
+  recalc();
+  $("miniHm").innerHTML=heat(addD(SNAP,-83),SNAP,"all",true);
+  const home=thread.querySelector(".hello .act");if(home)home.outerHTML=actCard();
+  if(cur==="activity"&&app.classList.contains("pane-open"))$("file").innerHTML=actView();
+}).catch(()=>{});
+const start=location.hash.slice(1);
+if(chats[start])ask(start);else hello();
+}
+</script>
+</body>
+</html>

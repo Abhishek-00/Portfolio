@@ -1,0 +1,7 @@
+{
+  "name": "abhishek-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node test/parse.test.mjs" }
+}
