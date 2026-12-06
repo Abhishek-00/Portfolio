@@ -270,6 +270,25 @@ pre{background:var(--side);border:1px solid var(--line);border-radius:12px;paddi
 .yr b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
 .key{display:flex;gap:14px;font-size:12.5px;color:var(--mute);flex-wrap:wrap}
 .key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+/* live preview that follows the cursor over project cards (desktop only) */
+.pv{position:fixed;left:0;top:0;width:320px;height:222px;border-radius:14px;overflow:hidden;z-index:90;pointer-events:none;background:var(--card);border:1px solid color-mix(in srgb,var(--h2,var(--acc)) 55%,var(--line2));box-shadow:0 22px 50px -18px rgba(0,0,0,.45),0 0 26px -8px color-mix(in srgb,var(--h2,var(--acc)) 50%,transparent);opacity:0;transform:translate3d(var(--x,0),var(--y,0),0) scale(.92);transform-origin:var(--ox,0) var(--oy,0);transition:opacity .2s,transform .2s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.pv.on{opacity:1;transform:translate3d(var(--x,0),var(--y,0),0) scale(1)}
+.pv-bar{height:22px;display:flex;align-items:center;gap:5px;padding:0 9px;background:color-mix(in srgb,var(--h2,var(--acc)) 10%,var(--side));border-bottom:1px solid var(--line)}
+.pv-bar i{width:7px;height:7px;border-radius:50%;background:var(--line2)}
+.pv-bar i:nth-child(1){background:#ff5f57}.pv-bar i:nth-child(2){background:#febc2e}.pv-bar i:nth-child(3){background:#28c840}
+.pv-host{margin-left:6px;font:500 10.5px "Geist Mono",monospace;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-body{position:relative;height:200px;overflow:hidden;background:var(--bg)}
+.pv-load{position:absolute;inset:0;padding:14px;display:flex;flex-direction:column;gap:9px;z-index:2;background:var(--card);transition:opacity .3s}
+.pv-load.done{opacity:0}
+.pv-lt{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.pv-sk{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--hover) 0%,var(--line2) 50%,var(--hover) 100%) 0 0/200% 100%;animation:shimmer 1.2s linear infinite}
+.pv-sk.big{height:64px;border-radius:9px}
+.pv-f{position:absolute;inset:0;display:none}
+.pv-f.on{display:block}
+.pv-f iframe{width:1280px;height:800px;border:0;transform:scale(.25);transform-origin:0 0;pointer-events:none;background:#fff}
+.pv-f img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pv-na{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px;color:#fff;font:500 12.5px Geist,sans-serif;background:radial-gradient(120% 140% at 100% 0%,var(--h2) 0%,transparent 55%),linear-gradient(135deg,var(--h1),color-mix(in srgb,var(--h1) 55%,#000))}
+.pv-na b{display:block;font:400 26px/1.1 "Instrument Serif",Georgia,serif;margin-bottom:4px}
 /* message actions */
 .msg.user{flex-direction:column;align-items:flex-end}
 .msg.bot .body{position:relative}
@@ -496,7 +515,7 @@ const fu=list=>`<div class="follow">${list.map(([k,l])=>`<button class="sug" dat
 const P=h=>({p:h});
 /* projects: products first, then builds newest first. Dates are first to last commit on GitHub. code is set only for public repos. */
 const PJ=[
- {id:"delzonic",top:1,name:"Delzonic",kind:"Chrome extension",when:"Live product",tag:"TikTok Shop product research for sellers and creators: product, shop, creator and video analytics with AI product checks.",hi:[["868+","installs"],["5.0","rating"],["334","active users"]],stack:["Chrome extension","Node.js","Supabase","MongoDB","Redis","Upstash","Cloudflare R2","Resend","Vercel"],live:["Chrome Web Store","https://chromewebstore.google.com/detail/delzonic-tiktok-shop-prod/fipfhhjooblnckmflmcjmhnlnngmnola"],h1:"#0f766e",h2:"#ff2d6f"},
+ {id:"delzonic",top:1,shot:"/previews/delzonic.webp",name:"Delzonic",kind:"Chrome extension",when:"Live product",tag:"TikTok Shop product research for sellers and creators: product, shop, creator and video analytics with AI product checks.",hi:[["868+","installs"],["5.0","rating"],["334","active users"]],stack:["Chrome extension","Node.js","Supabase","MongoDB","Redis","Upstash","Cloudflare R2","Resend","Vercel"],live:["Chrome Web Store","https://chromewebstore.google.com/detail/delzonic-tiktok-shop-prod/fipfhhjooblnckmflmcjmhnlnngmnola"],h1:"#0f766e",h2:"#ff2d6f"},
  {id:"pinsevo",top:1,name:"Pinsevo",kind:"AI SaaS",when:"Live product",tag:"Turns online stores and blogs into Pinterest pins. AI designs and writes each pin, then schedules and publishes it.",hi:[["~100","active users"]],stack:["Next.js","Node.js","Redis","BullMQ","Upstash","LLM APIs","Pinterest API","Etsy API"],live:["pinsevo.com","https://www.pinsevo.com/"],h1:"#b91c1c",h2:"#f59e0b"},
  {id:"delzonic-site",name:"Delzonic launch landing page",kind:"Waitlist site",when:"Aug – Sep 2024",tag:"Pre-launch site for the TikTok seller tool: Convex-backed waitlist with a live sign-up counter, countdown and a 3D robot.",feat:["Email waitlist in Convex, duplicate-safe","Live \"people joined\" counter and launch countdown","3D robot (GLB + custom shader) that loads on scroll","Tabbed feature tour and FAQ"],stack:["Next.js 14","TypeScript","Tailwind CSS","shadcn/ui","Radix UI","Convex","Three.js","React Three Fiber","Spline"],live:["delzonic-tiktok.vercel.app","https://delzonic-tiktok.vercel.app/"],h1:"#111827",h2:"#22d3ee"},
  {id:"dealiq",name:"DealIQ",kind:"Landing page",when:"Aug 2024",tag:"Marketing site for an AI real-estate investment tool: property search, 3-step analysis flow and pricing plans.",feat:["Hero with strategy, price-range and location search","\"Why DealIQ\" section: AI estimates after-repair value and rental income","3-step flow from location to full deal analysis","Free and $10/month pricing table","Responsive layout with a mobile menu"],stack:["React","Vite","CSS","React Icons","ESLint"],live:["deal-iq.vercel.app","https://deal-iq.vercel.app/"],h1:"#1d4ed8",h2:"#34d399"},
@@ -508,7 +527,7 @@ const PJ=[
  {id:"modernui",name:"Modern UI",kind:"Landing page",when:"Dec 2022",tag:"Responsive fintech-style landing page built with reusable React components and Tailwind.",feat:["Hero, stats, business and billing sections","Card deal, testimonials, clients and CTA","Fully responsive with Tailwind utility classes"],stack:["React","Vite","Tailwind CSS","PostCSS"],live:["modern-ui-webpage.vercel.app","https://modern-ui-webpage.vercel.app/"],code:"https://github.com/Abhishek-00/Modern_ui-webpage",h1:"#0f172a",h2:"#5ce1e6"}
 ];
 PJ.sort((a,b)=>(b.top||0)-(a.top||0));
-const pcard=p=>`<article class="pc${p.top?" feat":""}" style="--h1:${p.h1};--h2:${p.h2}"><div class="pc-cover"><div class="pc-tags"><span>${esc(p.kind)}</span><span>${esc(p.when)}</span></div><div class="pc-title"><b class="pc-mark">${esc(p.name)}</b>${p.top?`<span class="pc-star">★ Featured</span>`:""}</div></div><div class="pc-body"><p>${esc(p.tag)}</p>${p.hi?`<div class="pc-hi">${p.hi.map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join("")}</div>`:""}<div class="pc-stack"><span>Stack</span><ul>${p.stack.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div></div><div class="pc-foot"><button class="mini pri" data-art="${p.id}">Details</button>${p.live?`<a class="mini" href="${p.live[1]}" target="_blank" rel="noopener">Live ↗</a>`:""}${p.code?`<a class="mini" href="${p.code}" target="_blank" rel="noopener">Code ↗</a>`:""}</div></article>`;
+const pcard=p=>`<article class="pc${p.top?" feat":""}" data-pid="${p.id}" style="--h1:${p.h1};--h2:${p.h2}"><div class="pc-cover"><div class="pc-tags"><span>${esc(p.kind)}</span><span>${esc(p.when)}</span></div><div class="pc-title"><b class="pc-mark">${esc(p.name)}</b>${p.top?`<span class="pc-star">★ Featured</span>`:""}</div></div><div class="pc-body"><p>${esc(p.tag)}</p>${p.hi?`<div class="pc-hi">${p.hi.map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join("")}</div>`:""}<div class="pc-stack"><span>Stack</span><ul>${p.stack.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div></div><div class="pc-foot"><button class="mini pri" data-art="${p.id}">Details</button>${p.live?`<a class="mini" href="${p.live[1]}" target="_blank" rel="noopener">Live ↗</a>`:""}${p.code?`<a class="mini" href="${p.code}" target="_blank" rel="noopener">Code ↗</a>`:""}</div></article>`;
 const showcase=()=>`<div class="pj" aria-label="Projects"><h4 class="pj-h">Featured</h4>${PJ.filter(p=>p.top).map(pcard).join("")}<h4 class="pj-h">More builds</h4>${PJ.filter(p=>!p.top).map(pcard).join("")}</div>`;
 
 const chats={
@@ -803,6 +822,39 @@ document.addEventListener("click",async e=>{
   if(act==="retry"&&!busy&&chats[m.dataset.k]){busy=true;const body=m.querySelector(".body");body.innerHTML=`<div class="thinking">Thinking…</div>`;await play(body,chats[m.dataset.k]);m.querySelector(".acts")?.remove();decorateBot(m,m.dataset.k);busy=false}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeEmo();closeMenus()}});
+
+/* project hover preview: a small browser window that follows the cursor and loads the live site */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+  const pv=document.createElement("div");pv.className="pv";pv.setAttribute("aria-hidden","true");
+  pv.innerHTML=`<div class="pv-bar"><i></i><i></i><i></i><span class="pv-host"></span></div><div class="pv-body"><div class="pv-load"><span class="pv-lt"><span class="spin"></span><span class="pv-msg"></span></span><div class="pv-sk big"></div><div class="pv-sk"></div><div class="pv-sk" style="width:70%"></div><div class="pv-sk" style="width:45%"></div></div></div>`;
+  document.body.appendChild(pv);
+  const W=320,H=222,body=pv.querySelector(".pv-body"),load=pv.querySelector(".pv-load"),frames={},loaded={};
+  let cur=null,timer=0,tx=0,ty=0,x=0,y=0,raf=0,shown=false;
+  const host=u=>{try{return new URL(u,location.href).hostname.replace(/^www\./,"")}catch{return u}};
+  const target=(cx,cy)=>{let a=cx+20,b=cy+20,ox="0%",oy="0%";if(a+W>innerWidth-8){a=cx-20-W;ox="100%"}if(b+H>innerHeight-8){b=cy-20-H;oy="100%"}tx=a;ty=b;pv.style.setProperty("--ox",ox);pv.style.setProperty("--oy",oy)};
+  const tick=()=>{raf=0;if(!shown)return;if(reduce){x=tx;y=ty}else{x+=(tx-x)*.22;y+=(ty-y)*.22}pv.style.setProperty("--x",x.toFixed(1)+"px");pv.style.setProperty("--y",y.toFixed(1)+"px");if(!reduce&&(Math.abs(tx-x)>.4||Math.abs(ty-y)>.4))raf=requestAnimationFrame(tick)};
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+  function frameFor(p){if(frames[p.id])return frames[p.id];const f=document.createElement("div");f.className="pv-f";
+    if(p.shot){const im=new Image();im.alt="";im.decoding="async";im.onload=()=>{loaded[p.id]=1;if(cur===p.id)load.classList.add("done")};im.src=p.shot;f.appendChild(im)}
+    else if(p.live){const fr=document.createElement("iframe");fr.setAttribute("sandbox","allow-scripts allow-same-origin");fr.setAttribute("loading","lazy");fr.setAttribute("tabindex","-1");fr.title=p.name+" preview";fr.onload=()=>{loaded[p.id]=1;if(cur===p.id)load.classList.add("done")};fr.src=p.live[1];f.appendChild(fr)}
+    else{f.innerHTML=`<div class="pv-na"><div><b>${esc(p.name)}</b>Preview unavailable · private client project</div></div>`;loaded[p.id]=1}
+    body.appendChild(f);return frames[p.id]=f}
+  function show(id,e){const p=PJ.find(q=>q.id===id);if(!p)return;cur=id;
+    pv.style.setProperty("--h1",p.h1);pv.style.setProperty("--h2",p.h2);
+    pv.querySelector(".pv-host").textContent=p.live?host(p.live[1]):"private client project";
+    pv.querySelector(".pv-msg").textContent=`Loading ${p.live?host(p.live[1]):p.name}…`;
+    Object.values(frames).forEach(f=>f.classList.remove("on"));const f=frameFor(p);f.classList.add("on");
+    load.classList.toggle("done",!!loaded[id]);
+    if(!shown){target(e.clientX,e.clientY);x=tx;y=ty;pv.style.setProperty("--x",x+"px");pv.style.setProperty("--y",y+"px")}
+    shown=true;pv.classList.add("on");kick()}
+  const hide=()=>{clearTimeout(timer);cur=null;shown=false;pv.classList.remove("on")};
+  let last=null;
+  document.addEventListener("pointermove",e=>{last=e;if(shown){target(e.clientX,e.clientY);kick()}},{passive:true});
+  document.addEventListener("pointerover",e=>{const c=e.target.closest&&e.target.closest(".pc[data-pid]");if(!c)return;const id=c.dataset.pid;if(id===cur)return;clearTimeout(timer);
+    if(shown)show(id,e);else timer=setTimeout(()=>show(id,last||e),250)});
+  document.addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(".pc[data-pid]");if(c&&!(e.relatedTarget&&c.contains(e.relatedTarget))){const n=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest(".pc[data-pid]");if(!n)hide()}});
+  document.addEventListener("scroll",e=>{if(shown&&last){const el=document.elementFromPoint(last.clientX,last.clientY);if(!el||!el.closest(".pc[data-pid]"))hide()}},true);
+}
 const start=location.hash.slice(1);
 if(chats[start])ask(start);else hello();
 }
