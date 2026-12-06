@@ -266,6 +266,39 @@ pre{background:var(--side);border:1px solid var(--line);border-radius:12px;paddi
 .yr b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
 .key{display:flex;gap:14px;font-size:12.5px;color:var(--mute);flex-wrap:wrap}
 .key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+/* project showcase: horizontal, snapping card rail */
+.pj{margin:0 0 14px;position:relative}
+.pj-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.pj-top .note{font-size:12.5px}
+.pj-nav{display:flex;gap:6px}
+.pj-nav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:var(--card);cursor:pointer;display:grid;place-items:center;font-size:17px;line-height:1;transition:border-color .2s,opacity .2s,transform .2s}
+.pj-nav button:hover:not(:disabled),.pj-nav button:focus-visible{border-color:var(--faint);transform:translateY(-1px);outline:none}
+.pj-nav button:disabled{opacity:.35;cursor:default}
+.pj-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;margin:0 -2px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.pj-row.end{-webkit-mask:none;mask:none}
+.pj-row::-webkit-scrollbar{display:none}
+.pj-row:focus-visible{outline:2px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px;border-radius:12px}
+.pc{flex:0 0 min(272px,78%);scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--card);border-radius:18px;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.pc:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--line2)}
+.pc-cover{position:relative;height:116px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:radial-gradient(120% 140% at 100% 0%,var(--h2) 0%,transparent 55%),linear-gradient(135deg,var(--h1),color-mix(in srgb,var(--h1) 55%,#000));overflow:hidden}
+.pc-cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.18) 1px,transparent 0) 0 0/14px 14px;-webkit-mask:linear-gradient(200deg,#000,transparent 70%);mask:linear-gradient(200deg,#000,transparent 70%)}
+.pc-tags{display:flex;justify-content:space-between;gap:8px;position:relative;z-index:1}
+.pc-tags span{font:500 11px "Geist Mono",monospace;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);padding:2px 8px;border-radius:99px;white-space:nowrap}
+.pc-mark{position:relative;z-index:1;font:400 30px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.pc-body{padding:13px 15px 4px;flex:1;display:flex;flex-direction:column}
+.pc-body p{margin:0;font-size:13.5px;line-height:1.5;color:color-mix(in srgb,var(--ink) 82%,var(--mute))}
+.pc-hi{display:flex;gap:14px;margin:10px 0 0}
+.pc-hi b{display:block;font:400 24px/1 "Instrument Serif",Georgia,serif}
+.pc-hi small{color:var(--mute);font-size:11.5px}
+.pc-feat{list-style:none;padding:0!important;margin:10px 0 0!important;font-size:12.5px;line-height:1.45;color:var(--mute)}
+.pc-feat li{margin:0 0 4px!important;padding-left:14px;position:relative}
+.pc-feat li::before{content:"";position:absolute;left:2px;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--h2)}
+.pc .chips{margin-top:auto;padding:10px 0 0;gap:5px}
+.pc .chips li{font-size:11px;padding:1px 7px;margin:0}
+.pc-foot{display:flex;gap:6px;padding:12px 15px 14px;flex-wrap:wrap}
+.pc-foot .mini{min-height:30px;padding:4px 10px;font-size:12.5px}
+.pc-foot .mini.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pc-foot .mini.pri:hover,.pc-foot .mini.pri:focus-visible{opacity:.88}
 @media(max-width:560px){.hm{gap:2px}.months{gap:2px}.act{padding:14px}}
 @media(max-width:1180px){.app.pane-open{grid-template-columns:60px minmax(0,1fr) minmax(0,52%)}.app.pane-open .hide-rail{display:none}.app.pane-open .nav{justify-content:center;padding:8px}.app.pane-open .brand{justify-content:center;flex-direction:column}}
 @media(max-width:860px){
@@ -408,6 +441,19 @@ const tool=(run,done,args)=>({tool:[run,done,args]});
 const art=(id,t,s)=>`<button class="art-btn" data-art="${id}"><span class="ic">${id==="resume"?I.doc:I.folder}</span><span><b>${t}</b><small>${s}</small></span><span class="open">Open ›</span></button>`;
 const fu=list=>`<div class="follow">${list.map(([k,l])=>`<button class="sug" data-open="${k}">${l}</button>`).join("")}</div>`;
 const P=h=>({p:h});
+/* projects: products first, then builds newest first. Dates are first to last commit on GitHub. code is set only for public repos. */
+const PJ=[
+ {id:"delzonic",name:"Delzonic",kind:"Chrome extension",when:"Live product",tag:"TikTok Shop product research for sellers and creators: product, shop, creator and video analytics with AI product checks.",hi:[["868+","installs"],["5.0","rating"],["334","active users"]],stack:["Chrome extension","Node.js","Supabase","Redis"],live:["Chrome Web Store","https://chromewebstore.google.com/detail/delzonic-tiktok-shop-prod/fipfhhjooblnckmflmcjmhnlnngmnola"],h1:"#0f766e",h2:"#ff2d6f"},
+ {id:"pinsevo",name:"Pinsevo",kind:"AI SaaS",when:"Live product",tag:"Turns online stores and blogs into Pinterest pins. AI designs and writes each pin, then schedules and publishes it.",hi:[["~100","active users"]],stack:["Next.js","Node.js","BullMQ","LLM APIs"],live:["pinsevo.com","https://www.pinsevo.com/"],h1:"#b91c1c",h2:"#f59e0b"},
+ {id:"delzonic-site",name:"Delzonic launch",kind:"Waitlist site",when:"Aug – Sep 2024",tag:"Pre-launch site for the TikTok seller tool: Convex-backed waitlist with a live sign-up counter, countdown and a 3D robot.",feat:["Email waitlist in Convex, duplicate-safe","Live \"people joined\" counter and launch countdown","3D robot (GLB + custom shader) that loads on scroll","Tabbed feature tour and FAQ"],stack:["Next.js","TypeScript","Convex","Three.js","Tailwind"],live:["delzonic-tiktok.vercel.app","https://delzonic-tiktok.vercel.app/"],h1:"#111827",h2:"#22d3ee"},
+ {id:"dealiq",name:"DealIQ",kind:"Landing page",when:"Aug 2024",tag:"Marketing site for an AI real-estate investment tool: property search, 3-step analysis flow and pricing plans.",feat:["Hero with strategy, price-range and location search","\"Why DealIQ\" section: AI estimates after-repair value and rental income","3-step flow from location to full deal analysis","Free and $10/month pricing table","Responsive layout with a mobile menu"],stack:["React","Vite","CSS"],live:["deal-iq.vercel.app","https://deal-iq.vercel.app/"],h1:"#1d4ed8",h2:"#34d399"},
+ {id:"auth",name:"Auth Next.js",kind:"Full-stack auth",when:"Jul 2024",tag:"Complete authentication system: sign-up, login, email verification, password reset and protected routes.",feat:["Sign up, log in and log out with JWT in cookies","Email verification and forgot / reset password via Nodemailer","Middleware that blocks pages for signed-out users","Profile pages backed by MongoDB"],stack:["Next.js","TypeScript","MongoDB","JWT","Nodemailer"],live:["Live demo","https://auth-nextjs-app-theta.vercel.app/"],code:"https://github.com/Abhishek-00/auth-nextjs-app",h1:"#312e81",h2:"#a855f7"},
+ {id:"tshirt",name:"3D T-shirt",kind:"3D designer",when:"Jun 2024",tag:"Design a custom t-shirt in 3D: place your artwork on the front, back or shoulder and pick the fabric colour.",feat:["Upload artwork for front, back and right shoulder","2D Konva editor to drag, scale and rotate the print","Live decal projection onto a 3D GLB shirt","Colour palette with a fabric texture","Animated camera between sides"],stack:["React","Three.js","R3F","Konva","Redux"],live:["3d-tshirt-mockup.vercel.app","https://3d-tshirt-mockup.vercel.app/"],h1:"#9a3412",h2:"#fde047"},
+ {id:"cloth",name:"3D Hoodie",kind:"3D mockup",when:"Jun 2024",tag:"Upload any image and preview it printed on a 3D hoodie you can rotate.",feat:["Image upload stored in Redux","Image applied to a 3D hoodie model","Post-processing and Leva controls for the scene"],stack:["React","Three.js","R3F","Redux"],live:["mockup3d.vercel.app","https://mockup3d.vercel.app/"],code:"https://github.com/Abhishek-00/3D_Cloth_Mockup",h1:"#0e7490",h2:"#c084fc"},
+ {id:"modernui",name:"Modern UI",kind:"Landing page",when:"Dec 2022",tag:"Responsive fintech-style landing page built with reusable React components and Tailwind.",feat:["Hero, stats, business and billing sections","Card deal, testimonials, clients and CTA","Fully responsive with Tailwind utility classes"],stack:["React","Vite","Tailwind"],live:["modern-ui-webpage.vercel.app","https://modern-ui-webpage.vercel.app/"],code:"https://github.com/Abhishek-00/Modern_ui-webpage",h1:"#0f172a",h2:"#5ce1e6"}
+];
+const pcard=p=>`<article class="pc" style="--h1:${p.h1};--h2:${p.h2}"><div class="pc-cover"><div class="pc-tags"><span>${esc(p.kind)}</span><span>${esc(p.when)}</span></div><b class="pc-mark">${esc(p.name)}</b></div><div class="pc-body"><p>${esc(p.tag)}</p>${p.hi?`<div class="pc-hi">${p.hi.map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join("")}</div>`:""}${!p.hi&&p.feat?`<ul class="pc-feat">${p.feat.slice(0,2).map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:""}<ul class="chips">${p.stack.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div><div class="pc-foot"><button class="mini pri" data-art="${p.id}">Details</button><a class="mini" href="${p.live[1]}" target="_blank" rel="noopener">Live ↗</a>${p.code?`<a class="mini" href="${p.code}" target="_blank" rel="noopener">Code ↗</a>`:""}</div></article>`;
+const showcase=()=>`<div class="pj"><div class="pj-top"><span class="note">${PJ.length} projects · swipe or use the arrows</span><div class="pj-nav"><button data-pj="-1" aria-label="Previous projects" disabled>‹</button><button data-pj="1" aria-label="Next projects">›</button></div></div><div class="pj-row" tabindex="0" aria-label="Projects">${PJ.map(pcard).join("")}</div></div>`;
 
 const chats={
  about:{t:"Who is Abhishek?",q:"Who is Abhishek?",a:[
@@ -430,12 +476,9 @@ const chats={
   art("mcp","oposhop-agent/","How an agent edits a store"),
   fu([["skills","What's his stack?"],["connectors","Where can I find him?"]])]},
  projects:{t:"His side projects",q:"Show me his projects",a:[
-  tool("Listing artifacts","Listed 2 projects",'list_artifacts({ owner: "abhishek", type: "project" })'),
-  P(`He has built two products on his own, from the first line of code to deployment and support.`),
-  `<div class="card"><div class="card-head"><div><h4>Delzonic</h4><span class="sub">TikTok Shop product research Chrome extension</span></div><a class="mini" href="https://chromewebstore.google.com/detail/delzonic-tiktok-shop-prod/fipfhhjooblnckmflmcjmhnlnngmnola" target="_blank" rel="noopener">Chrome Web Store ↗</a></div><div class="stats"><div class="stat"><b data-n="868" data-s="+">868+</b><small>installs</small></div><div class="stat"><b data-n="5" data-d="1">5.0</b><small>rating</small></div><div class="stat"><b data-n="334">334</b><small>active users</small></div></div></div>`,
-  art("delzonic","delzonic/","README, features, stack and architecture"),
-  `<div class="card"><div class="card-head"><div><h4>Pinsevo</h4><span class="sub">AI Pinterest automation SaaS</span></div><a class="mini" href="https://www.pinsevo.com/" target="_blank" rel="noopener">pinsevo.com ↗</a></div><div class="stats"><div class="stat"><b data-n="100" data-p="~">~100</b><small>active users</small></div></div></div>`,
-  art("pinsevo","pinsevo/","README, features, stack and architecture"),
+  tool("Listing artifacts",`Listed ${PJ.length} projects`,'list_artifacts({ owner: "abhishek", type: "project" })'),
+  P(`Two products with real users, <b>Delzonic</b> and <b>Pinsevo</b>, then the builds he made along the way, newest first. Open any card for its features and stack.`),
+  showcase(),
   fu([["skills","What's his stack?"],["connectors","Where can I find him?"]])]},
  delzonic:{t:"Delzonic: TikTok Shop research",q:"Tell me about Delzonic",a:[
   tool("Opening project","Opened delzonic/",'open_artifact({ id: "delzonic" })'),
@@ -515,6 +558,11 @@ const folders={
    <h3>Result</h3><p>The upsell appears on the order confirmation page with a countdown, charging the saved card in one click. Nobody opens the admin screens.</p>`,
   "capabilities.md":`<h2>What agents can do</h2><ul><li>Edit the store in the website builder</li><li>Manage Meta Ads</li><li>Create cross-sell offers</li><li>Write content and SEO</li></ul>`}}
 };
+/* a folder for each build in the showcase, written from its repo */
+PJ.filter(p=>p.feat).forEach(p=>{folders[p.id]={title:p.id,files:{
+  "README.md":`<h2>${esc(p.name)}</h2><p class="note">${esc(p.kind)} · Built ${esc(p.when)}</p><p>${esc(p.tag)}</p><p><a href="${p.live[1]}" target="_blank" rel="noopener">Open the live site ↗</a>${p.code?` · <a href="${p.code}" target="_blank" rel="noopener">View the code on GitHub ↗</a>`:` · <span class="note">Private repository</span>`}</p>`,
+  "features.md":`<h2>Features</h2><ul>${p.feat.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`,
+  "stack.json":`<h2>Stack</h2>${chipList(p.stack)}`}}});
 
 let busy=false;
 const renderRecents=f=>{const q=(f||"").toLowerCase();$("recents").innerHTML=order.filter(k=>chats[k].t.toLowerCase().includes(q)).map(k=>`<button class="chat-link" data-open="${k}">${esc(chats[k].t)}</button>`).join("")||`<p class="note" style="padding:6px 10px">No chats match.</p>`};
@@ -523,7 +571,7 @@ const down=()=>{scroll.scrollTop=scroll.scrollHeight};
 const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
 const hour=new Date().getHours();
 const greet=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";
-const sugList=[["about","Who is Abhishek?","Two-minute intro"],["everbee","What does he do at EverBee?","AI website builder, checkout, MCP"],["projects","Show me his projects","Delzonic and Pinsevo"],["connectors","Where can I find him online?","LinkedIn, GitHub, X and more"]];
+const sugList=[["about","Who is Abhishek?","Two-minute intro"],["everbee","What does he do at EverBee?","AI website builder, checkout, MCP"],["projects","Show me his projects","Delzonic, Pinsevo and 6 builds"],["connectors","Where can I find him online?","LinkedIn, GitHub, X and more"]];
 function hello(){
   const words=`${greet}. Ask me about <em>Abhishek.</em>`.split(" ");
   thread.innerHTML=`<div class="hello"><div class="orb">AK</div><h1>${words.map((w,i)=>`<span class="w" style="animation-delay:${i*70}ms">${w}</span>`).join(" ")}</h1><p>Full-stack engineer building e-commerce software and the AI tools that run it. Pick a question or type your own.</p>${actCard()}<div class="sugs">${sugList.map(([k,l,s],i)=>`<button class="sug" data-open="${k}" style="animation-delay:${600+i*80}ms">${I.spark}<span>${l}<small>${s}</small></span></button>`).join("")}</div></div>`;
@@ -560,7 +608,7 @@ async function ask(k,text){
 }
 function route(text){
   const t=text.toLowerCase();
-  const rules=[["connectors",/social|twitter|\bx\b|instagram|online|profile|connector|follow/],["contact",/contact|email|reach|hire|phone|talk|resume|cv/],["activity",/github|commit|contribut|active|activity|graph|streak/],["mcp",/mcp|agent|tool/],["delzonic",/delzonic|tiktok|extension|chrome/],["pinsevo",/pinsevo|pinterest|\bpins?\b/],["projects",/project|built|side|saas|portfolio/],["everbee",/everbee|oposhop|job|work|experience|checkout|payment|stripe|paypal|upsell|builder/],["skills",/skill|stack|tech|react|next|node|rails|ruby|language|typescript/],["education",/study|education|college|degree|cert|award/],["about",/who|about|intro|yourself|summary|hi\b|hello/]];
+  const rules=[["connectors",/social|twitter|\bx\b|instagram|online|profile|connector|follow/],["contact",/contact|email|reach|hire|phone|talk|resume|cv/],["activity",/github|commit|contribut|active|activity|graph|streak/],["mcp",/mcp|agent|tool/],["delzonic",/delzonic|tiktok|extension|chrome/],["pinsevo",/pinsevo|pinterest|\bpins?\b/],["projects",/project|built|side|saas|portfolio|deal ?iq|real estate|3d|mockup|t-?shirt|hoodie|auth|landing|modern ui/],["everbee",/everbee|oposhop|job|work|experience|checkout|payment|stripe|paypal|upsell|builder/],["skills",/skill|stack|tech|react|next|node|rails|ruby|language|typescript/],["education",/study|education|college|degree|cert|award/],["about",/who|about|intro|yourself|summary|hi\b|hello/]];
   const hit=rules.find(([,re])=>re.test(t));return hit?hit[0]:null;
 }
 function fallback(text){
@@ -611,6 +659,7 @@ document.addEventListener("click",e=>{
   if(!e.target.closest("#pop"))closePop();
   const av=e.target.closest("[data-av]");if(av){const [k,v]=av.dataset.av.split(":");AV[k]=v;const sc=$("file").scrollTop;$("file").innerHTML=actView();$("file").scrollTop=sc;return}
   const hc=e.target.closest(".file .hm i[data-k]");if(hc){showTip(hc);return}hideTip();
+  const pj=e.target.closest("[data-pj]");if(pj){const row=pj.closest(".pj").querySelector(".pj-row"),c=row.querySelector(".pc");row.scrollBy({left:+pj.dataset.pj*(c.offsetWidth+14)*Math.max(1,Math.floor(row.clientWidth/(c.offsetWidth+14))),behavior:reduce?"auto":"smooth"});return}
   const f=e.target.closest("[data-file]");if(f){showFile(f.dataset.file);return}
   const o=e.target.closest("[data-open]");if(o){app.classList.remove("side-open");ask(o.dataset.open);return}
   const a=e.target.closest("[data-art]");if(a){openArt(a.dataset.art);return}
@@ -622,6 +671,8 @@ function showTip(c){const r=c.getBoundingClientRect();tipEl.textContent=ghTip(c.
 const hideTip=()=>tipEl.classList.remove("on");
 document.addEventListener("mouseover",e=>{const c=e.target.closest(".hm i[data-k]");c?showTip(c):hideTip()});
 document.addEventListener("scroll",hideTip,true);
+const pjSync=row=>{const [pv,nx]=row.closest(".pj").querySelectorAll(".pj-nav button"),max=row.scrollWidth-row.clientWidth-4;pv.disabled=row.scrollLeft<=4;nx.disabled=row.scrollLeft>=max;row.classList.toggle("end",row.scrollLeft>=max)};
+document.addEventListener("scroll",e=>{const t=e.target;if(t.classList&&t.classList.contains("pj-row"))pjSync(t)},true);
 $("newChat").onclick=()=>{if(busy)return;hello();app.classList.remove("side-open")};
 const toggleSearch=()=>{if(app.classList.contains("rail"))app.classList.remove("rail");const b=$("searchBox");b.classList.toggle("on");if(b.classList.contains("on"))$("searchIn").focus();else{$("searchIn").value="";renderRecents("");setActive(location.hash.slice(1)||null)}};
 $("searchBtn").onclick=toggleSearch;
