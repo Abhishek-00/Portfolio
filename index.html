@@ -473,6 +473,17 @@ details.tool pre{border-radius:0 9px 9px 9px;font-size:12px}
 .pj-h::after{content:"";flex:1;height:1px;background:var(--line)}
 .pj-h:first-child{margin-top:0}
 .pc-title{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+/* sidebar title tooltip: shows the full title when it is cut off */
+.rtip{--x:0px;--y:0px;--ax:24px;position:fixed;left:0;top:0;z-index:95;pointer-events:none;display:flex;align-items:center;gap:9px;max-width:min(340px,calc(100vw - 24px));padding:8px 13px 8px 9px;border-radius:12px;font:500 13px/1.35 Geist,sans-serif;letter-spacing:-.005em;color:light-dark(#fafafa,#18181b);background:light-dark(rgba(22,22,26,.94),rgba(244,244,246,.96));-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);box-shadow:0 14px 34px -12px rgba(0,0,0,.5),0 2px 6px -2px rgba(0,0,0,.2),inset 0 0 0 1px light-dark(rgba(255,255,255,.08),rgba(0,0,0,.06));opacity:0;transform:translate3d(var(--x),var(--y),0) translateY(5px) scale(.97);transform-origin:var(--ax) 100%;transition:opacity .16s ease,transform .22s cubic-bezier(.2,.8,.2,1)}
+.rtip.below{transform-origin:var(--ax) 0;transform:translate3d(var(--x),var(--y),0) translateY(-5px) scale(.97)}
+.rtip.on{opacity:1;transform:translate3d(var(--x),var(--y),0)}
+.rtip::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(120deg,color-mix(in srgb,var(--tc,var(--acc)) 85%,transparent),transparent 45%,transparent 70%,color-mix(in srgb,var(--tc,var(--acc)) 50%,transparent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.9}
+.rtip::after{content:"";position:absolute;left:var(--ax);bottom:-4px;width:9px;height:9px;background:inherit;border-radius:2px;transform:translateX(-50%) rotate(45deg)}
+.rtip.below::after{bottom:auto;top:-4px}
+.rtip-ic{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:var(--tc,var(--acc));background:color-mix(in srgb,var(--tc,var(--acc)) 22%,transparent)}
+.rtip-ic svg{width:13px;height:13px}
+.rtip-tx{min-width:0;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.rtip,.rtip.below{transition:opacity .12s;transform:translate3d(var(--x),var(--y),0)}}
 .pc-star{font:600 10.5px Geist,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#1a1a1a;background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--h2) 35%,#fff));padding:3px 8px;border-radius:99px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.25);margin-bottom:2px}
 /* liquid background */
 .lq,.lq-still{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0;display:none;transition:opacity .8s}
@@ -772,7 +783,7 @@ const IC={badge:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
  code:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>`,
  cloud:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19 11a3.5 3.5 0 0 1-.5 7z"/></svg>`,
  bag:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`};
-const HUE={about:["#4f46e5","#a5b4fc"],everbee:["#b45309","#fbbf24"],mcp:["#6d28d9","#c4b5fd"],projects:["#0369a1","#7dd3fc"],delzonic:["#be185d","#f9a8d4"],pinsevo:["#b91c1c","#fca5a5"],activity:["#15803d","#86efac"],skills:["#0f766e","#5eead4"],education:["#a16207","#fde047"],resume:["#c62828","#ff9e80"],connectors:["#1d4ed8","#93c5fd"],contact:["#c2410c","#fdba74"],
+const HUE={about:["#4f46e5","#a5b4fc"],everbee:["#b45309","#fbbf24"],mcp:["#6d28d9","#c4b5fd"],builder:["#0e7490","#67e8f9"],checkout:["#047857","#6ee7b7"],oposhop:["#b45309","#fbbf24"],projects:["#0369a1","#7dd3fc"],delzonic:["#be185d","#f9a8d4"],pinsevo:["#b91c1c","#fca5a5"],activity:["#15803d","#86efac"],skills:["#0f766e","#5eead4"],education:["#a16207","#fde047"],resume:["#c62828","#ff9e80"],connectors:["#1d4ed8","#93c5fd"],contact:["#c2410c","#fdba74"],
  linkedin:["#0a66c2","#5aa9ff"],github:["#24292f","#a78bfa"],x:["#0f0f10","#9ca3af"],chrome:["#1a73e8","#34d399"],mail:["#2f5bff","#a78bfa"],postman:["#e8542a","#ffb38a"],redhat:["#b91c1c","#fca5a5"],gssoc:["#a16207","#fde68a"],btech:["#4338ca","#a5b4fc"],lightning:["#b45309","#fde047"]};
 const hueOf=k=>{const p=typeof PJ!=="undefined"&&PJ.find(q=>q.id===k);return p?[p.h1,p.h2]:HUE[k]||["#4f46e5","#a5b4fc"]};
 const lc=({href,ext,attrs="",k,ic,t,s,go="Open",pv,tag})=>{tag=tag||(href?"a":"button");const [h1,h2]=hueOf(k);
@@ -809,24 +820,50 @@ function pjMore(btn){const w=btn.closest(".pj-wrap"),cards=[...w.querySelectorAl
 const chats={
  about:{t:"Who is Abhishek?",q:"Who is Abhishek?",a:[
   tool("Reading profile","Read profile",'read_profile({ name: "abhishek" })'),
-  P(`Abhishek Kumar is a software engineer in Mohali, India. For 2+ years he has worked in a remote, US-based team at <b>EverBee</b> on OpoShop, an AI website builder and online store platform.`),
-  P(`He works across a Rails API, a Next.js and React admin app and the AI website builder. He owns checkout, payments and upsells with Stripe and PayPal, and built the MCP tools that let AI agents run a store.`),
-  P(`On the side he has built two SaaS products with real users, from scratch to deployment and customer support: <b>Delzonic</b> (868+ installs) and <b>Pinsevo</b> (~100 active users).`),
-  fu([["everbee","What does he do at EverBee?"],["projects","Show me his projects"],["connectors","Where can I find him?"]])]},
+  P(`Abhishek Kumar is a software engineer in Mohali, India. For 2+ years he has worked in a remote, US-based team at <b>EverBee</b> on OpoShop, an AI website builder and online store platform for Etsy and independent sellers.`),
+  P(`He joined as an intern in September 2024 and became an Associate Software Engineer in June 2025. Since then he has worked across almost every layer of the product:`),
+  `<ul><li><b>AI website builder.</b> Re-architected the drag-and-drop website builder into one that generates a complete, editable store with AI.</li><li><b>MCP server for AI agents.</b> Built from scratch, so agents can edit stores and run Meta Ads, cross-sells, content and SEO.</li><li><b>Checkout and payments.</b> One checkout for regular and subscription orders, with Stripe and PayPal.</li><li><b>One-click upsells.</b> Post-purchase offers that charge the saved card with no re-entry.</li><li><b>Everyday product work.</b> Tax fixes, Facebook Catalog price sync, image performance, data migrations and seller-reported issues.</li></ul>`,
+  P(`On the side he has built two SaaS products with real users, from scratch to deployment and customer support: <b>Delzonic</b> (868+ installs, 5.0 rating) and <b>Pinsevo</b> (~100 active users). He also built the admin dashboard and deployment for a client game, <b>CamoGearFinder</b>.`),
+  fu([["everbee","What does he do at EverBee?"],["mcp","Tell me about the MCP server"],["projects","Show me his projects"]])]},
  everbee:{t:"Building OpoShop at EverBee",q:"What does he do at EverBee?",a:[
   tool("Reading experience","Read experience",'read_experience({ company: "EverBee.io" })'),
-  P(`<b>Associate Software Engineer</b> since Jun 2025, after joining as a Software Engineer Intern in Sep 2024. OpoShop is an AI website builder and store platform, a Shopify alternative.`),
-  `<ul><li><b>AI website builder.</b> Re-architected the existing website builder into an AI website builder that lets sellers generate a complete, editable store with AI, and built its storefront sections.</li><li><b>AI agent tools.</b> Built an MCP server from scratch that lets AI agents edit stores and manage Meta Ads, cross-sell offers, content and SEO. Added AI-generated product titles and descriptions to seller onboarding.</li><li><b>Checkout and payments.</b> Regular and subscription checkouts with Stripe and PayPal, including PayPal subscriptions.</li><li><b>Post-purchase upsells.</b> One-click upsells on the order confirmation page that charge the saved card with no re-entry, with a countdown timer and variants pre-selected from the original order.</li></ul>`,
+  P(`<b>Associate Software Engineer</b> since Jun 2025, after joining as a Software Engineer Intern in Sep 2024. OpoShop is EverBee's e-commerce platform for Etsy and independent sellers: an AI website builder and online store, a Shopify alternative.`),
+  `<div class="stats"><div class="stat"><b>2+ yrs</b><small>on OpoShop</small></div><div class="stat"><b>Intern → Associate</b><small>Sep 2024 → Jun 2025</small></div><div class="stat"><b>Remote</b><small>US-based team</small></div></div>`,
+  P(`He works across the whole product: the <b>Ruby on Rails API</b>, the <b>Next.js and TypeScript admin</b>, the storefront and the website builder.`),
+  `<h3>What he has built</h3>`,
+  `<ul><li><b>AI website builder.</b> Re-architected the existing drag-and-drop website builder into an AI website builder that lets sellers generate a complete, editable store with AI, and built its storefront sections.</li><li><b>MCP server for AI agents.</b> Built from scratch. It lets AI agents edit stores in the website builder and manage Meta Ads, cross-sell offers, content and SEO.</li><li><b>Checkout and payments.</b> A single checkout for regular and subscription orders, with Stripe and PayPal, including PayPal subscriptions.</li><li><b>One-click upsells.</b> Post-purchase offers on the order confirmation page that charge the saved card with no re-entry, with a countdown timer and variants pre-selected from the original order.</li><li><b>AI in onboarding.</b> AI-generated product titles and descriptions while a seller sets up their store.</li><li><b>Facebook Catalog price sync.</b> Keeps product prices in the store's Facebook Catalog in step with the store.</li></ul>`,
+  `<h3>Day to day</h3>`,
+  `<ul><li>Fixed tax calculation for discounted prices.</li><li>Image performance work on stores.</li><li>Data migrations as features change.</li><li>Investigating issues that sellers report and shipping the fixes.</li></ul>`,
   P(`He won EverBee's <b>"The Lightning"</b> award for going above and beyond.`),
-  `<div class="lcs one">${lc({href:"https://everbee.io",ext:1,k:"everbee",ic:IC.bag,t:"EverBee.io",s:"OpoShop: AI website builder and online store platform",go:"Visit",pv:"e:everbee"})}</div>`,
-  art("resume","Resume.pdf","Full resume, one page"),
-  fu([["mcp","Tell me about the MCP server"],["projects","What has he built on his own?"]])]},
+  art("oposhop","oposhop/","Role, features, stack and everyday work"),
+  fu([["builder","Tell me about the AI website builder"],["mcp","Tell me about the MCP server"],["checkout","How did he build checkout and upsells?"]])]},
+ builder:{t:"AI website builder at OpoShop",q:"Tell me about the AI website builder",a:[
+  tool("Opening chat","Opened chat",'open_chat({ title: "AI website builder" })'),
+  P(`OpoShop started with a drag-and-drop website builder that sellers used to design their stores. Abhishek <b>re-architected it into an AI website builder</b>: a seller can now generate a complete store with AI and keep editing it in the same builder.`),
+  `<h3>His part</h3>`,
+  `<ul><li><b>The re-architecture.</b> Reworked the existing builder so AI can produce a full, editable store instead of a blank canvas.</li><li><b>Storefront sections.</b> Built the sections the generated stores are made of.</li><li><b>AI copy in onboarding.</b> AI writes product titles and descriptions while a seller sets up.</li><li><b>Faster stores.</b> Image performance work on the storefront.</li><li><b>Agent access.</b> The same builder can be edited by AI agents through his MCP server.</li></ul>`,
+  art("builder","ai-website-builder/","How a store gets generated and edited"),
+  fu([["mcp","How do agents edit the store?"],["checkout","What about checkout and upsells?"]])]},
+ checkout:{t:"Checkout, payments and upsells",q:"How did he build checkout and upsells?",a:[
+  tool("Opening chat","Opened chat",'open_chat({ title: "Checkout, payments and upsells" })'),
+  P(`Abhishek owns checkout, payments and upsells for OpoShop stores. This is the part of the product where every order and every payment goes through.`),
+  `<h3>Checkout</h3>`,
+  `<ul><li><b>One checkout for every order.</b> A single checkout that handles both regular and subscription orders.</li><li><b>Stripe and PayPal.</b> Card payments through Stripe, plus PayPal, including PayPal subscriptions.</li><li><b>Correct tax on discounts.</b> Fixed tax calculation for discounted prices.</li></ul>`,
+  `<h3>Upsells and cross-sells</h3>`,
+  `<ul><li><b>One-click upsells</b> on the order confirmation page: the shopper adds an offer and the saved card is charged, with no card re-entry.</li><li>A <b>countdown timer</b> on the offer, and variants <b>pre-selected</b> from the original order.</li><li>Cross-sell offers that sellers, or AI agents through the MCP server, can create.</li></ul>`,
+  `<h3>Selling on Meta</h3>`,
+  `<ul><li><b>Facebook Catalog price sync</b>, so catalog prices match the store.</li><li>Meta Pixel and Meta Ads work, which agents can also manage.</li></ul>`,
+  art("checkout","checkout/","Checkout flow, upsells and payments"),
+  fu([["mcp","Tell me about the MCP server"],["builder","Tell me about the AI website builder"]])]},
  mcp:{t:"MCP server for AI agents",q:"Tell me about the MCP server",a:[
   tool("Opening chat","Opened chat",'open_chat({ title: "MCP server for AI agents" })'),
-  P(`This is the work closest to the app you're using now. Abhishek built an MCP server from scratch so AI agents can run an OpoShop store through tools instead of the admin screens.`),
-  P(`With it, an agent can edit the store in the website builder, manage Meta Ads, set up cross-sell offers, and write content and SEO.`),
-  art("mcp","oposhop-agent/","How an agent edits a store"),
-  fu([["skills","What's his stack?"],["connectors","Where can I find him?"]])]},
+  P(`This is the work closest to the app you're using now. <b>MCP (Model Context Protocol)</b> is an open standard that lets AI assistants call tools. Abhishek built OpoShop's MCP server <b>from scratch</b>, so an AI agent can run a store through tools instead of the admin screens.`),
+  `<h3>What an agent can do with it</h3>`,
+  `<ul><li><b>Edit the store</b> in the website builder: pages, sections and content.</li><li><b>Manage Meta Ads</b> for the store.</li><li><b>Create cross-sell offers</b> that show up around checkout.</li><li><b>Write content and SEO</b> for products and pages.</li></ul>`,
+  P(`It sits on top of the same features he built elsewhere in OpoShop, the AI website builder, the checkout upsells and the AI copy in onboarding, so a seller and an agent work on the same store.`),
+  `<div class="lcs one">${lc({href:"https://everbee.io",ext:1,k:"everbee",ic:IC.bag,t:"EverBee.io",s:"OpoShop: AI website builder and online store platform",go:"Visit",pv:"e:everbee"})}</div>`,
+  art("mcp","oposhop-agent/","Overview, capabilities, how it works and an example"),
+  fu([["builder","Tell me about the AI website builder"],["checkout","How did he build checkout and upsells?"],["skills","What's his stack?"]])]},
  projects:{t:"His side projects",q:"Show me his projects",a:[
   tool("Listing artifacts",`Listed ${PJ.length} projects`,'list_artifacts({ owner: "abhishek", type: "project" })'),
   P(`His four biggest projects come first: <b>Delzonic</b> and <b>Pinsevo</b>, two products with real users, plus <b>CamoGearFinder</b> and <b>Realtime Pizza</b>. After them come the other builds, newest first. Open any card for its features and stack.`),
@@ -843,7 +880,7 @@ const chats={
   art("pinsevo","pinsevo/","README, features, stack and architecture"),
   fu([["delzonic","And Delzonic?"],["connectors","Where can I find him?"]])]},
  skills:{t:"Skills and stack",q:"What's his stack?",a:[
-  tool("Reading skills","Read 7 skill groups",'read_profile({ section: "skills" })'),
+  tool("Reading skills","Read 8 skill groups",'read_profile({ section: "skills" })'),
   P(`Here's what he works with, grouped by area.`),
   {tools:1},
   fu([["education","Education and certifications"],["connectors","Where can I find him?"]])]},
@@ -876,8 +913,8 @@ const chats={
   art("resume","Resume.pdf","Full resume, one page"),
   fu([["projects","Show me his projects"],["everbee","What does he do at EverBee?"]])]}
 };
-const order=["about","everbee","mcp","projects","delzonic","pinsevo","activity","skills","education","resume","connectors","contact"];
-const skills=[["Languages","JavaScript, TypeScript, Ruby, SQL, HTML, CSS, Python"],["Frontend","React, Next.js, Chrome extensions, responsive UI"],["Backend","Node.js, Ruby on Rails, REST APIs, Socket.io, Redis, BullMQ, job queues, web scraping"],["AI","AI agents, MCP servers, LLM APIs, LangChain, prompt engineering"],["Data and cloud","PostgreSQL, MongoDB, Supabase, Docker, AWS S3, Cloudflare R2, Vercel, Railway, Upstash"],["DevOps and servers","Nginx, Linux VPS servers, CI/CD with GitHub, Docker, deployments"],["Integrations","Stripe, PayPal, Etsy API, Pinterest API, Meta Ads, Resend"]];
+const order=["about","everbee","builder","mcp","checkout","projects","delzonic","pinsevo","activity","skills","education","resume","connectors","contact"];
+const skills=[["Languages","JavaScript, TypeScript, Ruby, SQL, HTML, CSS, Python"],["Frontend","React, Next.js, Chrome extensions, responsive UI, drag-and-drop website builders"],["Backend","Node.js, Ruby on Rails, REST APIs, Socket.io, Redis, BullMQ, job queues, web scraping, data migrations"],["AI","AI agents, MCP servers, LLM APIs, LangChain, prompt engineering, AI content generation"],["Data and cloud","PostgreSQL, MongoDB, Supabase, Docker, AWS S3, Cloudflare R2, Vercel, Railway, Google Cloud Run, Upstash"],["DevOps and servers","Nginx, Linux VPS servers, CI/CD with GitHub, Docker, deployments"],["Payments and commerce","Stripe, PayPal, PayPal subscriptions, Etsy API, Pinterest API, Meta Ads, Meta Pixel, Facebook Catalog, Resend"],["Tools","Git, GitHub, Jira, Postman, AI coding tools"]];
 
 /* project folders: portfolio documents written from the resume until the repos can be read */
 const pend="";
@@ -896,6 +933,7 @@ const folders={
    <p><a href="https://chromewebstore.google.com/detail/delzonic-tiktok-shop-prod/fipfhhjooblnckmflmcjmhnlnngmnola" target="_blank" rel="noopener">View on the Chrome Web Store ↗</a></p>`,
   "features.md":`<h2>Features</h2><h3>Analytics</h3><ul><li>Product, shop, creator and video analytics for TikTok Shop.</li><li>Revenue data, plus 7, 30 and 90-day price and sales history.</li></ul><h3>AI and market insights</h3><ul><li>AI product analysis that judges whether a product is worth making videos for.</li><li>Market trend data on sales and GMV.</li></ul>`,
   "stack.json":`<h2>Stack</h2>${json({extension:"Chrome extension",backend:"Node.js",database:["Supabase","MongoDB"],cache_and_queues:["Redis","Upstash queues"],storage:"Cloudflare R2",email:"Resend",hosting:"Vercel"})}${pend}`,
+  "my-role.md":`<h2>His role</h2><p>Abhishek built Delzonic himself, end to end.</p><ul><li><b>Frontend:</b> the Chrome extension that sellers and creators use on TikTok Shop.</li><li><b>Backend:</b> the Node.js API, data storage, queues and email.</li><li><b>AI:</b> the product analysis that judges whether a product is worth making videos for.</li><li><b>Launch:</b> the launch landing page and waitlist (see the Delzonic launch landing page project).</li><li><b>Running it:</b> deployment and customer support for real users.</li></ul>`,
   "architecture.md":`<h2>Architecture</h2><p>How the parts fit together, from the stack list.</p>${arch([["Client",["Chrome extension"]],["API",["Node.js on Vercel"]],["Data",["Supabase","MongoDB","Redis"]],["Services",["Upstash queues","Cloudflare R2","Resend"]]])}`}},
  pinsevo:{title:"pinsevo",files:{
   "README.md":`<h2>Pinsevo</h2><p class="note">AI Pinterest automation SaaS · Project</p>
@@ -904,16 +942,53 @@ const folders={
    <p><a href="https://www.pinsevo.com/" target="_blank" rel="noopener">Visit pinsevo.com ↗</a></p>`,
   "features.md":`<h2>Features</h2><h3>Import</h3><ul><li>An Etsy API integration imports a seller's listings.</li><li>Website scraping pulls products and posts from Shopify stores and blogs.</li></ul><h3>AI pins</h3><ul><li>AI creates the pin design, title and description for each product.</li></ul><h3>Scheduling</h3><ul><li>One click spreads pins across the user's calendar and auto-publishes them to Pinterest.</li></ul>`,
   "stack.json":`<h2>Stack</h2>${json({frontend:"Next.js",backend:"Node.js",queues:["Redis","BullMQ","Upstash"],ai:"LLM APIs",auth:"Pinterest OAuth",integrations:["Etsy API","Pinterest API"]})}${pend}`,
+  "my-role.md":`<h2>His role</h2><p>Abhishek built Pinsevo himself, end to end.</p><ul><li><b>Integrations:</b> the Etsy API import and the website scraping for Shopify stores and blogs.</li><li><b>AI:</b> pin design, title and description generation.</li><li><b>Scheduling:</b> BullMQ queues and workers that spread pins across a calendar and publish them through Pinterest OAuth.</li><li><b>Running it:</b> deployment and customer support for about 100 active users.</li></ul>`,
   "architecture.md":`<h2>Architecture</h2><p>How the parts fit together, from the stack list.</p>${arch([["Client",["Next.js app"]],["API",["Node.js"]],["Jobs",["BullMQ workers","Redis / Upstash"]],["Outside",["Etsy API","LLM APIs","Pinterest API"]]])}`}},
  activity:{title:"activity.graph",single:true,files:{"activity.graph":()=>actView()}},
  mcp:{title:"oposhop-agent",files:{
+  "README.md":`<h2>oposhop-agent</h2><p class="note">MCP server for AI agents · EverBee / OpoShop · built from scratch</p>
+   <div class="stats"><div class="stat"><b>4</b><small>areas agents can run</small></div><div class="stat"><b>MCP</b><small>open tool standard</small></div></div>
+   <p>OpoShop sellers do a lot of repeated work in the admin: editing store pages, running ads, setting up offers and writing product copy. This MCP server turns that work into tools an AI agent can call, so a seller can ask an assistant to do it.</p>
+   <h3>What it covers</h3><ul><li>The <b>website builder</b>, so agents can edit the store itself.</li><li><b>Meta Ads</b> for the store.</li><li><b>Cross-sell offers</b>.</li><li><b>Content and SEO</b>.</li></ul>
+   <h3>Why it matters</h3><p>The agent works on the same store, through the same product features, that the seller uses in the admin. Nothing is a separate copy.</p>`,
+  "capabilities.md":`<h2>What agents can do</h2>
+   <h3>Website builder</h3><ul><li>Edit the store's pages and sections in the website builder.</li><li>Change content on the storefront.</li></ul>
+   <h3>Meta Ads</h3><ul><li>Manage the store's Meta Ads.</li></ul>
+   <h3>Cross-sells</h3><ul><li>Create cross-sell offers for the store's products.</li></ul>
+   <h3>Content and SEO</h3><ul><li>Write product and page content.</li><li>Write SEO titles and descriptions.</li></ul>`,
+  "how-it-works.md":`<h2>How it works</h2><p class="note">A simplified picture of how the parts connect, not the internal code.</p>${arch([["Agent",["Any MCP-compatible AI assistant"]],["MCP server",["Store tools","Ads tools","Offer tools","Content and SEO tools"]],["OpoShop",["Rails API"]],["Store",["Website builder","Meta Ads","Cross-sells","Products"]]])}<p>The agent sees a list of tools with plain descriptions. When a seller asks for something, the agent picks the tools, the MCP server calls OpoShop, and the change shows up in the store and the admin.</p>`,
   "example.md":`<h2>An agent edits a store</h2><p class="note">Illustration of the idea. Tool names are simplified, not the real API.</p>
-   <h3>Seller asks</h3><p>"Add a one-click upsell for saucers after checkout, and write SEO titles for the new products."</p>
-   <h3>Agent calls tools on the MCP server</h3><pre><span class="k1">store.add_section</span>({ type: <span class="k2">"upsell"</span> })
-<span class="k1">products.update_seo</span>({ ids: [<span class="k3">…3 items</span>] })
-<span class="k1">cross_sell.create</span>({ offer: <span class="k2">"saucer"</span>, price: 12 })</pre>
-   <h3>Result</h3><p>The upsell appears on the order confirmation page with a countdown, charging the saved card in one click. Nobody opens the admin screens.</p>`,
-  "capabilities.md":`<h2>What agents can do</h2><ul><li>Edit the store in the website builder</li><li>Manage Meta Ads</li><li>Create cross-sell offers</li><li>Write content and SEO</li></ul>`}}
+   <h3>Seller asks</h3><p>"Add a cross-sell for saucers, and write SEO titles for the new products."</p>
+   <h3>Agent calls tools on the MCP server</h3><pre><span class="k1">cross_sell.create</span>({ offer: <span class="k2">"saucer"</span> })
+<span class="k1">products.update_seo</span>({ ids: [<span class="k3">…3 items</span>] })</pre>
+   <h3>Result</h3><p>The offer and the new SEO titles appear in the store. Nobody opens the admin screens.</p>`}},
+ oposhop:{title:"oposhop",files:{
+  "README.md":`<h2>OpoShop at EverBee</h2><p class="note">Associate Software Engineer, Jun 2025 – Present · Software Engineer Intern, Sep 2024 – May 2025 · Remote, US-based team</p>
+   <div class="stats"><div class="stat"><b>2+ yrs</b><small>on the product</small></div><div class="stat"><b>6</b><small>major areas shipped</small></div><div class="stat"><b>1</b><small>“The Lightning” award</small></div></div>
+   <p>OpoShop is EverBee's e-commerce platform for Etsy and independent sellers: an AI website builder and online store, a Shopify alternative. Abhishek works across the Rails API, the Next.js and TypeScript admin, the storefront and the website builder.</p>
+   <h3>Major areas</h3><ul><li>AI website builder</li><li>MCP server for AI agents</li><li>Single checkout for regular and subscription orders</li><li>PayPal, including subscriptions</li><li>One-click post-purchase upsells</li><li>AI product titles and descriptions in onboarding</li></ul>`,
+  "features.md":`<h2>What he built</h2>
+   <h3>AI website builder</h3><p>Re-architected the drag-and-drop website builder into an AI website builder that generates a complete, editable store, and built its storefront sections.</p>
+   <h3>MCP server</h3><p>Built from scratch so AI agents can edit stores and manage Meta Ads, cross-sell offers, content and SEO.</p>
+   <h3>Checkout and payments</h3><p>One checkout for regular and subscription orders, with Stripe and PayPal, including PayPal subscriptions.</p>
+   <h3>One-click upsells</h3><p>Offers on the order confirmation page that charge the saved card with no re-entry, with a countdown timer and variants pre-selected from the original order.</p>
+   <h3>AI in onboarding</h3><p>AI-generated product titles and descriptions while sellers set up.</p>
+   <h3>Facebook Catalog price sync</h3><p>Keeps catalog prices in step with the store.</p>`,
+  "everyday-work.md":`<h2>Everyday work</h2><p>Beyond the big features, most weeks look like this:</p><ul><li><b>Tax fixes.</b> Corrected tax for discounted prices.</li><li><b>Performance.</b> Image performance work on stores.</li><li><b>Data migrations</b> as features and data models change.</li><li><b>Seller issues.</b> Investigating problems sellers report and shipping fixes.</li><li><b>Remote teamwork.</b> Working with a US-based team across time zones.</li></ul>`,
+  "stack.json":`<h2>Stack</h2>${json({backend:"Ruby on Rails API",admin:["Next.js","TypeScript","React"],builder:"Drag-and-drop website builder, now AI-generated",payments:["Stripe","PayPal","PayPal subscriptions"],marketing:["Meta Ads","Meta Pixel","Facebook Catalog"],ai:["LLM APIs","MCP server"],tools:["Docker","Jira","GitHub"]})}`}},
+ builder:{title:"ai-website-builder",files:{
+  "README.md":`<h2>AI website builder</h2><p class="note">EverBee / OpoShop</p>
+   <p>OpoShop's website builder started as a drag-and-drop editor. Abhishek re-architected it into an AI website builder that lets sellers generate a complete, editable store with AI, then built the storefront sections those stores are made of.</p>
+   <h3>What changed for sellers</h3><ul><li>A full store from AI instead of starting from a blank page.</li><li>Everything stays editable in the same drag-and-drop builder.</li><li>AI writes product titles and descriptions during onboarding.</li><li>AI agents can make edits too, through the MCP server.</li></ul>`,
+  "flow.md":`<h2>From seller to store</h2><p class="note">A simplified picture of how the parts connect, not the internal code.</p>${arch([["Seller",["Onboarding"]],["AI",["Store generation","Product titles and descriptions"]],["Builder",["Editable pages","Storefront sections"]],["Store",["Live storefront"]]])}`,
+  "storefront.md":`<h2>Storefront work</h2><ul><li>Built storefront sections for the AI-generated stores.</li><li>Image performance work so stores load faster.</li><li>One-click upsell section on the order confirmation page.</li></ul>`}},
+ checkout:{title:"checkout",files:{
+  "README.md":`<h2>Checkout, payments and upsells</h2><p class="note">EverBee / OpoShop</p>
+   <div class="stats"><div class="stat"><b>1</b><small>checkout for regular and subscription orders</small></div><div class="stat"><b>2</b><small>payment providers: Stripe and PayPal</small></div><div class="stat"><b>1 click</b><small>post-purchase upsells</small></div></div>
+   <p>Abhishek owns checkout, payments and upsells for OpoShop stores.</p>`,
+  "checkout-flow.md":`<h2>Checkout flow</h2><p class="note">A simplified picture of how the parts connect, not the internal code.</p>${arch([["Cart",["Regular items","Subscriptions"]],["Checkout",["Single checkout","Tax on discounted prices"]],["Payment",["Stripe","PayPal","PayPal subscriptions"]],["After",["Order confirmation","One-click upsell"]]])}`,
+  "upsells.md":`<h2>One-click upsells</h2><ul><li>Shown on the order confirmation page, right after a purchase.</li><li>Charge the saved card, so the shopper never re-enters card details.</li><li>A countdown timer on the offer.</li><li>Variants pre-selected from the original order.</li></ul><h3>Cross-sells</h3><p>Sellers, or AI agents through the MCP server, can create cross-sell offers.</p>`,
+  "meta.md":`<h2>Selling on Meta</h2><ul><li>Facebook Catalog price sync, so catalog prices match the store.</li><li>Meta Pixel and Meta Ads, which agents can also manage.</li></ul>`}}
 };
 /* a folder for each build in the showcase, written from its repo */
 PJ.filter(p=>p.feat).forEach(p=>{folders[p.id]={title:p.id,files:{
@@ -927,6 +1002,8 @@ function next(){busy=false;hurry=false;const nx=Q.shift();if(nx){if(Q.length)hur
 const CI=(()=>{const sv=(c,d)=>`<span class="ci" style="--c:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;return{
  about:sv("#6366f1",'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
  everbee:sv("#d97706",'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>'),
+ builder:sv("#06b6d4",'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/><path d="m15 13 .7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/>'),
+ checkout:sv("#10b981",'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>'),
  mcp:sv("#8b5cf6",'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 14h.01M15 14h.01M2 13v2M22 13v2"/>'),
  projects:sv("#0ea5e9",'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
  delzonic:sv("#ec4899",'<path d="M6 7h12l1 13H5z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>'),
@@ -989,7 +1066,7 @@ async function play(body,c){
 }
 function route(text){
   const t=text.toLowerCase();
-  const rules=[["connectors",/social|twitter|\bx\b|online|profile|connector|follow/],["resume",/resume|\bcv\b|download/],["contact",/contact|email|reach|hire|phone|talk/],["activity",/github|commit|contribut|active|activity|graph|streak/],["mcp",/mcp|agent|tool/],["delzonic",/delzonic|tiktok|extension|chrome/],["pinsevo",/pinsevo|pinterest|\bpins?\b/],["projects",/project|built|side|saas|portfolio|deal ?iq|real estate|3d|mockup|t-?shirt|hoodie|auth|landing|modern ui|pizza|socket|camo|camogear|game/],["everbee",/everbee|oposhop|job|work|experience|checkout|payment|stripe|paypal|upsell|builder/],["skills",/skill|stack|tech|react|next|node|rails|ruby|language|typescript/],["education",/study|education|college|degree|cert|award/],["about",/who|about|intro|yourself|summary|hi\b|hello/]];
+  const rules=[["connectors",/social|twitter|\bx\b|online|profile|connector|follow/],["resume",/resume|\bcv\b|download/],["contact",/contact|email|reach|hire|phone|talk/],["activity",/github|commit|contribut|active|activity|graph|streak/],["mcp",/mcp|agent|tool/],["checkout",/checkout|payment|stripe|paypal|upsell|cross-?sell|subscription|tax|catalog|meta pixel/],["builder",/builder|ai website|generate.*store|storefront|onboarding/],["delzonic",/delzonic|tiktok|extension|chrome/],["pinsevo",/pinsevo|pinterest|\bpins?\b/],["projects",/project|built|side|saas|portfolio|deal ?iq|real estate|3d|mockup|t-?shirt|hoodie|auth|landing|modern ui|pizza|socket|camo|camogear|game/],["everbee",/everbee|oposhop|job|work|experience|role|company/],["skills",/skill|stack|tech|react|next|node|rails|ruby|language|typescript/],["education",/study|education|college|degree|cert|award/],["about",/who|about|intro|yourself|summary|hi\b|hello/]];
   const hit=rules.find(([,re])=>re.test(t));return hit?hit[0]:null;
 }
 function fallback(text){
@@ -1287,6 +1364,33 @@ document.addEventListener("click",e=>{if(!$("mpPop").hidden&&!e.target.closest("
 const start=location.hash.slice(1);
 if(chats[start])ask(start);else hello();
 }
+</script>
+<script>
+/* sidebar title tooltip: when a chat title is cut off, hovering or focusing it shows the full title above it */
+(()=>{const nav=document.getElementById("recents");if(!nav)return;
+  const tip=document.createElement("div");tip.className="rtip";tip.setAttribute("role","tooltip");tip.id="rtip";document.body.appendChild(tip);
+  let cur=null,t=0;
+  const cut=b=>{const ct=b.querySelector(".ct");return ct&&ct.scrollWidth>ct.clientWidth+1?ct:null};
+  function show(b,now){const ct=cut(b);if(!ct){hide();return}clearTimeout(t);
+    const go=()=>{cur=b;const ic=b.querySelector(".ci");tip.style.setProperty("--tc",ic?getComputedStyle(ic).getPropertyValue("--c")||"":"");
+      tip.innerHTML=(ic?`<span class="rtip-ic">${ic.innerHTML}</span>`:"")+`<span class="rtip-tx"></span>`;tip.querySelector(".rtip-tx").textContent=ct.textContent;
+      b.setAttribute("aria-describedby","rtip");
+      const r=b.getBoundingClientRect(),tr=ct.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+      let x=Math.round(r.left),below=false,y=Math.round(r.top-h-9);if(y<8){y=Math.round(r.bottom+9);below=true}
+      x=Math.max(8,Math.min(x,innerWidth-w-8));
+      const ar=(ic||ct).getBoundingClientRect(),ax=Math.max(14,Math.min(w-14,ar.left+(ic?ar.width/2:12)-x));
+      tip.classList.toggle("below",below);tip.style.setProperty("--x",x+"px");tip.style.setProperty("--y",y+"px");tip.style.setProperty("--ax",ax+"px");
+      requestAnimationFrame(()=>tip.classList.add("on"))};
+    if(now||tip.classList.contains("on"))go();else t=setTimeout(go,220)}
+  function hide(){clearTimeout(t);tip.classList.remove("on");if(cur)cur.removeAttribute("aria-describedby");cur=null}
+  if(matchMedia("(hover:hover)").matches){
+    nav.addEventListener("mouseover",e=>{const b=e.target.closest(".chat-link");if(!b){hide();return}if(b!==cur)show(b)});
+    nav.addEventListener("mouseleave",hide)}
+  nav.addEventListener("focusin",e=>{const b=e.target.closest(".chat-link");if(b&&b.matches(":focus-visible"))show(b,true)});
+  nav.addEventListener("focusout",hide);
+  nav.addEventListener("scroll",hide,{passive:true});addEventListener("resize",hide);
+  document.addEventListener("click",hide,true);document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
+})();
 </script>
 <script src="/js/liquid.js" defer></script>
 </body>
