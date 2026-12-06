@@ -266,35 +266,24 @@ pre{background:var(--side);border:1px solid var(--line);border-radius:12px;paddi
 .yr b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
 .key{display:flex;gap:14px;font-size:12.5px;color:var(--mute);flex-wrap:wrap}
 .key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-/* project showcase: horizontal, snapping card rail */
-.pj{margin:0 0 14px;position:relative}
-.pj-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
-.pj-top .note{font-size:12.5px}
-.pj-nav{display:flex;gap:6px}
-.pj-nav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:var(--card);cursor:pointer;display:grid;place-items:center;font-size:17px;line-height:1;transition:border-color .2s,opacity .2s,transform .2s}
-.pj-nav button:hover:not(:disabled),.pj-nav button:focus-visible{border-color:var(--faint);transform:translateY(-1px);outline:none}
-.pj-nav button:disabled{opacity:.35;cursor:default}
-.pj-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;margin:0 -2px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
-.pj-row.end{-webkit-mask:none;mask:none}
-.pj-row::-webkit-scrollbar{display:none}
-.pj-row:focus-visible{outline:2px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px;border-radius:12px}
-.pc{flex:0 0 min(272px,78%);scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--card);border-radius:18px;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+/* project showcase: every project and its full stack visible at once */
+.pj{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:0 0 14px}
+.pc{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--card);border-radius:18px;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
 .pc:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--line2)}
-.pc-cover{position:relative;height:116px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:radial-gradient(120% 140% at 100% 0%,var(--h2) 0%,transparent 55%),linear-gradient(135deg,var(--h1),color-mix(in srgb,var(--h1) 55%,#000));overflow:hidden}
+.pc-cover{position:relative;height:92px;padding:11px 14px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:radial-gradient(120% 140% at 100% 0%,var(--h2) 0%,transparent 55%),linear-gradient(135deg,var(--h1),color-mix(in srgb,var(--h1) 55%,#000));overflow:hidden}
 .pc-cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.18) 1px,transparent 0) 0 0/14px 14px;-webkit-mask:linear-gradient(200deg,#000,transparent 70%);mask:linear-gradient(200deg,#000,transparent 70%)}
 .pc-tags{display:flex;justify-content:space-between;gap:8px;position:relative;z-index:1}
 .pc-tags span{font:500 11px "Geist Mono",monospace;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);padding:2px 8px;border-radius:99px;white-space:nowrap}
-.pc-mark{position:relative;z-index:1;font:400 30px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
-.pc-body{padding:13px 15px 4px;flex:1;display:flex;flex-direction:column}
+.pc-mark{position:relative;z-index:1;font:400 28px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.pc-body{padding:12px 15px 2px;flex:1;display:flex;flex-direction:column}
 .pc-body p{margin:0;font-size:13.5px;line-height:1.5;color:color-mix(in srgb,var(--ink) 82%,var(--mute))}
-.pc-hi{display:flex;gap:14px;margin:10px 0 0}
+.pc-hi{display:flex;gap:16px;margin:10px 0 0}
 .pc-hi b{display:block;font:400 24px/1 "Instrument Serif",Georgia,serif}
 .pc-hi small{color:var(--mute);font-size:11.5px}
-.pc-feat{list-style:none;padding:0!important;margin:10px 0 0!important;font-size:12.5px;line-height:1.45;color:var(--mute)}
-.pc-feat li{margin:0 0 4px!important;padding-left:14px;position:relative}
-.pc-feat li::before{content:"";position:absolute;left:2px;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--h2)}
-.pc .chips{margin-top:auto;padding:10px 0 0;gap:5px}
-.pc .chips li{font-size:11px;padding:1px 7px;margin:0}
+.pc-stack{margin-top:auto;padding-top:12px}
+.pc-stack span{display:block;font:500 10.5px Geist,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 6px}
+.pc-stack ul{display:flex;flex-wrap:wrap;gap:5px;list-style:none;padding:0!important;margin:0!important}
+.pc-stack li{margin:0!important;font:500 11px/1.3 "Geist Mono",monospace;padding:3px 8px;border-radius:7px;color:var(--ink);background:color-mix(in srgb,var(--h2) 13%,var(--card));border:1px solid color-mix(in srgb,var(--h2) 30%,var(--line))}
 .pc-foot{display:flex;gap:6px;padding:12px 15px 14px;flex-wrap:wrap}
 .pc-foot .mini{min-height:30px;padding:4px 10px;font-size:12.5px}
 .pc-foot .mini.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -443,17 +432,17 @@ const fu=list=>`<div class="follow">${list.map(([k,l])=>`<button class="sug" dat
 const P=h=>({p:h});
 /* projects: products first, then builds newest first. Dates are first to last commit on GitHub. code is set only for public repos. */
 const PJ=[
- {id:"delzonic",name:"Delzonic",kind:"Chrome extension",when:"Live product",tag:"TikTok Shop product research for sellers and creators: product, shop, creator and video analytics with AI product checks.",hi:[["868+","installs"],["5.0","rating"],["334","active users"]],stack:["Chrome extension","Node.js","Supabase","Redis"],live:["Chrome Web Store","https://chromewebstore.google.com/detail/delzonic-tiktok-shop-prod/fipfhhjooblnckmflmcjmhnlnngmnola"],h1:"#0f766e",h2:"#ff2d6f"},
- {id:"pinsevo",name:"Pinsevo",kind:"AI SaaS",when:"Live product",tag:"Turns online stores and blogs into Pinterest pins. AI designs and writes each pin, then schedules and publishes it.",hi:[["~100","active users"]],stack:["Next.js","Node.js","BullMQ","LLM APIs"],live:["pinsevo.com","https://www.pinsevo.com/"],h1:"#b91c1c",h2:"#f59e0b"},
- {id:"delzonic-site",name:"Delzonic launch",kind:"Waitlist site",when:"Aug – Sep 2024",tag:"Pre-launch site for the TikTok seller tool: Convex-backed waitlist with a live sign-up counter, countdown and a 3D robot.",feat:["Email waitlist in Convex, duplicate-safe","Live \"people joined\" counter and launch countdown","3D robot (GLB + custom shader) that loads on scroll","Tabbed feature tour and FAQ"],stack:["Next.js","TypeScript","Convex","Three.js","Tailwind"],live:["delzonic-tiktok.vercel.app","https://delzonic-tiktok.vercel.app/"],h1:"#111827",h2:"#22d3ee"},
- {id:"dealiq",name:"DealIQ",kind:"Landing page",when:"Aug 2024",tag:"Marketing site for an AI real-estate investment tool: property search, 3-step analysis flow and pricing plans.",feat:["Hero with strategy, price-range and location search","\"Why DealIQ\" section: AI estimates after-repair value and rental income","3-step flow from location to full deal analysis","Free and $10/month pricing table","Responsive layout with a mobile menu"],stack:["React","Vite","CSS"],live:["deal-iq.vercel.app","https://deal-iq.vercel.app/"],h1:"#1d4ed8",h2:"#34d399"},
- {id:"auth",name:"Auth Next.js",kind:"Full-stack auth",when:"Jul 2024",tag:"Complete authentication system: sign-up, login, email verification, password reset and protected routes.",feat:["Sign up, log in and log out with JWT in cookies","Email verification and forgot / reset password via Nodemailer","Middleware that blocks pages for signed-out users","Profile pages backed by MongoDB"],stack:["Next.js","TypeScript","MongoDB","JWT","Nodemailer"],live:["Live demo","https://auth-nextjs-app-theta.vercel.app/"],code:"https://github.com/Abhishek-00/auth-nextjs-app",h1:"#312e81",h2:"#a855f7"},
- {id:"tshirt",name:"3D T-shirt",kind:"3D designer",when:"Jun 2024",tag:"Design a custom t-shirt in 3D: place your artwork on the front, back or shoulder and pick the fabric colour.",feat:["Upload artwork for front, back and right shoulder","2D Konva editor to drag, scale and rotate the print","Live decal projection onto a 3D GLB shirt","Colour palette with a fabric texture","Animated camera between sides"],stack:["React","Three.js","R3F","Konva","Redux"],live:["3d-tshirt-mockup.vercel.app","https://3d-tshirt-mockup.vercel.app/"],h1:"#9a3412",h2:"#fde047"},
- {id:"cloth",name:"3D Hoodie",kind:"3D mockup",when:"Jun 2024",tag:"Upload any image and preview it printed on a 3D hoodie you can rotate.",feat:["Image upload stored in Redux","Image applied to a 3D hoodie model","Post-processing and Leva controls for the scene"],stack:["React","Three.js","R3F","Redux"],live:["mockup3d.vercel.app","https://mockup3d.vercel.app/"],code:"https://github.com/Abhishek-00/3D_Cloth_Mockup",h1:"#0e7490",h2:"#c084fc"},
- {id:"modernui",name:"Modern UI",kind:"Landing page",when:"Dec 2022",tag:"Responsive fintech-style landing page built with reusable React components and Tailwind.",feat:["Hero, stats, business and billing sections","Card deal, testimonials, clients and CTA","Fully responsive with Tailwind utility classes"],stack:["React","Vite","Tailwind"],live:["modern-ui-webpage.vercel.app","https://modern-ui-webpage.vercel.app/"],code:"https://github.com/Abhishek-00/Modern_ui-webpage",h1:"#0f172a",h2:"#5ce1e6"}
+ {id:"delzonic",name:"Delzonic",kind:"Chrome extension",when:"Live product",tag:"TikTok Shop product research for sellers and creators: product, shop, creator and video analytics with AI product checks.",hi:[["868+","installs"],["5.0","rating"],["334","active users"]],stack:["Chrome extension","Node.js","Supabase","MongoDB","Redis","Upstash","Cloudflare R2","Resend","Vercel"],live:["Chrome Web Store","https://chromewebstore.google.com/detail/delzonic-tiktok-shop-prod/fipfhhjooblnckmflmcjmhnlnngmnola"],h1:"#0f766e",h2:"#ff2d6f"},
+ {id:"pinsevo",name:"Pinsevo",kind:"AI SaaS",when:"Live product",tag:"Turns online stores and blogs into Pinterest pins. AI designs and writes each pin, then schedules and publishes it.",hi:[["~100","active users"]],stack:["Next.js","Node.js","Redis","BullMQ","Upstash","LLM APIs","Pinterest API","Etsy API"],live:["pinsevo.com","https://www.pinsevo.com/"],h1:"#b91c1c",h2:"#f59e0b"},
+ {id:"delzonic-site",name:"Delzonic launch",kind:"Waitlist site",when:"Aug – Sep 2024",tag:"Pre-launch site for the TikTok seller tool: Convex-backed waitlist with a live sign-up counter, countdown and a 3D robot.",feat:["Email waitlist in Convex, duplicate-safe","Live \"people joined\" counter and launch countdown","3D robot (GLB + custom shader) that loads on scroll","Tabbed feature tour and FAQ"],stack:["Next.js 14","TypeScript","Tailwind CSS","shadcn/ui","Radix UI","Convex","Three.js","React Three Fiber","Spline"],live:["delzonic-tiktok.vercel.app","https://delzonic-tiktok.vercel.app/"],h1:"#111827",h2:"#22d3ee"},
+ {id:"dealiq",name:"DealIQ",kind:"Landing page",when:"Aug 2024",tag:"Marketing site for an AI real-estate investment tool: property search, 3-step analysis flow and pricing plans.",feat:["Hero with strategy, price-range and location search","\"Why DealIQ\" section: AI estimates after-repair value and rental income","3-step flow from location to full deal analysis","Free and $10/month pricing table","Responsive layout with a mobile menu"],stack:["React","Vite","CSS","React Icons","ESLint"],live:["deal-iq.vercel.app","https://deal-iq.vercel.app/"],h1:"#1d4ed8",h2:"#34d399"},
+ {id:"auth",name:"Auth Next.js",kind:"Full-stack auth",when:"Jul 2024",tag:"Complete authentication system: sign-up, login, email verification, password reset and protected routes.",feat:["Sign up, log in and log out with JWT in cookies","Email verification and forgot / reset password via Nodemailer","Middleware that blocks pages for signed-out users","Profile pages backed by MongoDB"],stack:["Next.js","TypeScript","Tailwind CSS","MongoDB","Mongoose","JWT","bcrypt","Nodemailer","Axios"],live:["Live demo","https://auth-nextjs-app-theta.vercel.app/"],code:"https://github.com/Abhishek-00/auth-nextjs-app",h1:"#312e81",h2:"#a855f7"},
+ {id:"tshirt",name:"3D T-shirt",kind:"3D designer",when:"Jun 2024",tag:"Design a custom t-shirt in 3D: place your artwork on the front, back or shoulder and pick the fabric colour.",feat:["Upload artwork for front, back and right shoulder","2D Konva editor to drag, scale and rotate the print","Live decal projection onto a 3D GLB shirt","Colour palette with a fabric texture","Animated camera between sides"],stack:["React","Vite","Three.js","React Three Fiber","Drei","Konva","Redux Toolkit","React Spring","Leva"],live:["3d-tshirt-mockup.vercel.app","https://3d-tshirt-mockup.vercel.app/"],h1:"#9a3412",h2:"#fde047"},
+ {id:"cloth",name:"3D Hoodie",kind:"3D mockup",when:"Jun 2024",tag:"Upload any image and preview it printed on a 3D hoodie you can rotate.",feat:["Image upload stored in Redux","Image applied to a 3D hoodie model","Post-processing and Leva controls for the scene"],stack:["React","Vite","Three.js","React Three Fiber","Drei","Postprocessing","Redux Toolkit","Leva"],live:["mockup3d.vercel.app","https://mockup3d.vercel.app/"],code:"https://github.com/Abhishek-00/3D_Cloth_Mockup",h1:"#0e7490",h2:"#c084fc"},
+ {id:"modernui",name:"Modern UI",kind:"Landing page",when:"Dec 2022",tag:"Responsive fintech-style landing page built with reusable React components and Tailwind.",feat:["Hero, stats, business and billing sections","Card deal, testimonials, clients and CTA","Fully responsive with Tailwind utility classes"],stack:["React","Vite","Tailwind CSS","PostCSS"],live:["modern-ui-webpage.vercel.app","https://modern-ui-webpage.vercel.app/"],code:"https://github.com/Abhishek-00/Modern_ui-webpage",h1:"#0f172a",h2:"#5ce1e6"}
 ];
-const pcard=p=>`<article class="pc" style="--h1:${p.h1};--h2:${p.h2}"><div class="pc-cover"><div class="pc-tags"><span>${esc(p.kind)}</span><span>${esc(p.when)}</span></div><b class="pc-mark">${esc(p.name)}</b></div><div class="pc-body"><p>${esc(p.tag)}</p>${p.hi?`<div class="pc-hi">${p.hi.map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join("")}</div>`:""}${!p.hi&&p.feat?`<ul class="pc-feat">${p.feat.slice(0,2).map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:""}<ul class="chips">${p.stack.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div><div class="pc-foot"><button class="mini pri" data-art="${p.id}">Details</button><a class="mini" href="${p.live[1]}" target="_blank" rel="noopener">Live ↗</a>${p.code?`<a class="mini" href="${p.code}" target="_blank" rel="noopener">Code ↗</a>`:""}</div></article>`;
-const showcase=()=>`<div class="pj"><div class="pj-top"><span class="note">${PJ.length} projects · swipe or use the arrows</span><div class="pj-nav"><button data-pj="-1" aria-label="Previous projects" disabled>‹</button><button data-pj="1" aria-label="Next projects">›</button></div></div><div class="pj-row" tabindex="0" aria-label="Projects">${PJ.map(pcard).join("")}</div></div>`;
+const pcard=p=>`<article class="pc" style="--h1:${p.h1};--h2:${p.h2}"><div class="pc-cover"><div class="pc-tags"><span>${esc(p.kind)}</span><span>${esc(p.when)}</span></div><b class="pc-mark">${esc(p.name)}</b></div><div class="pc-body"><p>${esc(p.tag)}</p>${p.hi?`<div class="pc-hi">${p.hi.map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join("")}</div>`:""}<div class="pc-stack"><span>Stack</span><ul>${p.stack.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div></div><div class="pc-foot"><button class="mini pri" data-art="${p.id}">Details</button><a class="mini" href="${p.live[1]}" target="_blank" rel="noopener">Live ↗</a>${p.code?`<a class="mini" href="${p.code}" target="_blank" rel="noopener">Code ↗</a>`:""}</div></article>`;
+const showcase=()=>`<div class="pj" aria-label="Projects">${PJ.map(pcard).join("")}</div>`;
 
 const chats={
  about:{t:"Who is Abhishek?",q:"Who is Abhishek?",a:[
@@ -659,7 +648,6 @@ document.addEventListener("click",e=>{
   if(!e.target.closest("#pop"))closePop();
   const av=e.target.closest("[data-av]");if(av){const [k,v]=av.dataset.av.split(":");AV[k]=v;const sc=$("file").scrollTop;$("file").innerHTML=actView();$("file").scrollTop=sc;return}
   const hc=e.target.closest(".file .hm i[data-k]");if(hc){showTip(hc);return}hideTip();
-  const pj=e.target.closest("[data-pj]");if(pj){const row=pj.closest(".pj").querySelector(".pj-row"),c=row.querySelector(".pc");row.scrollBy({left:+pj.dataset.pj*(c.offsetWidth+14)*Math.max(1,Math.floor(row.clientWidth/(c.offsetWidth+14))),behavior:reduce?"auto":"smooth"});return}
   const f=e.target.closest("[data-file]");if(f){showFile(f.dataset.file);return}
   const o=e.target.closest("[data-open]");if(o){app.classList.remove("side-open");ask(o.dataset.open);return}
   const a=e.target.closest("[data-art]");if(a){openArt(a.dataset.art);return}
@@ -671,8 +659,7 @@ function showTip(c){const r=c.getBoundingClientRect();tipEl.textContent=ghTip(c.
 const hideTip=()=>tipEl.classList.remove("on");
 document.addEventListener("mouseover",e=>{const c=e.target.closest(".hm i[data-k]");c?showTip(c):hideTip()});
 document.addEventListener("scroll",hideTip,true);
-const pjSync=row=>{const [pv,nx]=row.closest(".pj").querySelectorAll(".pj-nav button"),max=row.scrollWidth-row.clientWidth-4;pv.disabled=row.scrollLeft<=4;nx.disabled=row.scrollLeft>=max;row.classList.toggle("end",row.scrollLeft>=max)};
-document.addEventListener("scroll",e=>{const t=e.target;if(t.classList&&t.classList.contains("pj-row"))pjSync(t)},true);
+
 $("newChat").onclick=()=>{if(busy)return;hello();app.classList.remove("side-open")};
 const toggleSearch=()=>{if(app.classList.contains("rail"))app.classList.remove("rail");const b=$("searchBox");b.classList.toggle("on");if(b.classList.contains("on"))$("searchIn").focus();else{$("searchIn").value="";renderRecents("");setActive(location.hash.slice(1)||null)}};
 $("searchBtn").onclick=toggleSearch;
