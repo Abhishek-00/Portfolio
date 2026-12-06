@@ -726,7 +726,8 @@ const chats={
   tool("Opening contact card","Opened contact card",'open_contact_card()'),
   P(`<span class="guess">He's looking for full-stack roles where he can work on product, payments or AI agent tooling.</span> Email is the fastest way to reach him.`),
   `<div class="card"><div class="contact-row"><div><b>Email</b><br><span>${EMAIL}</span></div><button class="mini" data-copy="${EMAIL}">Copy</button></div><div class="contact-row"><div><b>LinkedIn</b><br><span>linkedin.com/in/abhishek-00-</span></div><a class="mini" href="https://www.linkedin.com/in/abhishek-00-/" target="_blank" rel="noopener">Open ↗</a></div><div class="contact-row"><div><b>GitHub</b><br><span>github.com/Abhishek-00</span></div><a class="mini" href="https://github.com/Abhishek-00" target="_blank" rel="noopener">Open ↗</a></div></div>`,
-  art("resume","Resume.pdf","Full resume, one page")]}
+  art("resume","Resume.pdf","Full resume, one page"),
+  fu([["projects","Show me his projects"],["everbee","What does he do at EverBee?"]])]}
 };
 const order=["about","everbee","mcp","projects","delzonic","pinsevo","activity","skills","education","resume","connectors","contact"];
 const skills=[["Languages","JavaScript, TypeScript, Ruby, SQL, HTML, CSS, Python"],["Frontend","React, Next.js, Chrome extensions, responsive UI"],["Backend","Node.js, Ruby on Rails, REST APIs, Socket.io, Redis, BullMQ, job queues, web scraping"],["AI","AI agents, MCP servers, LLM APIs, LangChain, prompt engineering"],["Data and cloud","PostgreSQL, MongoDB, Supabase, Docker, AWS S3, Cloudflare R2, Vercel, Railway, Upstash"],["DevOps and servers","Nginx, Linux VPS servers, CI/CD with GitHub, Docker, deployments"],["Integrations","Stripe, PayPal, Etsy API, Pinterest API, Meta Ads, Resend"]];
@@ -773,7 +774,9 @@ PJ.filter(p=>p.feat).forEach(p=>{folders[p.id]={title:p.id,files:{
   "features.md":`<h2>Features</h2><ul>${p.feat.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`,
   "stack.json":`<h2>Stack</h2>${chipList(p.stack)}`}}});
 
-let busy=false;
+let busy=false,hurry=false;const Q=[];
+/* a chat asked for while another answer is playing waits its turn; the playing one finishes at once */
+function next(){busy=false;hurry=false;const nx=Q.shift();if(nx){if(Q.length)hurry=true;nx()}}
 const CI=(()=>{const sv=(c,d)=>`<span class="ci" style="--c:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;return{
  about:sv("#6366f1",'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
  everbee:sv("#d97706",'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>'),
@@ -793,7 +796,7 @@ const renderRecents=f=>{const q=(f||"").toLowerCase(),hid=store.get("ak-hidden",
   $("recents").innerHTML=(list.map(k=>`<div class="rc"><button class="chat-link" data-open="${k}">${CI[k]||""}<span class="ct">${esc(chats[k].t)}</span></button><button class="rc-more" data-more="${k}" aria-label="More options for ${esc(chats[k].t)}" aria-haspopup="menu" aria-expanded="false">${I.dots}</button></div>`).join("")||`<p class="note" style="padding:6px 10px">No chats match.</p>`)+(hid.length?`<button class="rc-restore" data-restore>Restore ${hid.length} deleted chat${hid.length>1?"s":""}</button>`:"")};
 const setActive=k=>{document.querySelectorAll(".chat-link").forEach(b=>b.classList.toggle("on",b.dataset.open===k));$("title").textContent=k?chats[k].t:"New chat"};
 const down=()=>{scroll.scrollTop=scroll.scrollHeight};
-const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const wait=ms=>new Promise(r=>setTimeout(r,reduce||hurry?0:ms));
 const hour=new Date().getHours();
 const greet=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";
 const sugList=[["about","Who is Abhishek?","Two-minute intro"],["everbee","What does he do at EverBee?","AI website builder, checkout, MCP"],["projects","Show me his projects","Delzonic, Pinsevo and 8 builds"],["resume","Can I see his resume?","View or download the PDF"]];
@@ -804,6 +807,7 @@ function hello(){
   if(location.hash)history.replaceState(null,"",location.pathname+location.search);
 }
 function streamWords(el){
+  if(hurry)return 0;
   let n=0;const walk=node=>{for(const c of [...node.childNodes]){if(c.nodeType===3&&c.textContent.trim()){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const s=document.createElement("span");s.className="w";s.style.animationDelay=(n++*22)+"ms";s.textContent=t;f.appendChild(s)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)}};
   walk(el);return n*22;
 }
@@ -811,7 +815,7 @@ function countUp(root){
   root.querySelectorAll("b[data-n]").forEach(b=>{const to=+b.dataset.n,d=+(b.dataset.d||0),pre=b.dataset.p||"",suf=b.dataset.s||"";if(reduce)return;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/900),v=to*(1-(1-k)**3);b.textContent=pre+v.toFixed(d)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
 }
 async function ask(k,text){
-  if(busy)return;busy=true;
+  if(busy){Q.push(()=>ask(k,text));hurry=true;return}busy=true;
   if(thread.querySelector(".hello"))thread.innerHTML="";
   const c=chats[k];
   if(thread.querySelector(".msg")){thread.querySelectorAll(".turn-sep.new").forEach(x=>{x.classList.remove("new");x.querySelector("span").innerHTML=x.dataset.t});thread.insertAdjacentHTML("beforeend",`<div class="turn-sep new" role="separator" data-t="${esc((CI[k]||"")+esc(c.t))}"><span>New</span></div>`)}
@@ -822,7 +826,7 @@ async function ask(k,text){
   const body=m.querySelector(".body");
   await play(body,c);
   decorateBot(m,k);decorateUser(m.previousElementSibling);
-  busy=false;
+  next();
 }
 async function play(body,c){
   await wait(500);body.innerHTML="";
@@ -914,7 +918,7 @@ $("paneClose").onclick=()=>app.classList.remove("pane-open");
 $("shareBtn").onclick=e=>{const s=e.currentTarget.querySelector("span");navigator.clipboard.writeText(location.href).then(()=>{s.textContent="Copied"},()=>{s.textContent="Copy failed"});setTimeout(()=>{s.textContent="Copy link"},2000)};
 input.oninput=()=>{send.disabled=!input.value.trim();input.style.height="auto";input.style.height=Math.min(input.scrollHeight,150)+"px"};
 input.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("form").requestSubmit()}};
-$("form").onsubmit=e=>{e.preventDefault();const v=input.value.trim();if(!v||busy)return;input.value="";input.oninput();const k=route(v);k?ask(k,v):fallback(v)};
+$("form").onsubmit=e=>{e.preventDefault();const v=input.value.trim();if(!v)return;input.value="";input.oninput();const k=route(v);if(k)ask(k,v);else if(busy){Q.push(()=>{fallback(v);next()});hurry=true}else fallback(v)};
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){closePop();app.classList.remove("pane-open","side-open")}
   if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();input.focus()}
@@ -970,7 +974,7 @@ document.addEventListener("click",async e=>{
   if(act==="share")copyText(location.origin+location.pathname+"#"+m.dataset.k,"Link copied");
   if(act==="react"){const open=a.nextElementSibling?.classList.contains("emo-pop");closeEmo();if(open)return;a.setAttribute("aria-expanded","true");a.insertAdjacentHTML("afterend",`<div class="emo-pop" role="menu" aria-label="Pick a reaction">${EMO.map(x=>`<button role="menuitem" data-emo="${x}" aria-label="React ${x}">${x}</button>`).join("")}</div>`);a.nextElementSibling.querySelector("button").focus()}
   if(act==="up"||act==="down"){const all=store.get("ak-fb",{}),k=m.dataset.k||"_",was=a.classList.contains("on");m.querySelectorAll("[data-act=up],[data-act=down]").forEach(b=>b.classList.remove("on"));if(was)delete all[k];else{all[k]=act;a.classList.add("on");toast("Thanks for the feedback")}store.set("ak-fb",all)}
-  if(act==="retry"&&!busy&&chats[m.dataset.k]){busy=true;const body=m.querySelector(".body");body.innerHTML=`<div class="thinking">Thinking…</div>`;await play(body,chats[m.dataset.k]);m.querySelector(".acts")?.remove();decorateBot(m,m.dataset.k);busy=false}
+  if(act==="retry"&&!busy&&chats[m.dataset.k]){busy=true;const body=m.querySelector(".body");body.innerHTML=`<div class="thinking">Thinking…</div>`;await play(body,chats[m.dataset.k]);m.querySelector(".acts")?.remove();decorateBot(m,m.dataset.k);next()}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeEmo();closeMenus()}});
 
